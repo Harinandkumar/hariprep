@@ -1,0 +1,1 @@
+<%- include('head') %><article class="post"><p><a href="/blog">Blog</a></p><h1><%= p.title %></h1><small><%= new Date(num(p.created)).toDateString() %></small><% p.body.split(/\n\s*\n/).forEach(x=>{ %><p><%= x %></p><% }) %></article><%- include('foot') %>

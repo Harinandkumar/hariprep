@@ -1,0 +1,1 @@
+<%- include('head') %><h1>All exams</h1><div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description %></p><small><%= e.n %> mock test(s)</small></div><% }) %></div><%- include('foot') %>

@@ -1,0 +1,21 @@
+// Tiny async DB layer: SQLite for local dev, Postgres when DATABASE_URL is set.
+const isPg=!!process.env.DATABASE_URL;let impl;
+if(isPg){const{Pool}=require('pg');const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='0'?false:{rejectUnauthorized:false}});
+ const cv=s=>{let i=0;return s.replace(/\?/g,()=>'$'+(++i))};
+ impl={all:async(s,p=[])=>(await pool.query(cv(s),p)).rows,get:async(s,p=[])=>(await pool.query(cv(s),p)).rows[0],
+  run:async(s,p=[])=>{const ins=/^\s*insert/i.test(s)&&!/returning/i.test(s);const r=await pool.query(cv(s)+(ins?' RETURNING id':''),p);return{id:ins&&r.rows[0]?r.rows[0].id:null,changes:r.rowCount}},
+  exec:async s=>{await pool.query(s)}}}
+else{const D=require('better-sqlite3');const d=new D(process.env.DB||'hariprep.db');
+ impl={all:async(s,p=[])=>d.prepare(s).all(...p),get:async(s,p=[])=>d.prepare(s).get(...p),run:async(s,p=[])=>{const r=d.prepare(s).run(...p);return{id:Number(r.lastInsertRowid),changes:r.changes}},exec:async s=>{d.exec(s)}}}
+const PK=isPg?'SERIAL PRIMARY KEY':'INTEGER PRIMARY KEY',REAL=isPg?'DOUBLE PRECISION':'REAL';
+impl.isPg=isPg;
+impl.init=async()=>{for(const s of [
+`CREATE TABLE IF NOT EXISTS users(id ${PK},name TEXT,email TEXT UNIQUE,hash TEXT,role TEXT DEFAULT 'student')`,
+`CREATE TABLE IF NOT EXISTS exams(id ${PK},slug TEXT UNIQUE,name TEXT,ui_type TEXT DEFAULT 'gate',description TEXT,pattern TEXT,syllabus TEXT,eligibility TEXT,faqs TEXT)`,
+`CREATE TABLE IF NOT EXISTS tests(id ${PK},exam_id INT,slug TEXT UNIQUE,title TEXT,duration INT,sec_times TEXT)`,
+`CREATE TABLE IF NOT EXISTS questions(id ${PK},test_id INT,section TEXT,type TEXT,text TEXT,options TEXT,answer TEXT,marks ${REAL},neg ${REAL},explanation TEXT)`,
+`CREATE TABLE IF NOT EXISTS attempts(id ${PK},user_id INT,test_id INT,answers TEXT,score ${REAL},started BIGINT,submitted BIGINT,detail TEXT)`,
+`CREATE TABLE IF NOT EXISTS resets(id ${PK},user_id INT,token_hash TEXT,exp BIGINT,used INT DEFAULT 0)`,
+`CREATE TABLE IF NOT EXISTS posts(id ${PK},slug TEXT UNIQUE,title TEXT,excerpt TEXT,body TEXT,created BIGINT)`,
+`CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY,data TEXT,exp BIGINT)`]) await impl.exec(s)};
+module.exports=impl;

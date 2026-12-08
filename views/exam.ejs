@@ -1,0 +1,4 @@
+<%- include('head') %><p><a href="/">Home</a> / <a href="/exams">Exams</a> / <%= e.name %></p><h1><%= e.name %> Free Mock Tests</h1><p><%= e.description %></p>
+<section class="sec"><h2>Available mock tests</h2><% if(!tests.length){ %><p>Coming soon.</p><% } %><div class="grid"><% tests.forEach(t=>{ %><div class="card"><h3><a href="/mock/<%= t.slug %>"><%= t.title %></a></h3><p><%= t.nq %> questions, <%= t.duration %> min</p><a class="btn" href="/mock/<%= t.slug %>">View and start</a></div><% }) %></div>
+<h2><%= e.name %> exam pattern and marking</h2><p><%= e.pattern %></p><% if(e.syllabus){ %><h2><%= e.name %> syllabus</h2><p><%= e.syllabus %></p><% } %><% if(e.eligibility){ %><h2>Eligibility</h2><p><%= e.eligibility %></p><% } %>
+<% if(faqs.length){ %><div class="faq"><h2>Frequently asked questions</h2><% faqs.forEach(f=>{ %><h3><%= f.q %></h3><p><%= f.a %></p><% }) %></div><% } %></section><%- include('foot') %>

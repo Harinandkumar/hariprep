@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title><meta name="description" content="<%= desc %>"><link rel="canonical" href="<%= canon %>">
+<meta property="og:title" content="<%= title %>"><meta property="og:description" content="<%= desc %>"><meta property="og:type" content="website">
+<% [].concat(ld||[]).forEach(function(x){ %><script type="application/ld+json"><%- JSON.stringify(x).replace(/</g,"\\u003c") %></script><% }) %>
+<link rel="stylesheet" href="/site.css"></head><body>
+<header><div class="w nav"><a class="logo" href="/"><%= site %></a><nav><a href="/exams">Exams</a><a href="/blog">Blog</a><% if(user){ %><a href="/dashboard">Dashboard</a><% if(user.role=='admin'){ %><a href="/admin">Admin</a><% } %><form method="post" action="/logout" style="display:inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk">Logout (<%= user.name %>)</button></form><% }else{ %><a href="/login">Login</a><a class="btn" href="/register">Register</a><% } %></nav></div></header><main class="w">

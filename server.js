@@ -1,0 +1,133 @@
+const express=require('express'),session=require('express-session'),bcrypt=require('bcryptjs'),crypto=require('crypto');
+const db=require('./db'),sendMail=require('./mail'),seed=require('./seed');
+const PROD=process.env.NODE_ENV==='production';
+const BASE=process.env.BASE_URL||(PROD?'https://hariprep.onrender.com':'http://localhost:'+(process.env.PORT||3000));
+const SITE=process.env.SITE_NAME||'HariPrep';
+const app=express();app.set('view engine','ejs');app.set('trust proxy',1);app.disable('x-powered-by');
+app.use((q,r,n)=>{r.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});if(PROD)r.set('Strict-Transport-Security','max-age=31536000');n()});
+app.use(express.urlencoded({extended:true,limit:'1mb'}));app.use(express.json({limit:'1mb'}));
+class Store extends session.Store{constructor(){super()}
+ get(sid,cb){db.get('SELECT data,exp FROM sessions WHERE sid=?',[sid]).then(r=>cb(null,r&&Number(r.exp)>Date.now()?JSON.parse(r.data):null)).catch(cb)}
+ set(sid,s,cb){const exp=Date.now()+7*864e5;db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>db.run('INSERT INTO sessions(sid,data,exp) VALUES(?,?,?)',[sid,JSON.stringify(s),exp])).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}
+ destroy(sid,cb){db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}}
+const SECRET=process.env.SESSION_SECRET||(PROD?crypto.randomBytes(32).toString('hex'):'dev-secret');
+app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:false,cookie:{maxAge:7*864e5,httpOnly:true,sameSite:'lax',secure:PROD}}));
+app.use(express.static('public',{maxAge:PROD?'1d':0}));
+const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
+// CSRF
+app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;
+ if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:'Session expired',p:'Please go back, refresh the page and try again.',title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
+// rate limit (in memory; use a shared store if you run several instances)
+const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:'Too many attempts',p:'Please wait a few minutes and try again.'});a.push(now);hits.set(k,a);n()};
+setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
+app.use((q,r,n)=>{const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;n()});
+const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
+const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:'Admin only'});
+const THEMES={
+ gate:{label:'GATE-style interface',head:'#2b2b2b',accent:'#1b5e9b',calc:'sci',nat:true},
+ ssc:{label:'SSC-style interface',head:'#0b3d6b',accent:'#0b6fa4',calc:null},
+ ibps:{label:'Banking exam style interface',head:'#12355b',accent:'#1f6f8b',calc:'basic',sectional:true},
+ jee:{label:'JEE Main style interface',head:'#243b6b',accent:'#e8590c',calc:null},
+ neet:{label:'NEET style interface',head:'#14532d',accent:'#157f4b',calc:null}};
+const N=Number,fix=x=>Math.round(x*100)/100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e ORDER BY e.id';
+app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all('SELECT slug,title,excerpt FROM posts ORDER BY id DESC LIMIT 3');r.render('home',{exams,posts,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
+app.get('/exams',A(async(q,r)=>r.render('exams',{exams:await db.all(examsQ),title:`All Exams - Free Mock Tests | ${SITE}`,desc:'Browse all exams and free mock tests.'})));
+app.get('/exams/:slug',A(async(q,r)=>{const e=await db.get('SELECT * FROM exams WHERE slug=?',[q.params.slug]);if(!e)return r.status(404).render('msg',{h:'Exam not found'});
+ const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);const faqs=JSON.parse(e.faqs||'[]');
+ r.render('exam',{e,tests,faqs,title:`${e.name} Free Mock Tests, Pattern & Syllabus | ${SITE}`,desc:`${e.name}: ${e.description}`.slice(0,155),
+ ld:[{"@context":"https://schema.org","@type":"Course","name":e.name+' Mock Tests',"description":e.description,"provider":{"@type":"Organization","name":SITE,"url":BASE}},
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Exams","item":BASE+'/exams'},{"@type":"ListItem","position":3,"name":e.name,"item":BASE+'/exams/'+e.slug}]},
+ ...(faqs.length?[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}]:[])]})}));
+app.get('/mock/:slug',A(async(q,r)=>{const t=await db.get('SELECT t.*,e.name en,e.slug es,e.ui_type FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);if(!t)return r.status(404).render('msg',{h:'Test not found'});
+ const qs=await db.all('SELECT section,count(*) n,sum(marks) m FROM questions WHERE test_id=? GROUP BY section',[t.id]);
+ r.render('mock',{t,qs,TH:THEMES[t.ui_type]||THEMES.gate,title:`${t.title} - ${t.en} Online Mock Test | ${SITE}`,desc:`Attempt ${t.title} free online with an exam-style ${t.en} interface and get instant results.`,
+ ld:[{"@context":"https://schema.org","@type":"Quiz","name":t.title,"educationalLevel":t.en,"provider":{"@type":"Organization","name":SITE}}]})}));
+// blog
+app.get('/blog',A(async(q,r)=>r.render('blog',{posts:await db.all('SELECT slug,title,excerpt,created FROM posts ORDER BY id DESC'),title:`Exam Preparation Blog | ${SITE}`,desc:'Preparation guides and tips for competitive exams.'})));
+app.get('/blog/:slug',A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE slug=?',[q.params.slug]);if(!p)return r.status(404).render('msg',{h:'Post not found'});
+ r.render('post',{p,title:`${p.title} | ${SITE}`,desc:p.excerpt,ld:{"@context":"https://schema.org","@type":"Article","headline":p.title,"datePublished":new Date(N(p.created)).toISOString(),"publisher":{"@type":"Organization","name":SITE}}})}));
+// auth
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
+app.get('/register',(q,r)=>r.render('auth',{mode:'register',title:'Register | '+SITE,next:q.query.next||''}));
+app.post('/register',rl('reg',10,9e5),A(async(q,r)=>{const{name,email,password}=q.body,next=q.body.next||'';const bad=m=>r.render('auth',{mode:'register',msg:m,title:'Register',next});
+ if(!name||!validEmail(email)||!password||password.length<8)return bad('Enter name, a valid email and a password of at least 8 characters');
+ if(await db.get('SELECT id FROM users WHERE email=?',[email.toLowerCase().trim()]))return bad('Email already registered');
+ const role='student'; /* admin is never granted by public signup; see ADMIN_EMAIL */
+ const i=await db.run('INSERT INTO users(name,email,hash,role) VALUES(?,?,?,?)',[name.trim().slice(0,80),email.toLowerCase().trim(),bcrypt.hashSync(password,10),role]);
+ q.session.regenerate(()=>{q.session.user={id:i.id,name:name.trim(),email:email.toLowerCase().trim(),role};r.redirect(next.startsWith('/')&&!next.startsWith('//')?next:'/dashboard')})}));
+app.get('/login',(q,r)=>r.render('auth',{mode:'login',title:'Login | '+SITE,next:q.query.next||''}));
+app.post('/login',rl('login',10,9e5),A(async(q,r)=>{const u=await db.get('SELECT * FROM users WHERE email=?',[(q.body.email||'').toLowerCase().trim()]);const next=q.body.next||'';
+ if(!u||!bcrypt.compareSync(q.body.password||'',u.hash))return r.render('auth',{mode:'login',msg:'Wrong email or password',title:'Login',next});
+ q.session.regenerate(()=>{q.session.user={id:u.id,name:u.name,email:u.email,role:u.role};r.redirect(next.startsWith('/')&&!next.startsWith('//')?next:'/dashboard')})}));
+app.post('/logout',(q,r)=>q.session.destroy(()=>r.redirect('/')));
+app.get('/forgot',(q,r)=>r.render('forgot',{title:'Forgot password | '+SITE,sent:false,devLink:null}));
+app.post('/forgot',rl('forgot',5,9e5),A(async(q,r)=>{const email=(q.body.email||'').toLowerCase().trim();const u=await db.get('SELECT * FROM users WHERE email=?',[email]);let devLink=null;
+ if(u){const tok=crypto.randomBytes(32).toString('hex');await db.run('INSERT INTO resets(user_id,token_hash,exp) VALUES(?,?,?)',[u.id,crypto.createHash('sha256').update(tok).digest('hex'),Date.now()+36e5]);
+  const link=`${BASE}/reset/${tok}`;const m=await sendMail(u.email,`${SITE} password reset`,`Hi ${u.name},\n\nUse this link to set a new password (valid for 1 hour):\n${link}\n\nIf you did not ask for this, ignore this email.`);if(m.dev&&!PROD)devLink=link}
+ r.render('forgot',{title:'Forgot password',sent:true,devLink})}));
+async function resetRow(tok){return db.get('SELECT * FROM resets WHERE token_hash=? AND used=0 AND exp>?',[crypto.createHash('sha256').update(tok||'').digest('hex'),Date.now()])}
+app.get('/reset/:tok',A(async(q,r)=>r.render('reset',{ok:!!await resetRow(q.params.tok),tok:q.params.tok,title:'Reset password',desc:''})));
+app.post('/reset/:tok',rl('reset',10,9e5),A(async(q,r)=>{const row=await resetRow(q.params.tok);if(!row||!q.body.password||q.body.password.length<8)return r.render('reset',{ok:!!row,tok:q.params.tok,msg:row?'Password must be at least 8 characters':null,title:'Reset password'});
+ await db.run('UPDATE users SET hash=? WHERE id=?',[bcrypt.hashSync(q.body.password,10),row.user_id]);await db.run('UPDATE resets SET used=1 WHERE id=?',[row.id]);r.render('msg',{h:'Password updated',p:'You can now log in with your new password.'})}));
+app.get('/dashboard',need,A(async(q,r)=>r.render('dashboard',{a:await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[q.session.user.id]),title:'My Dashboard'})));
+// attempts
+app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE slug=?',[q.params.slug]);if(!t)return r.sendStatus(404);
+ let a=await db.get('SELECT * FROM attempts WHERE user_id=? AND test_id=? AND submitted IS NULL',[q.session.user.id,t.id]);
+ if(a&&Date.now()-N(a.started)>(t.duration*60+60)*1000){await finish(a);a=null}
+ if(!a)a={id:(await db.run('INSERT INTO attempts(user_id,test_id,started) VALUES(?,?,?)',[q.session.user.id,t.id,Date.now()])).id};r.redirect('/attempt/'+a.id)}));
+const own=(q,id)=>db.get('SELECT * FROM attempts WHERE id=? AND user_id=?',[id,q.session.user.id]);
+app.get('/attempt/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(a.submitted)return r.redirect('/result/'+a.id);
+ const t=await db.get('SELECT t.*,e.name en,e.ui_type FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.id=?',[a.test_id]);
+ const qs=(await db.all('SELECT id,section,type,text,options,marks,neg FROM questions WHERE test_id=? ORDER BY id',[t.id])).map(x=>({...x,options:JSON.parse(x.options||'[]')}));
+ const left=Math.max(0,t.duration*60-Math.floor((Date.now()-N(a.started))/1000));
+ r.render('player',{t,qs,a,left,saved:JSON.parse(a.answers||'{}'),TH:THEMES[t.ui_type]||THEMES.gate,secTimes:t.sec_times?JSON.parse(t.sec_times):null})}));
+app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=? WHERE id=?',[JSON.stringify(q.body.answers||{}),a.id]);r.json({ok:1})}));
+async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
+ if(g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
+  if(x.type==='MCQ')ok=+g===+ans;else if(x.type==='MSQ')ok=Array.isArray(g)&&JSON.stringify(g.map(Number).sort())===JSON.stringify(ans.map(Number).sort());else ok=Math.abs(parseFloat(g)-parseFloat(ans))<1e-6;
+  if(ok){st='correct';m=N(x.marks)}else{st='wrong';m=x.type==='MCQ'?-N(x.neg):0}}
+ s+=m;return{id:x.id,section:x.section,st,m}});return{score:fix(s),det}}
+async function finish(a,posted){const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const late=(Date.now()-N(a.started))/1000>t.duration*60+30;
+ const use=late||!posted?JSON.parse(a.answers||'{}'):posted;const res=await score(a.test_id,use);await db.run('UPDATE attempts SET answers=?,score=?,submitted=?,detail=? WHERE id=?',[JSON.stringify(use),res.score,Date.now(),JSON.stringify(res.det),a.id])}
+app.post('/attempt/:id/submit',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(!a.submitted)await finish(a,q.body.answers);r.json({ok:1,url:'/result/'+a.id})}));
+app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||!a.submitted)return r.redirect('/dashboard');const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);
+ const det=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
+ const sec={};det.forEach(d=>{sec[d.section]=sec[d.section]||{correct:0,wrong:0,skipped:0,score:0};sec[d.section][d.st]++;sec[d.section].score+=d.m});
+ const rank=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND score>?',[t.id,a.score]);const tot=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
+ r.render('result',{a,t,det,qs,total,sec,ans:JSON.parse(a.answers||'{}'),rank:N(rank.c)+1,tot:N(tot.c),mins:Math.round((N(a.submitted)-N(a.started))/6e3)/10,title:'Result - '+t.title})}));
+// admin
+function parseCSV(s){const rows=[];let row=[],f='',inq=false;for(let i=0;i<s.length;i++){const c=s[i];if(inq){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else inq=false}else f+=c}else if(c=='"')inq=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
+const LET='ABCDEF';
+app.get('/admin',need,adm,A(async(q,r)=>r.render('admin',{exams:await db.all('SELECT * FROM exams'),tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})));
+app.post('/admin/exam',need,adm,A(async(q,r)=>{const b=q.body;const faqs=(b.faqs||'').split('\n').map(l=>l.split('|')).filter(x=>x.length>1).map(x=>({q:x[0].trim(),a:x.slice(1).join('|').trim()}));
+ await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',[b.slug.trim(),b.name,b.ui_type,b.description,b.pattern,b.syllabus,b.eligibility,JSON.stringify(faqs)]);r.redirect('/admin?m=Exam added')}));
+app.post('/admin/test',need,adm,A(async(q,r)=>{const b=q.body;let st=null;if(b.sec_times){const o={};b.sec_times.split(',').forEach(p=>{const[k,v]=p.split(':');if(k&&v)o[k.trim()]=N(v)});st=JSON.stringify(o)}
+ await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times) VALUES(?,?,?,?,?)',[N(b.exam_id),b.slug.trim(),b.title,N(b.duration),st]);r.redirect('/admin?m=Test added')}));
+function qrow(b){const opts=(b.options||'').split('\n').map(s=>s.trim()).filter(Boolean);let ans;if(b.type==='NAT')ans=String(b.answer).trim();else if(b.type==='MSQ')ans=String(b.answer).split(/[,;]/).map(x=>/^\d+$/.test(x.trim())?N(x):LET.indexOf(x.trim().toUpperCase()));else ans=/^\d+$/.test(String(b.answer).trim())?N(b.answer):LET.indexOf(String(b.answer).trim().toUpperCase());return{opts,ans}}
+app.post('/admin/question',need,adm,A(async(q,r)=>{const b=q.body,x=qrow(b);await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg) VALUES(?,?,?,?,?,?,?,?)',[N(b.test_id),b.section,b.type,b.text,JSON.stringify(x.opts),JSON.stringify(x.ans),N(b.marks),N(b.neg)]);r.redirect('/admin?m=Question added')}));
+// CSV: section,type,text,A,B,C,D,answer,marks,neg   (answer: letter for MCQ, letters like A;C for MSQ, number for NAT)
+app.post('/admin/import',need,adm,A(async(q,r)=>{const rows=parseCSV(q.body.csv||'');let ok=0,bad=[];const tid=N(q.body.test_id);
+ for(let i=0;i<rows.length;i++){const c=rows[i];if(i==0&&/^section$/i.test(c[0].trim()))continue;try{const type=(c[1]||'').trim().toUpperCase();if(!['MCQ','MSQ','NAT'].includes(type)||!c[2]||!c[0]||c[7]===undefined)throw 0;
+  const x=qrow({type,options:c.slice(3,7).join('\n'),answer:c[7]});if(type!=='NAT'&&(x.opts.length<2||[].concat(x.ans).some(a=>a<0||a>=x.opts.length)))throw 0;
+  await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg) VALUES(?,?,?,?,?,?,?,?)',[tid,c[0].trim(),type,c[2].trim(),JSON.stringify(x.opts),JSON.stringify(x.ans),N(c[8])||1,N(c[9])||0]);ok++}catch(e){bad.push(i+1)}}
+ r.redirect('/admin?m='+encodeURIComponent(`Imported ${ok} questions`+(bad.length?`, skipped rows: ${bad.join(',')}`:'')))}));
+app.get('/admin/test/:id',need,adm,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE id=?',[q.params.id]);if(!t)return r.sendStatus(404);r.render('admin_test',{t,qs:await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]),title:'Admin test'})}));
+app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.get('SELECT test_id FROM questions WHERE id=?',[q.params.id]);await db.run('DELETE FROM questions WHERE id=?',[q.params.id]);r.redirect('/admin/test/'+(x?x.test_id:''))}));
+app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
+// seo + static pages
+app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
+app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+ r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
+app.get('/about',(q,r)=>r.render('msg',{h:'About '+SITE,p:'Free online mock tests with exam-style interfaces. Independent practice platform, not affiliated with any exam authority.'}));
+app.get('/contact',(q,r)=>r.render('msg',{h:'Contact',p:'Email: '+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
+app.get('/privacy',(q,r)=>r.render('msg',{h:'Privacy Policy',p:'We store your name, email and test attempts only to run the service. We do not sell data. Draft text: review before launch.'}));
+app.get('/terms',(q,r)=>r.render('msg',{h:'Terms of Use',p:'Mock tests are for practice and not affiliated with any exam authority. Draft text: review before launch.'}));
+app.get('/healthz',(q,r)=>r.send('ok'));
+app.use((q,r)=>r.status(404).render('msg',{h:'Page not found'}));
+app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:'Something went wrong',p:'Please try again.'})});
+async function ensureAdmin(){const e=(process.env.ADMIN_EMAIL||'').toLowerCase().trim(),p=process.env.ADMIN_PASSWORD;if(!e||!p)return console.log('No ADMIN_EMAIL/ADMIN_PASSWORD set: no admin account provisioned');
+ if(p.length<8)throw new Error('ADMIN_PASSWORD must be at least 8 characters');const u=await db.get('SELECT id FROM users WHERE email=?',[e]);
+ if(u)await db.run("UPDATE users SET role='admin',hash=? WHERE id=?",[bcrypt.hashSync(p,10),u.id]);else await db.run("INSERT INTO users(name,email,hash,role) VALUES(?,?,?,'admin')",['Admin',e,bcrypt.hashSync(p,10)])}
+(async()=>{await db.init();await seed();await ensureAdmin();app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')))})();

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title><%= t.title %> - Exam</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;background:#fff;height:100vh;display:flex;flex-direction:column}
+.top{background:var(--head);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-size:13px}
+.top b{font-size:15px}.hdr2{background:#e8eef6;border-bottom:1px solid #b8c4d6;display:flex;justify-content:space-between;align-items:center;padding:6px 14px}
+.timer{font-weight:bold;font-size:15px}.timer span{background:var(--accent);color:#fff;padding:3px 10px;border-radius:3px;font-family:monospace}
+.tabs{display:flex;gap:4px;padding:6px 14px 0;background:#fff;border-bottom:2px solid var(--accent)}
+.tab{padding:7px 16px;background:#dfe6ef;border:1px solid #b8c4d6;border-bottom:none;border-radius:4px 4px 0 0;font-weight:bold;font-size:13px;cursor:pointer}
+.calc{margin-left:auto;margin-bottom:4px;padding:4px 10px}.keys{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:10px}.keys .b{padding:8px 0;text-align:center}.sum{padding:6px 10px;font-size:12px;background:#fff;border-bottom:1px solid #b8c4d6}.tab.act{background:var(--accent);color:#fff}
+.main{flex:1;display:flex;min-height:0}
+.left{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid #b8c4d6}
+.qhead{padding:8px 14px;border-bottom:1px solid #ccc;display:flex;justify-content:space-between;font-weight:bold}
+.marks{font-weight:normal;font-size:13px}.marks .p{color:#0a7a2f}.marks .n{color:#c0392b}
+.qbody{flex:1;overflow:auto;padding:16px 20px;line-height:1.55}
+.qbody pre{background:#f4f4f4;border:1px solid #ddd;padding:10px;font-size:13px}
+.opt{display:block;margin:8px 0;cursor:pointer}.opt input{margin-right:8px}
+.nat{margin-top:10px}.nat input{padding:6px;width:180px}
+.btns{padding:10px 14px;border-top:1px solid #ccc;display:flex;gap:8px;background:#f3f3f3;flex-wrap:wrap}
+.b{padding:8px 14px;border:1px solid #9aa;background:#fff;cursor:pointer;font-size:13px}
+.b.g{background:#2e8b3d;color:#fff;border-color:#2e8b3d;font-weight:bold}.b.v{background:#6a3fa0;color:#fff;border-color:#6a3fa0}.b.sp{margin-left:auto}.b.sub{background:var(--accent);color:#fff;font-weight:bold}
+.right{width:300px;display:flex;flex-direction:column;background:#eef3f9}
+.cand{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #b8c4d6;background:#fff}
+.av{width:54px;height:60px;background:#cfd8e3;border:1px solid #99a;display:flex;align-items:center;justify-content:center;font-size:26px}
+.leg{padding:8px 10px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 4px;border-bottom:1px solid #b8c4d6}
+.leg div{display:flex;align-items:center;gap:6px}
+.sh{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;flex:none}
+.na{background:#fff;color:#333;border:1px solid #888;border-radius:4px}.nv{background:#e0e0e0;color:#333;border:1px solid #aaa;border-radius:4px}
+.not{background:#e4572e;border-radius:12px 12px 4px 4px}.ans{background:#3a9d3a;border-radius:4px 4px 12px 12px}
+.mark{background:#6a3fa0;border-radius:50%}.mans{background:#6a3fa0;border-radius:50%;position:relative}.mans:after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;background:#3a9d3a;border-radius:50%;border:1px solid #fff}
+.sect{background:var(--accent);color:#fff;padding:6px 10px;font-weight:bold;font-size:13px}
+.pal{flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-content:start}
+.pal .sh{width:38px;height:34px;font-size:13px;cursor:pointer}.cur{outline:2px solid #000}
+.rb{padding:8px;border-top:1px solid #b8c4d6;display:flex;gap:6px}.rb .b{flex:1;font-size:12px}
+.warn{color:#c0392b}
+.t-ssc .sh,.t-ibps .sh,.t-jee .sh,.t-neet .sh{border-radius:4px!important}.t-jee .tab.act,.t-neet .tab.act{border-radius:0}
+#calcBox{position:fixed;right:320px;top:90px;width:300px;background:#fff;border:2px solid var(--accent);box-shadow:0 4px 18px #0006;z-index:50;display:none}
+#calcBox .ch{background:var(--accent);color:#fff;padding:6px 10px;display:flex;justify-content:space-between;cursor:move}
+#cd{width:100%;box-sizing:border-box;border:1px solid #888;padding:8px;margin:6px 0;text-align:right;font:18px monospace;height:34px;overflow:hidden}#cp{padding:0 8px 8px}
+.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.cg button{padding:8px 0;font-size:13px;border:1px solid #999;background:#f3f3f3;cursor:pointer}.cg .op{background:#dfe6ef}.cg .eq{background:var(--accent);color:#fff}.basic .sci{display:none}
+</style></head><body class="t-<%= t.ui_type %>" style="--head:<%= TH.head %>;--accent:<%= TH.accent %>">
+<div class="top"><b><%= t.en %> &nbsp;|&nbsp; <%= TH.label %></b><span><%= t.title %></span></div>
+<div class="hdr2"><div>Candidate: <b><%= locals.user?user.name:"Student" %></b> &nbsp; Reg No: <b><%= a.id %></b> &nbsp; <span class="warn">Warnings: <b id="w">0</b>/3</span></div><div class="timer">Time Left: <span id="t">--:--:--</span></div></div>
+<div class="main">
+ <div class="left">
+<div class="tabs"><span id="tabs" style="display:flex;gap:4px"></span><% if(TH.calc){ %><button class="b calc" onclick="calcOpen()">&#128425; Calculator</button><% } %><% if(secTimes){ %><span class="calc" id="stime" style="font-weight:bold;margin-top:6px"></span><% } %></div>
+  <div class="qhead"><span id="qt">Question 1</span><span class="marks" id="mk">Marks: <span class="p">+1</span> &nbsp; Negative: <span class="n">-1/3</span> &nbsp; (MCQ)</span></div>
+  <div class="qbody" id="qb"></div>
+  <div class="btns"><button class="b g" onclick="sn()">Save &amp; Next</button><button class="b" onclick="clr()">Clear Response</button><button class="b v" onclick="mr()">Mark for Review &amp; Next</button><button class="b sp" onclick="mv(-1)">&lt; Back</button><button class="b" onclick="mv(1)">Next &gt;</button></div>
+ </div>
+ <div class="right">
+  <div class="cand"><div class="av">&#128100;</div><div><b><%= locals.user?user.name:"Student" %></b><br><span style="font-size:12px">Reg No: <%= a.id %></span></div></div>
+  <div class="leg">
+   <div><span class="sh na" id="c0">0</span>Not Visited</div><div><span class="sh not" id="c1">0</span>Not Answered</div>
+   <div><span class="sh ans" id="c2">0</span>Answered</div><div><span class="sh mark" id="c3">0</span>Marked for Review</div>
+   <div style="grid-column:1/3"><span class="sh mans" id="c4">0</span>Answered &amp; Marked for Review (will also be evaluated)</div>
+  </div>
+  <div class="sum" id="sum"></div><div class="sect" id="sn">Section: General Aptitude</div>
+  <div class="pal" id="pal"></div>
+  <div class="rb"><button class="b">Question Paper</button><button class="b">Instructions</button><button class="b sub" onclick="submitAsk()">Submit</button></div>
+ </div>
+</div>
+<div id="calcBox" class="<%= TH.calc=='basic'?'basic':'' %>"><div class="ch" id="chd"><b>Calculator</b><span style="cursor:pointer" onclick="calcClose()">&#10005;</span></div><div id="cp"><div id="cd">0</div><div style="font-size:12px;margin-bottom:4px"><label><input type="radio" name="am" checked onclick="DEG=true"> Deg</label> <label><input type="radio" name="am" onclick="DEG=false"> Rad</label></div><div class="cg" id="cg"></div></div></div>
+<script>
+let DEG=true,EX='',LAST='';const cd=()=>document.getElementById('cd');
+const KEYS=[['sin(','sci'],['cos(','sci'],['tan(','sci'],['log(','sci'],['ln(','sci'],['asin(','sci'],['acos(','sci'],['atan(','sci'],['sqrt(','sci'],['^','sci'],['pi','sci'],['e','sci'],['(','sci'],[')','sci'],['1/x','sci'],['7'],['8'],['9'],['/','op'],['C','op'],['4'],['5'],['6'],['*','op'],['<-','op'],['1'],['2'],['3'],['-','op'],['n!','sci'],['0'],['.'],['+/-'],['+','op'],['=','eq']];
+document.getElementById('cg').innerHTML=KEYS.map(k=>'<button class="'+(k[1]||'')+'" onclick="ck(\''+k[0]+'\')">'+k[0].replace('sqrt(','&radic;').replace('pi','&pi;')+'</button>').join('');
+function show(){cd().textContent=EX||'0'}
+function fact(n){n=Math.round(n);if(n<0||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function ev(s){const d=x=>DEG?x*Math.PI/180:x,ad=x=>DEG?x*180/Math.PI:x;const f={sin:x=>Math.sin(d(x)),cos:x=>Math.cos(d(x)),tan:x=>Math.tan(d(x)),asin:x=>ad(Math.asin(x)),acos:x=>ad(Math.acos(x)),atan:x=>ad(Math.atan(x)),log:Math.log10,ln:Math.log,sqrt:Math.sqrt};
+ if(!/^[0-9+\-*\/().^a-z\s]*$/.test(s))throw 0;let t=s.replace(/\bpi\b/g,'(Math.PI)').replace(/\be\b/g,'(Math.E)').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)!/g,'F($1)').replace(/\b(asin|acos|atan|sin|cos|tan|log|ln|sqrt)\(/g,'f.$1(');
+ const r=Function('f','F','"use strict";return ('+t+')')(f,fact);if(typeof r!=='number'||!isFinite(r))throw 0;return String(Math.round(r*1e10)/1e10)}
+function ck(k){if(k=='C'){EX=''}else if(k=='<-')EX=EX.slice(0,-1);else if(k=='='){try{EX=ev(EX)}catch(e){EX='Error'}}else if(k=='1/x'){try{EX=ev('1/('+EX+')')}catch(e){EX='Error'}}else if(k=='+/-'){EX=EX.startsWith('-')?EX.slice(1):'-'+EX}else if(k=='n!'){EX+='!'}else{if(EX=='Error')EX='';EX+=k}show()}
+function calcOpen(){document.getElementById('calcBox').style.display='block'}function calcClose(){document.getElementById('calcBox').style.display='none'}
+(function(){const b=document.getElementById('calcBox'),h=document.getElementById('chd');let dx,dy,on=false;h.onmousedown=e=>{on=true;dx=e.clientX-b.offsetLeft;dy=e.clientY-b.offsetTop};document.onmousemove=e=>{if(on){b.style.left=(e.clientX-dx)+'px';b.style.top=(e.clientY-dy)+'px';b.style.right='auto'}};document.onmouseup=()=>on=false})();
+document.addEventListener('keydown',e=>{if(document.getElementById('calcBox').style.display=='block'&&!(e.target.tagName=='INPUT')){if(/^[0-9+\-*\/().]$/.test(e.key)){ck(e.key)}else if(e.key=='Enter')ck('=');else if(e.key=='Backspace')ck('<-')}});
+</script>
+<script>
+const SEC=[];const QS=<%- JSON.stringify(qs).replace(/</g,'\\u003c') %>;QS.forEach(q=>{let s=SEC.find(x=>x.n==q.section);if(!s){s={n:q.section,q:[]};SEC.push(s)}s.q.push(q)});
+const ATT=<%= a.id %>;let sec=<%= left %>;const saved=<%- JSON.stringify(saved).replace(/</g,'\\u003c') %>;
+let S=0,I=0;const st={};const resp=saved;const k=(s,i)=>s+"-"+i;
+SEC.forEach((s,si)=>s.q.forEach((q,i)=>{if(resp[q.id]!==undefined)st[k(si,i)]={v:1,a:1}}));
+document.getElementById('tabs').innerHTML=SEC.map((s,i)=>'<div class="tab" data-s="'+i+'">'+s.n+'</div>').join('');
+function cls(s,i){const x=st[k(s,i)];if(!x||!x.v)return"na";if(x.m&&x.a)return"mans";if(x.m)return"mark";if(x.a)return"ans";return"not"}
+function cur(){return SEC[S].q[I]}
+let draft=null;
+function readDraft(){const q=cur();if(q.type=='NAT'){const v=document.getElementById('nin').value;return v===''?undefined:v}
+ const c=[...document.querySelectorAll('.opt input')].map((e,i)=>e.checked?i:-1).filter(i=>i>=0);if(q.type=='MCQ')return c.length?c[0]:undefined;return c.length?c:undefined}
+function render(){const q=cur();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
+ document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('act',i==S));
+ document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent="Question "+(I+1);
+ document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
+ const sv=resp[q.id];let h='<p>'+esc(q.text)+'</p>';
+ if(q.type=='NAT')h+='<div class="nat">Enter your answer:<br><br><input type="text" id="nin" readonly value="'+(sv===undefined?'':sv)+'" placeholder="use keypad"><div class="keys">'+"789456123 0.-".split("").map(c=>c==" "?"<span></span>":"<button class=b onclick=\"kp('"+c+"')\">"+c+"</button>").join("")+'<button class=b onclick="kp(\'B\')">&#9003;</button><button class=b onclick="kp(\'C\')">Clr</button></div></div>';
+ else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+') '+esc(o)+'</label>').join('');
+ document.getElementById('qb').innerHTML=h;
+ const p=document.getElementById('pal');p.innerHTML='';SEC[S].q.forEach((_,i)=>{const d=document.createElement('span');d.className='sh '+cls(S,i)+(i==I?' cur':'');d.textContent=i+1;d.onclick=()=>{I=i;render()};p.appendChild(d)});
+ const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));c.forEach((n,i)=>document.getElementById('c'+i).textContent=n);
+ const cs=[0,0,0,0,0];SEC[S].q.forEach((_,i)=>cs[m[cls(S,i)]]++);document.getElementById('sum').innerHTML='<b>Section summary</b> &nbsp; Answered: '+(cs[2]+cs[4])+' &nbsp; Not answered: '+cs[1]+' &nbsp; Marked: '+(cs[3]+cs[4])+' &nbsp; Not visited: '+cs[0]}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function kp(c){const e=document.getElementById('nin');if(c=='B')e.value=e.value.slice(0,-1);else if(c=='C')e.value='';else e.value+=c}
+function persist(){fetch('/attempt/'+ATT+'/save',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).catch(()=>{})}
+function commit(mark){const q=cur(),v=readDraft(),x=st[k(S,I)];if(v===undefined){delete resp[q.id];x.a=0}else{resp[q.id]=v;x.a=1}x.m=mark?1:0;persist()}
+function sn(){commit(0);mv(1)}function mr(){commit(1);mv(1)}
+function clr(){const q=cur();delete resp[q.id];st[k(S,I)].a=0;persist();render()}
+function mv(d){I+=d;if(I>=SEC[S].q.length){if(S<SEC.length-1){S++;I=0}else I=SEC[S].q.length-1}if(I<0){if(S>0){S--;I=SEC[S].q.length-1}else I=0}render()}
+document.querySelectorAll('.tab').forEach((e,i)=>e.onclick=()=>{if(ST&&i<LOCK)return;S=i;I=0;render()});
+let done=false;function finish(){if(done)return;done=true;fetch('/attempt/'+ATT+'/submit',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).then(r=>r.json()).then(j=>location.href=j.url)}
+function submitAsk(){const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));if(confirm('Answered: '+(c[2]+c[4])+'\nNot answered: '+c[1]+'\nMarked for review: '+(c[3]+c[4])+'\nNot visited: '+c[0]+'\n\nSubmit the test?'))finish()}
+const ST=<%- JSON.stringify(secTimes).replace(/</g,'\\u003c') %>;let LOCK=0;
+const CUM=[];if(ST){let c=0;SEC.forEach(s=>{c+=(ST[s.n]||0)*60;CUM.push(c)})}
+function secCheck(){if(!ST)return;const el=<%= t.duration %>*60-sec;let al=CUM.findIndex(c=>el<c);if(al<0)al=SEC.length-1;if(al>LOCK){LOCK=al;if(S<al){commit(0);S=al;I=0;render()}}
+ const rem=Math.max(0,CUM[LOCK]-el);document.getElementById('stime').textContent='Section time: '+f(rem/60|0)+':'+f(rem%60)}
+const f=n=>String(n).padStart(2,'0');function tick(){document.getElementById('t').textContent=f(sec/3600|0)+':'+f(sec%3600/60|0)+':'+f(sec%60);if(sec<=0)finish()}
+setInterval(()=>{sec--;tick();secCheck()},1000);tick();secCheck();
+let warns=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){warns++;document.getElementById('w').textContent=Math.min(warns,3);if(warns>=3){alert('3 warnings. Test is being submitted.');finish()}else alert('Warning '+warns+'/3: do not leave the exam tab.')}});
+window.onbeforeunload=e=>{if(!done){e.preventDefault();return''}};
+render();
+</script></body></html>

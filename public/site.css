@@ -1,0 +1,9 @@
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#1d2433;background:#f6f8fb;line-height:1.55}.w{max-width:1050px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid #dde3ee}.nav{display:flex;justify-content:space-between;align-items:center;height:56px}.nav nav a{margin-left:16px;text-decoration:none;color:#1d2433}
+.logo{font-weight:800;font-size:20px;color:#1b5e9b;text-decoration:none}.btn,button.btn{background:#1b5e9b;color:#fff!important;padding:8px 14px;border-radius:6px;border:0;cursor:pointer;text-decoration:none;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{background:#fff;border:1px solid #dde3ee;border-radius:8px;padding:16px}.card h3{margin:0 0 6px}
+.hero{padding:40px 0 10px}.hero h1{font-size:34px;margin:0 0 8px}input,select,textarea{width:100%;padding:9px;margin:4px 0 12px;border:1px solid #bcc6d6;border-radius:6px;font:inherit;box-sizing:border-box}
+.form{max-width:420px;margin:30px auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #dde3ee;padding:8px;text-align:left}.err{color:#c0392b}
+footer{margin-top:40px;padding:20px 0;border-top:1px solid #dde3ee;font-size:13px;color:#667}footer a{margin-right:12px}.ok{color:#1a7f37}.bad{color:#c0392b}
+
+button.lnk{background:none;border:0;color:#1d2433;font:inherit;cursor:pointer;margin-left:16px;padding:0}.faq h3{font-size:16px;margin:14px 0 2px}.post p{max-width:70ch}.flash{background:#e6f4ea;border:1px solid #a5d6b0;padding:8px 12px;border-radius:6px}.sec h2{margin-top:28px}

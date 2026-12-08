@@ -1,0 +1,2 @@
+<%- include('head') %><div class="form card"><h1>Forgot password</h1><% if(sent){ %><p>If that email is registered, a reset link has been sent. It is valid for 1 hour.</p><% if(devLink){ %><p class="err">Dev mode (email service not configured): <a href="<%= devLink %>">reset link</a></p><% } %><% }else{ %>
+<form method="post" action="/forgot"><input type="hidden" name="_csrf" value="<%= csrf %>"><label>Email</label><input type="email" name="email" required><button class="btn">Send reset link</button></form><% } %></div><%- include('foot') %>
