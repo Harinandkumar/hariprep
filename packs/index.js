@@ -20,10 +20,30 @@ async function gatePapers(db){const e=await db.get("SELECT id FROM exams WHERE s
   else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,m.slug,m.title,180,null,GVER]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[m.slug])).id}
   for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
   console.log('gate added',m.slug)}}
+
+const SVER='s1';
+const STLINKS=[{o:0,t:'Bihar STET 2026 exam pattern: 150 MCQs, 150 marks, 150 minutes, no negative marking (Shiksha)',u:'https://www.shiksha.com/exams/bihar-stet-exam-pattern'},{o:0,t:'Bihar STET 2026 notification (Times of India)',u:'https://timesofindia.indiatimes.com/education/news/bihar-stet-2026-notification-released-check-application-dates-eligibility-and-fees/articleshow/133310426.cms'},{o:0,t:'Bihar School Examination Board (official site)',u:'https://biharboardonline.bihar.gov.in/'}];
+async function stetPaper(db){
+ let qs;try{qs=require('./stet2026.json')}catch(x){return}
+ if(qs.length!==150||qs.some(q=>q.marks!==1||q.neg!==0)){console.log('stet check failed');return}
+ let e=await db.get("SELECT id FROM exams WHERE slug='bihar-stet'");
+ const faqs=JSON.stringify([{q:'Is there negative marking in Bihar STET?',a:'No. Each correct answer carries 1 mark and a wrong or blank answer carries 0.'},{q:'How many questions and how much time?',a:'150 multiple-choice questions for 150 marks in 2 hours 30 minutes, computer based.'},{q:'Is this mock the real paper?',a:'The paper on this page is the Bihar STET 2026 Computer Science Paper 2 (7 November 2026) as shown in a candidate\'s official response sheet. Candidate details were removed. Questions are shown in English and Hindi.'}]);
+ const desc='Bihar STET (Secondary Teacher Eligibility Test) mock tests for Paper 2 Computer Science: 150 single-correct MCQs, 1 mark each, no negative marking, 2.5 hours, questions in English and Hindi.';
+ const pat='Bihar STET 2026 is a computer based test. 150 multiple-choice questions, 1 mark for each correct answer, no negative marking, 2 hours 30 minutes. Paper 2 is for higher secondary (classes 11 and 12). Questions are bilingual (English and Hindi). Check the official BSEB notification for the latest rules.';
+ if(!e){await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',['bihar-stet','Bihar STET','ssc',desc,pat,'Paper 2 Computer Science: theory of computation, data structures, operating systems, databases, networks, programming, multimedia, plus teaching aptitude and general sections as in the real paper.','Postgraduate degree with B.Ed. in the subject, as per the BSEB notification for Paper 2. Check the official notification.',faqs]);e=await db.get("SELECT id FROM exams WHERE slug='bihar-stet'")}
+ await db.run('UPDATE exams SET links=?,faqs=? WHERE id=?',[JSON.stringify(STLINKS),faqs,e.id]);
+ const slug='bihar-stet-2026-cs-paper-2-7-nov-2026',title='Bihar STET 2026 CS Paper 2 (7 Nov 2026)';
+ const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[slug]);if(ex&&ex.ver===SVER)return;
+ let tid;
+ if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[SVER,title,ex.id]);tid=ex.id}
+ else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,slug,title,150,null,SVER]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[slug])).id}
+ for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
+ console.log('stet added')}
 module.exports=async db=>{
  try{await db.exec('ALTER TABLE exams ADD COLUMN links TEXT')}catch(e){}
  try{await db.exec('ALTER TABLE tests ADD COLUMN ver TEXT')}catch(e){}
  await gatePapers(db);
+ await stetPaper(db);
  const e=await db.get("SELECT id,pattern FROM exams WHERE slug='ibps-po'");if(!e)return;
  await db.run('UPDATE exams SET links=? WHERE id=?',[JSON.stringify(LINKS),e.id]);
  if(!/Mains \(full-length/.test(e.pattern||''))await db.run('UPDATE exams SET pattern=? WHERE id=?',[(e.pattern||'')+MAINS,e.id]);
