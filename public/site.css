@@ -7,3 +7,15 @@ header{background:#fff;border-bottom:1px solid #dde3ee}.nav{display:flex;justify
 footer{margin-top:40px;padding:20px 0;border-top:1px solid #dde3ee;font-size:13px;color:#667}footer a{margin-right:12px}.ok{color:#1a7f37}.bad{color:#c0392b}
 
 button.lnk{background:none;border:0;color:#1d2433;font:inherit;cursor:pointer;margin-left:16px;padding:0}.faq h3{font-size:16px;margin:14px 0 2px}.post p{max-width:70ch}.flash{background:#e6f4ea;border:1px solid #a5d6b0;padding:8px 12px;border-radius:6px}.sec h2{margin-top:28px}
+
+img,video{max-width:100%;height:auto}.w{overflow-wrap:anywhere}
+@media (max-width:640px){
+.nav{height:auto;flex-wrap:wrap;padding:8px 16px;gap:6px}.nav nav{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.nav nav a,button.lnk{margin-left:0}
+.hero{padding:22px 0 6px}.hero h1{font-size:26px;line-height:1.2}
+.form{margin:16px auto}input,select,textarea,.btn,button.btn{font-size:16px}.btn,button.btn{display:inline-block;padding:11px 16px}
+table{display:block;overflow-x:auto;max-width:100%;font-size:14px}td,th{padding:6px}th{white-space:nowrap}
+.grid{grid-template-columns:1fr}.card{padding:14px}
+h1{font-size:24px}h2{font-size:20px}
+footer a{display:inline-block;margin:0 12px 6px 0}
+}
+@media (max-width:640px){td:first-child{min-width:110px}}
