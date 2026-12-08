@@ -18,5 +18,6 @@ impl.init=async()=>{for(const s of [
 `CREATE TABLE IF NOT EXISTS resets(id ${PK},user_id INT,token_hash TEXT,exp BIGINT,used INT DEFAULT 0)`,
 `CREATE TABLE IF NOT EXISTS posts(id ${PK},slug TEXT UNIQUE,title TEXT,excerpt TEXT,body TEXT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS mock_requests(id ${PK},user_id INT,exam TEXT,note TEXT,filename TEXT,size INT,pdf ${isPg?'BYTEA':'BLOB'},status TEXT DEFAULT 'pending',created BIGINT,done_at BIGINT,mock_url TEXT)`,
+`CREATE TABLE IF NOT EXISTS mock_messages(id ${PK},request_id INT,sender TEXT,body TEXT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY,data TEXT,exp BIGINT)`]) await impl.exec(s)};
 module.exports=impl;

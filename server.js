@@ -101,26 +101,40 @@ app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a
 function parseCSV(s){const rows=[];let row=[],f='',inq=false;for(let i=0;i<s.length;i++){const c=s[i];if(inq){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else inq=false}else f+=c}else if(c=='"')inq=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
 const LET='ABCDEF';
 
-// ---- mock requests (login required; PDFs stored in the database, admin-only download) ----
+// ---- mock requests: login required; PDF (optional) stored in the database; per-request message thread; admin-only PDF ----
 const MAXPDF=15*1024*1024;
-app.get('/request-mock',need,A(async(q,r)=>{const mine=await db.all('SELECT id,exam,status,created,mock_url FROM mock_requests WHERE user_id=? ORDER BY id DESC LIMIT 20',[q.session.user.id]);r.render('request_mock',{mine,title:'Request a mock | '+SITE,desc:'Send us a PDF and ask for a mock test.',canon:BASE+'/request-mock',noindex:true})}));
-app.post('/request-mock',need,rl('reqmock',5,36e5),(q,r,n)=>express.raw({type:'*/*',limit:MAXPDF})(q,r,e=>e&&e.type==='entity.too.large'?r.status(413).json({error:'File is too large. Maximum 15 MB.'}):n(e)),A(async(q,r)=>{
- const b=Buffer.isBuffer(q.body)?q.body:null;
- if(!b||!b.length)return r.status(400).json({error:'Please choose a PDF file.'});
- if(b.length>MAXPDF)return r.status(413).json({error:'File is too large. Maximum 15 MB.'});
- if(b.slice(0,5).toString('latin1')!=='%PDF-')return r.status(400).json({error:'Only PDF files are accepted.'});
- const exam=String(q.query.exam||'').trim().slice(0,150),note=String(q.query.note||'').trim().slice(0,1500);
- const fn=String(q.query.filename||'upload.pdf').replace(/[^\w.\- ]+/g,'_').slice(0,100);
+const tooBig=(q,r,n)=>express.raw({type:'application/pdf',limit:MAXPDF})(q,r,e=>e&&e.type==='entity.too.large'?r.status(413).json({error:'File is too large. Maximum 15 MB.'}):n(e));
+const uid=q=>q.session.user.id;
+app.get('/request-mock',need,A(async(q,r)=>{const mine=await db.all('SELECT m.id,m.exam,m.status,m.created,m.mock_url,(SELECT count(*) FROM mock_messages x WHERE x.request_id=m.id) nm,(SELECT sender FROM mock_messages x WHERE x.request_id=m.id ORDER BY x.id DESC LIMIT 1) last FROM mock_requests m WHERE m.user_id=? ORDER BY m.id DESC LIMIT 30',[uid(q)]);r.render('request_mock',{mine,title:'Request a mock | '+SITE,desc:'Ask for a mock test with a PDF or a message.',canon:BASE+'/request-mock',noindex:true})}));
+app.post('/request-mock',need,rl('reqmock',8,36e5),tooBig,A(async(q,r)=>{
+ let exam,msg,pdf=null;const js=q.is('application/json');
+ if(js){exam=String(q.body.exam||'');msg=String(q.body.message||'')}
+ else{const b=Buffer.isBuffer(q.body)?q.body:null;exam=String(q.query.exam||'');msg=String(q.query.note||'');
+  if(!b||!b.length)return r.status(400).json({error:'Please choose a PDF file or write a message.'});
+  if(b.slice(0,5).toString('latin1')!=='%PDF-')return r.status(400).json({error:'Only PDF files are accepted.'});pdf=b}
+ exam=exam.trim().slice(0,150);msg=msg.trim().slice(0,2000);
  if(!exam)return r.status(400).json({error:'Please enter the exam name.'});
- const n=await db.get('SELECT count(*) c FROM mock_requests WHERE user_id=? AND created>?',[q.session.user.id,Date.now()-864e5]);if(Number(n.c)>=10)return r.status(429).json({error:'Daily request limit reached. Please try again tomorrow.'});
- await db.run('INSERT INTO mock_requests(user_id,exam,note,filename,size,pdf,status,created) VALUES(?,?,?,?,?,?,?,?)',[q.session.user.id,exam,note,fn,b.length,b,'pending',Date.now()]);
- r.json({ok:1})}));
-app.get('/admin/requests',need,adm,A(async(q,r)=>{const rows=await db.all('SELECT m.id,m.exam,m.note,m.filename,m.size,m.status,m.created,m.done_at,m.mock_url,u.name uname,u.email uemail FROM mock_requests m LEFT JOIN users u ON u.id=m.user_id ORDER BY (m.status=\'pending\') DESC,m.id DESC LIMIT 200');r.render('admin_requests',{rows,title:'Mock requests',flash:q.query.m||null})}));
-app.get('/admin/requests/:id/pdf',need,adm,A(async(q,r)=>{const m=await db.get('SELECT filename,pdf FROM mock_requests WHERE id=?',[N(q.params.id)]);if(!m)return r.status(404).render('msg',{h:'Not found'});
+ if(!pdf&&!msg)return r.status(400).json({error:'Please write a message or attach a PDF.'});
+ const n=await db.get('SELECT count(*) c FROM mock_requests WHERE user_id=? AND created>?',[uid(q),Date.now()-864e5]);if(Number(n.c)>=10)return r.status(429).json({error:'Daily request limit reached. Please try again tomorrow.'});
+ const fn=String(q.query.filename||'upload.pdf').replace(/[^\w.\- ]+/g,'_').slice(0,100),now=Date.now();
+ const x=await db.run('INSERT INTO mock_requests(user_id,exam,note,filename,size,pdf,status,created) VALUES(?,?,?,?,?,?,?,?)',[uid(q),exam,msg,pdf?fn:null,pdf?pdf.length:0,pdf,'pending',now]);
+ await db.run('INSERT INTO mock_messages(request_id,sender,body,created) VALUES(?,?,?,?)',[x.id,'user',msg||'(PDF attached)',now]);
+ r.json({ok:1,id:x.id})}));
+const myReq=async(q)=>db.get('SELECT id,exam,status,created,mock_url,filename,size FROM mock_requests WHERE id=? AND user_id=?',[N(q.params.id),uid(q)]);
+app.get('/request-mock/:id',need,A(async(q,r)=>{const m=await myReq(q);if(!m)return r.status(404).render('msg',{h:'Not found'});const msgs=await db.all('SELECT sender,body,created FROM mock_messages WHERE request_id=? ORDER BY id',[m.id]);r.render('request_thread',{m,msgs,title:'Mock request | '+SITE,desc:'',canon:BASE+'/request-mock',noindex:true})}));
+app.post('/request-mock/:id/message',need,rl('reqmsg',40,36e5),A(async(q,r)=>{const m=await myReq(q);if(!m)return r.status(404).render('msg',{h:'Not found'});const t=String(q.body.message||'').trim().slice(0,2000);
+ const c=await db.get('SELECT count(*) c FROM mock_messages WHERE request_id=?',[m.id]);
+ if(t&&Number(c.c)<200){await db.run('INSERT INTO mock_messages(request_id,sender,body,created) VALUES(?,?,?,?)',[m.id,'user',t,Date.now()]);if(m.status==='done')await db.run("UPDATE mock_requests SET status='pending',done_at=NULL WHERE id=?",[m.id])}
+ r.redirect('/request-mock/'+m.id)}));
+app.get('/admin/requests',need,adm,A(async(q,r)=>{const rows=await db.all("SELECT m.id,m.exam,m.filename,m.size,m.status,m.created,m.mock_url,u.name uname,u.email uemail,(SELECT count(*) FROM mock_messages x WHERE x.request_id=m.id) nm,(SELECT sender FROM mock_messages x WHERE x.request_id=m.id ORDER BY x.id DESC LIMIT 1) last,(SELECT body FROM mock_messages x WHERE x.request_id=m.id ORDER BY x.id DESC LIMIT 1) lastbody FROM mock_requests m LEFT JOIN users u ON u.id=m.user_id ORDER BY m.id DESC LIMIT 300");r.render('admin_requests',{rows,title:'Mock requests',flash:q.query.m||null})}));
+app.get('/admin/requests/:id',need,adm,A(async(q,r)=>{const m=await db.get('SELECT m.id,m.exam,m.filename,m.size,m.status,m.created,m.mock_url,u.name uname,u.email uemail FROM mock_requests m LEFT JOIN users u ON u.id=m.user_id WHERE m.id=?',[N(q.params.id)]);if(!m)return r.status(404).render('msg',{h:'Not found'});const msgs=await db.all('SELECT sender,body,created FROM mock_messages WHERE request_id=? ORDER BY id',[m.id]);r.render('admin_request',{m,msgs,title:'Mock request #'+m.id,flash:q.query.m||null})}));
+app.get('/admin/requests/:id/pdf',need,adm,A(async(q,r)=>{const m=await db.get('SELECT filename,pdf FROM mock_requests WHERE id=?',[N(q.params.id)]);if(!m||!m.pdf)return r.status(404).render('msg',{h:'No PDF attached'});
  r.set({'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="'+String(m.filename||'request.pdf').replace(/"/g,'')+'"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});r.send(Buffer.from(m.pdf))}));
-app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
- if(u&&!/^\/[A-Za-z0-9\/_\-.?=&]*$/.test(u)&&!/^https:\/\/[^\s]+$/.test(u))return r.redirect('/admin/requests?m='+encodeURIComponent('Mock link must start with / or https://'));
- await db.run('UPDATE mock_requests SET status=?,done_at=?,mock_url=? WHERE id=?',[st,st==='done'?Date.now():null,u||null,N(q.params.id)]);r.redirect('/admin/requests?m=Saved')}));
+app.post('/admin/requests/:id/reply',need,adm,A(async(q,r)=>{const id=N(q.params.id),t=String(q.body.message||'').trim().slice(0,4000);if(!await db.get('SELECT id FROM mock_requests WHERE id=?',[id]))return r.status(404).render('msg',{h:'Not found'});
+ if(t)await db.run('INSERT INTO mock_messages(request_id,sender,body,created) VALUES(?,?,?,?)',[id,'admin',t,Date.now()]);r.redirect('/admin/requests/'+id+'?m=Reply sent')}));
+app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const id=N(q.params.id),st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
+ if(u&&!/^\/[A-Za-z0-9\/_\-.?=&]*$/.test(u)&&!/^https:\/\/[^\s]+$/.test(u))return r.redirect('/admin/requests/'+id+'?m='+encodeURIComponent('Mock link must start with / or https://'));
+ await db.run('UPDATE mock_requests SET status=?,done_at=?,mock_url=? WHERE id=?',[st,st==='done'?Date.now():null,u||null,id]);r.redirect('/admin/requests/'+id+'?m=Saved')}));
 app.get('/admin',need,adm,A(async(q,r)=>r.render('admin',{exams:await db.all('SELECT * FROM exams'),tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})));
 app.post('/admin/exam',need,adm,A(async(q,r)=>{const b=q.body;const faqs=(b.faqs||'').split('\n').map(l=>l.split('|')).filter(x=>x.length>1).map(x=>({q:x[0].trim(),a:x.slice(1).join('|').trim()}));
  await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',[b.slug.trim(),b.name,b.ui_type,b.description,b.pattern,b.syllabus,b.eligibility,JSON.stringify(faqs)]);r.redirect('/admin?m=Exam added')}));

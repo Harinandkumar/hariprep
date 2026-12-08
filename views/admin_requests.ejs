@@ -1,8 +1,6 @@
 <%- include('head') %><h1>Mock requests</h1><p><a href="/admin">Back to admin</a></p><% if(flash){ %><p class="flash"><%= flash %></p><% } %>
-<p>Pending: <%= rows.filter(function(x){return x.status==='pending'}).length %> | Total shown: <%= rows.length %></p>
-<div style="overflow-x:auto"><table><tr><th>#</th><th>Submitted</th><th>Exam</th><th>From</th><th>Note</th><th>PDF</th><th>Status</th></tr>
-<% rows.forEach(function(x){ %><tr><td><%= x.id %></td><td><%= new Date(Number(x.created)).toISOString().replace('T',' ').slice(0,16) %> UTC</td><td><%= x.exam %></td><td><%= x.uname||'' %><br><small><%= x.uemail||'' %></small></td><td style="max-width:280px;white-space:pre-wrap"><%= x.note||'' %></td>
-<td><a href="/admin/requests/<%= x.id %>/pdf"><%= x.filename %></a><br><small><%= Math.round(Number(x.size)/1024) %> KB</small></td>
-<td><form method="post" action="/admin/requests/<%= x.id %>/status"><input type="hidden" name="_csrf" value="<%= csrf %>"><b><%= x.status %></b><input name="mock_url" value="<%= x.mock_url||'' %>" placeholder="/mock/slug/start (optional)"><button class="btn" name="status" value="<%= x.status==='done'?'pending':'done' %>"><%= x.status==='done'?'Reopen':'Mark done' %></button></form></td></tr><% }) %></table></div>
+<p>Pending: <%= rows.filter(function(x){return x.status==='pending'}).length %> | Total shown: <%= rows.length %> (newest first)</p>
+<div style="overflow-x:auto"><table><tr><th>#</th><th>Submitted</th><th>Exam</th><th>From</th><th>PDF</th><th>Thread</th><th>Status</th></tr>
+<% rows.forEach(function(x){ %><tr><td><a href="/admin/requests/<%= x.id %>"><%= x.id %></a></td><td><%= new Date(Number(x.created)).toISOString().replace('T',' ').slice(0,16) %> UTC</td><td><a href="/admin/requests/<%= x.id %>"><%= x.exam %></a></td><td><%= x.uname||'' %><br><small><%= x.uemail||'' %></small></td><td><% if(x.filename){ %><a href="/admin/requests/<%= x.id %>/pdf"><%= x.filename %></a><br><small><%= Math.round(Number(x.size)/1024) %> KB</small><% }else{ %>-<% } %></td><td><%= x.nm %> msg<%= x.last==='user'?' (awaiting reply)':'' %><br><small><%= (x.lastbody||'').slice(0,80) %></small></td><td><b><%= x.status %></b></td></tr><% }) %></table></div>
 <% if(!rows.length){ %><p>No requests yet.</p><% } %>
 <%- include('foot') %>

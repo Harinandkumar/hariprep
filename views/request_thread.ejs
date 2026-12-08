@@ -1,0 +1,5 @@
+<%- include('head') %><p><a href="/request-mock">&larr; My requests</a></p><h1><%= m.exam %></h1>
+<p>Status: <b><%= m.status==='done'?'Done':'Pending' %></b><% if(m.mock_url){ %> | <a href="<%= m.mock_url %>">Open the mock</a><% } %><% if(m.filename){ %> | PDF sent: <%= m.filename %><% } %></p>
+<div class="thread"><% msgs.forEach(function(x){ %><div class="card" style="margin:10px 0;<%= x.sender==='admin'?'border-left:4px solid #1b5e9b;background:#f0f6fc':'' %>"><small><b><%= x.sender==='admin'?'HariPrep team':'You' %></b> | <%= new Date(Number(x.created)).toISOString().replace('T',' ').slice(0,16) %> UTC</small><div style="white-space:pre-wrap;margin-top:6px"><%= x.body %></div></div><% }) %></div>
+<form class="card" method="post" action="/request-mock/<%= m.id %>/message"><input type="hidden" name="_csrf" value="<%= csrf %>"><label>Add a message<textarea name="message" maxlength="2000" required placeholder="Ask a question or add details"></textarea></label><button class="btn">Send</button></form>
+<%- include('foot') %>
