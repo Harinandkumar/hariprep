@@ -10,7 +10,7 @@ const MAINS=' Mains (full-length pattern mocks on HariPrep): 155 objective quest
 const VER='4';
 const GATE=[{slug:'gate-cse-2025-official-paper',title:'GATE CSE 2025 Official Paper (CS1)',file:'./gate2025.json'},{slug:'gate-cse-2024-official-paper',title:'GATE CSE 2024 Official Paper (CS1)',file:'./gate2024.json'}];
 const GLINKS=[{o:1,t:'GATE 2025 master question papers and answer keys (IIT Roorkee)',u:'https://gate2025.iitr.ac.in/question-papers.html'},{o:1,t:'GATE 2025 CS1 question paper (PDF)',u:'https://gate2025.iitr.ac.in/doc/2025/2025_QP/CS1.pdf'},{o:1,t:'GATE 2025 CS1 answer key (PDF)',u:'https://gate2025.iitr.ac.in/doc/2025/2025_Key/CS1_Keys.pdf'},{o:1,t:'GATE 2024 CS1 question paper (PDF, GATE archive hosted by IIT Guwahati)',u:'https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf'},{o:1,t:'GATE 2024 CS1 final answer key (PDF, same archive)',u:'https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf'}];
-const GVER='g1';
+const GVER='g2';
 async function gatePapers(db){const e=await db.get("SELECT id FROM exams WHERE slug='gate-cse'");if(!e)return;
  await db.run('UPDATE exams SET links=? WHERE id=?',[JSON.stringify(GLINKS),e.id]);
  for(const m of GATE){let qs;try{qs=require(m.file)}catch(x){continue}

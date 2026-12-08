@@ -37,6 +37,27 @@
 #cd{width:100%;box-sizing:border-box;border:1px solid #888;padding:8px;margin:6px 0;text-align:right;font:18px monospace;height:34px;overflow:hidden}#cp{padding:0 8px 8px}
 .cg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.cg button{padding:8px 0;font-size:13px;border:1px solid #999;background:#f3f3f3;cursor:pointer}.cg .op{background:#dfe6ef}.cg .eq{background:var(--accent);color:#fff}.basic .sci{display:none}
 
+.t-gate{--head:#363636;--accent:#147eb3;background:#fff;font-size:13px}
+.t-gate .gtop{background:#363636;padding:3px 10px;font-size:12px}.t-gate .gtop b{color:#f5d90a;font-size:13px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-gate .gtop span{max-width:none;overflow:visible}.t-gate .gtop a{color:#fff;font-weight:bold;margin-left:16px;text-decoration:none;white-space:nowrap}
+.t-gate .hdr2{background:#eee;border:0;padding:5px 10px;gap:10px}.t-gate .gpill{background:#147eb3;color:#fff;border-radius:14px;padding:3px 14px;font-weight:bold;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-gate .gpill i{display:inline-block;width:14px;height:14px;line-height:14px;border:1px solid #fff;border-radius:50%;text-align:center;font-size:10px;margin-left:6px}
+.t-gate .hc{flex:1;font-size:12px}.t-gate .timer{font-size:14px}.t-gate .timer span{background:none;color:#000;padding:0;font-family:Arial,sans-serif}
+.t-gate .gsec{background:#fff;padding:5px 10px 0;font-weight:bold;font-size:12px}
+.t-gate .tabs{border-bottom:1px solid #147eb3;padding:4px 10px 5px;gap:6px}.t-gate .tab{border:1px solid #147eb3;border-radius:3px;background:#fff;color:#147eb3;padding:5px 14px;font-weight:normal;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-gate .tab.act{background:#147eb3;color:#fff}
+.t-gate .calc{background:#fff;border:1px solid #e59a1e;color:#c46f00;border-radius:3px}
+.t-gate .left{border-right:0}.t-gate .qhead{flex-direction:column;padding:0;border:0}.t-gate #mk{order:-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px 12px;font-weight:normal;font-size:12px}.t-gate #mk .p{color:#1a9a2f}.t-gate #mk .n{color:#d62d20}
+.t-gate #qt{border:1px solid #bbb;background:#fff;padding:6px 12px;font-weight:bold;font-size:14px;border-radius:2px}
+.t-gate .qbody{border:1px solid #ccc;margin:0 8px;padding:12px 14px}.t-gate .opt{display:flex;align-items:center;gap:6px;margin:6px 0;padding:2px 0}.t-gate .opt input{flex:none;margin:0 6px 0 0}.t-gate .opt img{min-width:0;flex:0 1 auto}
+.t-gate .btns{background:#fff;border-top:1px solid #ccc;padding:8px 10px}.t-gate .b{border-radius:2px;border:1px solid #aaa;background:#fff;color:#222;font-weight:bold;padding:7px 12px}
+.t-gate .btns .v{order:1;background:#fff;color:#222;border-color:#aaa}.t-gate .btns .b:nth-child(2){order:2}.t-gate .btns .g{order:3;margin-left:auto;background:#147eb3;color:#fff;border-color:#147eb3}.t-gate .btns .sp,.t-gate .btns .sp+.b{display:none}
+.t-gate .right{width:270px;background:#e5f6fd}.t-gate .cand{background:#e5f6fd;border:0}.t-gate .av{background:#c9c9c9;border-radius:2px;color:#777}
+.t-gate .leg{background:#f8fbff;border:0}.t-gate .sh{font-weight:normal;color:#000}.t-gate .na{background:#d7d7d7;border:1px solid #bbb;border-radius:6px}.t-gate .nv{background:#d7d7d7}
+.t-gate .ans{background:#a2d72c;border-radius:10px 10px 4px 4px}.t-gate .not{background:#f9bca4;border-radius:4px 4px 10px 10px}
+.t-gate .mark,.t-gate .mans{background:#7b589e;color:#fff}.t-gate .mans:after{background:#a2d72c}
+.t-gate .sect{background:#1981b4}.t-gate .pal{grid-template-columns:repeat(4,1fr);background:#e5f6fd}.t-gate .pal .sh{width:100%;height:36px;max-width:48px}.t-gate .cur{outline:2px solid #147eb3}
+.t-gate .sum,.t-gate .hq{display:none}.t-gate .rb{background:#e5f6fd;border:0;justify-content:center}.t-gate .rb .sub{background:#5ca7cc;border-color:#5ca7cc;color:#fff;max-width:140px}
+.gfoot{background:#617b8c;color:#fff;text-align:center;font-size:11px;padding:3px}
+#gmod{display:none;position:fixed;inset:0;background:#0008;z-index:90;align-items:center;justify-content:center}.gmb{background:#fff;width:min(94vw,820px);max-height:88vh;display:flex;flex-direction:column}.gmh{display:flex;justify-content:space-between;background:#147eb3;color:#fff;padding:8px 12px}#gmc{overflow:auto;padding:12px;line-height:1.5}.gqp{border-bottom:1px solid #ddd;padding:8px 0}
+
 .pbtn,.pclose,.pback{display:none}
 @media (max-width:820px){
 body{height:100vh;height:100dvh}
@@ -55,12 +76,16 @@ body{height:100vh;height:100dvh}
 .pclose{display:block;position:absolute;right:6px;top:6px;z-index:2;background:#fff;border:1px solid #888;border-radius:4px;padding:6px 10px;font-weight:bold}
 .cand{padding-right:60px}.pal{grid-template-columns:repeat(5,1fr)}.pal .sh{width:44px;height:40px}
 .rb .b{min-height:44px}
+
+.t-gate .gtop span a{margin-left:10px}.t-gate .gpill{max-width:100%;order:-1;flex:1 0 100%}.t-gate .hc{flex:1 0 60%}
+.t-gate .btns{display:flex;flex-wrap:wrap}.t-gate .btns .b,.t-gate .btns .g,.t-gate .btns .v{grid-column:auto;flex:1 1 auto;min-height:38px;font-size:12px}.t-gate .btns .g{margin-left:0}
+.t-gate .opt{border:0;padding:4px 0}.t-gate .qbody{margin:0 4px;padding:8px}.t-gate .right{width:min(88vw,300px)}.t-gate .pal .sh{height:38px}
 #calcBox{left:8px!important;right:8px!important;top:70px!important;width:auto}
 .cg button{padding:12px 0;font-size:14px}
 }
 </style></head><body class="t-<%= t.ui_type %>" style="--head:<%= TH.head %>;--accent:<%= TH.accent %>">
-<div class="top"><b><%= t.en %> &nbsp;|&nbsp; <%= TH.label %></b><span><%= t.title %></span></div>
-<div class="hdr2"><div>Candidate: <b><%= locals.user?user.name:"Student" %></b> &nbsp; Reg No: <b><%= a.id %></b> &nbsp; <span class="warn">Warnings: <b id="w">0</b>/3</span></div><div class="timer">Time Left: <span id="t">--:--:--</span><button class="b pbtn" onclick="pal(1)">&#9776; Palette</button></div></div>
+<% if(t.ui_type=='gate'){ %><div class="top gtop"><b><%= t.title %></b><span><a href="#" onclick="gm('i');return false">&#9432; Instructions</a><a href="#" onclick="gm('q');return false">&#128196; Question Paper</a></span></div><% }else{ %><div class="top"><b><%= t.en %> &nbsp;|&nbsp; <%= TH.label %></b><span><%= t.title %></span></div><% } %>
+<div class="hdr2"><% if(t.ui_type=='gate'){ %><div class="gpill"><%= t.title %> <i>i</i></div><% } %><div class="hc">Candidate: <b><%= locals.user?user.name:"Student" %></b> &nbsp; Reg No: <b><%= a.id %></b> &nbsp; <span class="warn">Warnings: <b id="w">0</b>/3</span></div><div class="timer">Time Left : <span id="t">--:--:--</span><button class="b pbtn" onclick="pal(1)">&#9776; Palette</button></div></div><% if(t.ui_type=='gate'){ %><div class="gsec">Sections</div><% } %>
 <div class="main">
  <div class="left">
 <div class="tabs"><span id="tabs" style="display:flex;gap:4px"></span><% if(TH.calc){ %><button class="b calc" onclick="calcOpen()">&#128425; Calculator</button><% } %><% if(secTimes){ %><span class="calc" id="stime" style="font-weight:bold;margin-top:6px"></span><% } %></div>
@@ -79,9 +104,10 @@ body{height:100vh;height:100dvh}
   </div>
   <div class="sum" id="sum"></div><div class="sect" id="sn">Section: General Aptitude</div>
   <div class="pal" id="pal"></div>
-  <div class="rb"><button class="b">Question Paper</button><button class="b">Instructions</button><button class="b sub" onclick="submitAsk()">Submit</button></div>
+  <div class="rb"><button class="b hq" onclick="gm('q')">Question Paper</button><button class="b hq" onclick="gm('i')">Instructions</button><button class="b sub" onclick="submitAsk()">Submit</button></div>
  </div>
 </div>
+<% if(t.ui_type=='gate'){ %><div class="gfoot">HariPrep mock test &nbsp;|&nbsp; Based on the GATE CBT layout</div><div id="gmod"><div class="gmb"><div class="gmh"><b id="gmt"></b><span onclick="gmx()" style="cursor:pointer">&#10005;</span></div><div id="gmc"></div></div></div><% } %>
 <div id="calcBox" class="<%= TH.calc=='basic'?'basic':'' %>"><div class="ch" id="chd"><b>Calculator</b><span style="cursor:pointer" onclick="calcClose()">&#10005;</span></div><div id="cp"><div id="cd">0</div><div style="font-size:12px;margin-bottom:4px"><label><input type="radio" name="am" checked onclick="DEG=true"> Deg</label> <label><input type="radio" name="am" onclick="DEG=false"> Rad</label></div><div class="cg" id="cg"></div></div></div>
 <script>
 let DEG=true,EX='',LAST='';const cd=()=>document.getElementById('cd');
@@ -98,7 +124,7 @@ function calcOpen(){document.getElementById('calcBox').style.display='block'}fun
 document.addEventListener('keydown',e=>{if(document.getElementById('calcBox').style.display=='block'&&!(e.target.tagName=='INPUT')){if(/^[0-9+\-*\/().]$/.test(e.key)){ck(e.key)}else if(e.key=='Enter')ck('=');else if(e.key=='Backspace')ck('<-')}});
 </script>
 <script>
-const SEC=[];const QS=<%- JSON.stringify(qs).replace(/</g,'\\u003c') %>;QS.forEach(q=>{let s=SEC.find(x=>x.n==q.section);if(!s){s={n:q.section,q:[]};SEC.push(s)}s.q.push(q)});
+const GATE=<%= t.ui_type=='gate' %>;const SEC=[];const QS=<%- JSON.stringify(qs).replace(/</g,'\\u003c') %>;QS.forEach(q=>{let s=SEC.find(x=>x.n==q.section);if(!s){s={n:q.section,q:[]};SEC.push(s)}s.q.push(q)});
 const ATT=<%= a.id %>;let sec=<%= left %>;const saved=<%- JSON.stringify(saved).replace(/</g,'\\u003c') %>;
 let S=0,I=0;const st={};const resp=saved;const k=(s,i)=>s+"-"+i;
 SEC.forEach((s,si)=>s.q.forEach((q,i)=>{if(resp[q.id]!==undefined)st[k(si,i)]={v:1,a:1}}));
@@ -110,17 +136,22 @@ function readDraft(){const q=cur();if(q.type=='NAT'){const v=document.getElement
  const c=[...document.querySelectorAll('.opt input')].map((e,i)=>e.checked?i:-1).filter(i=>i>=0);if(q.type=='MCQ')return c.length?c[0]:undefined;return c.length?c:undefined}
 function render(){const q=cur();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
  document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('act',i==S));
- document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent="Question "+(I+1);
- document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
+ document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent=(GATE?"Question No. ":"Question ")+(I+1);
+ if(GATE){const ng=q.type=='MCQ'&&q.neg?(Math.abs(q.neg*3-1)<.01?'1/3':Math.abs(q.neg*3-2)<.01?'2/3':String(Math.round(q.neg*100)/100)):'0';document.getElementById('mk').innerHTML='<span><b>Question Type: '+q.type+'</b></span><span>Marks for correct answer: <b class="p">'+q.marks+'</b> | Negative Marks: <b class="n">'+ng+'</b></span>'}else document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
  const sv=resp[q.id];let h=qhtml(q.text);
  if(q.type=='NAT')h+='<div class="nat">Enter your answer:<br><br><input type="text" id="nin" readonly value="'+(sv===undefined?'':sv)+'" placeholder="use keypad"><div class="keys">'+"789456123 0.-".split("").map(c=>c==" "?"<span></span>":"<button class=b onclick=\"kp('"+c+"')\">"+c+"</button>").join("")+'<button class=b onclick="kp(\'B\')">&#9003;</button><button class=b onclick="kp(\'C\')">Clr</button></div></div>';
- else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+')'+(o?' '+esc(o):'')+'</label>').join('');
+ else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+')'+ohtml(o)+'</label>').join('');
  document.getElementById('qb').innerHTML=h;
  const p=document.getElementById('pal');p.innerHTML='';SEC[S].q.forEach((_,i)=>{const d=document.createElement('span');d.className='sh '+cls(S,i)+(i==I?' cur':'');d.textContent=i+1;d.onclick=()=>{I=i;render();pal(0)};p.appendChild(d)});
  const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));c.forEach((n,i)=>document.getElementById('c'+i).textContent=n);
  const cs=[0,0,0,0,0];SEC[S].q.forEach((_,i)=>cs[m[cls(S,i)]]++);document.getElementById('sum').innerHTML='<b>Section summary</b> &nbsp; Answered: '+(cs[2]+cs[4])+' &nbsp; Not answered: '+cs[1]+' &nbsp; Marked: '+(cs[3]+cs[4])+' &nbsp; Not visited: '+cs[0]}
-function qhtml(t){const m=String(t).match(/^\[\[img:([^\]]+)\]\]$/);return m?'<p><img class="qimg" style="display:block;width:100%;max-width:840px;height:auto;border:1px solid #cfd6df;background:#fff" src="'+esc(m[1])+'" alt="Question image (official paper page)"></p>':'<p>'+esc(t)+'</p>'}
+function imgm(t){return String(t).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/)}
+function imgtag(m,mx){const w=m[2]?+m[2]:0;return '<img class="qimg" src="'+esc(m[1])+'" alt="" style="'+(w?'width:'+Math.min(w,mx)+'px;':'')+'max-width:100%;height:auto;background:#fff">'}
+function qhtml(t){const m=imgm(t);return m?'<p style="margin:0 0 6px">'+imgtag(m,680)+'</p>':'<p>'+esc(t)+'</p>'}
+function ohtml(o){const m=o&&imgm(o);return m?' '+imgtag(m,640):(o?' '+esc(o):'')}
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function gm(k){const e=document.getElementById('gmod');if(!e)return;document.getElementById('gmt').textContent=k=='i'?'Instructions':'Question Paper: '+SEC[S].n;document.getElementById('gmc').innerHTML=k=='i'?'<ol><li>Total duration of the examination is <%= t.duration %> minutes. The timer at the top right shows the time left.</li><li>The question palette shows the status of each question: Not Visited, Not Answered, Answered, Marked for Review, and Answered &amp; Marked for Review (will also be evaluated).</li><li>Use Save &amp; Next to save your answer and move on. Mark for Review &amp; Next saves it and marks it for review. Clear Response removes your answer.</li><li>MCQ has negative marking as shown for each question. MSQ and NAT have none.</li><li>Do not leave the exam tab. Three warnings submit the test.</li></ol>':SEC[S].q.map((q,i)=>'<div class="gqp"><b>Question No. '+(i+1)+'</b>'+qhtml(q.text)+(q.options.some(x=>x)?q.options.map((o,j)=>'<div>('+"ABCDEF"[j]+')'+ohtml(o)+'</div>').join(''):'')+'</div>').join('');e.style.display='flex'}
+function gmx(){document.getElementById('gmod').style.display='none'}
 function pal(o){document.getElementById('rt').classList.toggle('open',!!o);document.getElementById('pb').classList.toggle('open',!!o)}
 function kp(c){const e=document.getElementById('nin');if(c=='B')e.value=e.value.slice(0,-1);else if(c=='C')e.value='';else e.value+=c}
 function persist(){fetch('/attempt/'+ATT+'/save',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).catch(()=>{})}
