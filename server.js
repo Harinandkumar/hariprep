@@ -12,7 +12,7 @@ class Store extends session.Store{constructor(){super()}
  destroy(sid,cb){db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}}
 const SECRET=process.env.SESSION_SECRET||(PROD?crypto.randomBytes(32).toString('hex'):'dev-secret');
 app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:false,cookie:{maxAge:7*864e5,httpOnly:true,sameSite:'lax',secure:PROD}}));
-app.use(express.static('public',{maxAge:PROD?'1d':0}));
+app.locals.ver=(process.env.RENDER_GIT_COMMIT||String(Date.now())).slice(0,10);app.use(express.static('public',{maxAge:PROD?'1d':0,setHeaders:(r,p)=>{if(/\.(css|js|html)$/.test(p)&&!p.includes('/gate/'))r.setHeader('Cache-Control','no-cache')}}));
 const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
 // CSRF
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;
