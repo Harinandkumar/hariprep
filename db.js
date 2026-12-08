@@ -1,9 +1,9 @@
 // Tiny async DB layer: SQLite for local dev, Postgres when DATABASE_URL is set.
 const isPg=!!process.env.DATABASE_URL;let impl;
-if(isPg){const{Pool}=require('pg');const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='0'?false:{rejectUnauthorized:false}});
+if(isPg){const pg=require('pg');pg.types.setTypeParser(20,Number);const{Pool}=pg;const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='0'?false:{rejectUnauthorized:false}});
  const cv=s=>{let i=0;return s.replace(/\?/g,()=>'$'+(++i))};
  impl={all:async(s,p=[])=>(await pool.query(cv(s),p)).rows,get:async(s,p=[])=>(await pool.query(cv(s),p)).rows[0],
-  run:async(s,p=[])=>{const ins=/^\s*insert/i.test(s)&&!/returning/i.test(s);const r=await pool.query(cv(s)+(ins?' RETURNING id':''),p);return{id:ins&&r.rows[0]?r.rows[0].id:null,changes:r.rowCount}},
+  run:async(s,p=[])=>{const ins=/^\s*insert/i.test(s)&&!/returning/i.test(s)&&!/into\s+sessions/i.test(s);const r=await pool.query(cv(s)+(ins?' RETURNING id':''),p);return{id:ins&&r.rows[0]?r.rows[0].id:null,changes:r.rowCount}},
   exec:async s=>{await pool.query(s)}}}
 else{const D=require('better-sqlite3');const d=new D(process.env.DB||'hariprep.db');
  impl={all:async(s,p=[])=>d.prepare(s).all(...p),get:async(s,p=[])=>d.prepare(s).get(...p),run:async(s,p=[])=>{const r=d.prepare(s).run(...p);return{id:Number(r.lastInsertRowid),changes:r.changes}},exec:async s=>{d.exec(s)}}}
