@@ -112,13 +112,14 @@ function render(){const q=cur();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
  document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('act',i==S));
  document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent="Question "+(I+1);
  document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
- const sv=resp[q.id];let h='<p>'+esc(q.text)+'</p>';
+ const sv=resp[q.id];let h=qhtml(q.text);
  if(q.type=='NAT')h+='<div class="nat">Enter your answer:<br><br><input type="text" id="nin" readonly value="'+(sv===undefined?'':sv)+'" placeholder="use keypad"><div class="keys">'+"789456123 0.-".split("").map(c=>c==" "?"<span></span>":"<button class=b onclick=\"kp('"+c+"')\">"+c+"</button>").join("")+'<button class=b onclick="kp(\'B\')">&#9003;</button><button class=b onclick="kp(\'C\')">Clr</button></div></div>';
- else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+') '+esc(o)+'</label>').join('');
+ else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+')'+(o?' '+esc(o):'')+'</label>').join('');
  document.getElementById('qb').innerHTML=h;
  const p=document.getElementById('pal');p.innerHTML='';SEC[S].q.forEach((_,i)=>{const d=document.createElement('span');d.className='sh '+cls(S,i)+(i==I?' cur':'');d.textContent=i+1;d.onclick=()=>{I=i;render();pal(0)};p.appendChild(d)});
  const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));c.forEach((n,i)=>document.getElementById('c'+i).textContent=n);
  const cs=[0,0,0,0,0];SEC[S].q.forEach((_,i)=>cs[m[cls(S,i)]]++);document.getElementById('sum').innerHTML='<b>Section summary</b> &nbsp; Answered: '+(cs[2]+cs[4])+' &nbsp; Not answered: '+cs[1]+' &nbsp; Marked: '+(cs[3]+cs[4])+' &nbsp; Not visited: '+cs[0]}
+function qhtml(t){const m=String(t).match(/^\[\[img:([^\]]+)\]\]$/);return m?'<p><img class="qimg" style="display:block;width:100%;max-width:840px;height:auto;border:1px solid #cfd6df;background:#fff" src="'+esc(m[1])+'" alt="Question image (official paper page)"></p>':'<p>'+esc(t)+'</p>'}
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function pal(o){document.getElementById('rt').classList.toggle('open',!!o);document.getElementById('pb').classList.toggle('open',!!o)}
 function kp(c){const e=document.getElementById('nin');if(c=='B')e.value=e.value.slice(0,-1);else if(c=='C')e.value='';else e.value+=c}

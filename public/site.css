@@ -19,3 +19,6 @@ h1{font-size:24px}h2{font-size:20px}
 footer a{display:inline-block;margin:0 12px 6px 0}
 }
 @media (max-width:640px){td:first-child{min-width:110px}}
+
+.qimg{width:100%;max-width:840px;height:auto;border:1px solid #cfd6df;background:#fff;display:block}
+@media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
