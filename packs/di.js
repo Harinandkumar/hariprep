@@ -28,7 +28,7 @@ function percent(){const C=CATS[ci++%3];const total=ri(8,30)*100;let p;do{p=[0,0
  return out}
 function approx(){const x=ri(2,8)*5,y=ri(3,15)*20,z=ri(6,20),w=ri(5,25);const ans=x*y/100+z*w;const f=v=>(v+pick([-1,1])*ri(1,9)/100).toFixed(2);
  return mc(`What approximate value should come in place of the question mark (?) in the following question? (You are not expected to calculate the exact value.)\n\n${f(x)}% of ${(y+0.2).toFixed(1)} + ${f(z)} \u00d7 ${(w-0.1).toFixed(1)} = ?`,ans,[ans+7,ans-9,ans+16,ans-14,ans+25],`Round each number: ${x}% of ${y} + ${z} x ${w} = ${ans}.`)}
-function quad(){const r=()=>ri(2,9);let p=r(),q=r(),u=r(),v=r();const xs=[p,q],ys=[u,v];
+function quad(tg){const r=()=>ri(2,9);let p,q,u,v;const T=(a,b,c,d)=>{const X=[a,b],Y=[c,d];const f=(g)=>X.every(x=>Y.every(y=>g(x,y)));return f((x,y)=>x===y)?4:f((x,y)=>x>y)?0:f((x,y)=>x<y)?2:f((x,y)=>x>=y)?1:f((x,y)=>x<=y)?3:4};for(let k=0;k<2000;k++){p=r();q=r();u=r();v=r();if(p===q||u===v)continue;if(tg===undefined||T(p,q,u,v)===tg)break}const xs=[p,q],ys=[u,v];
  const eq=(n,a,b)=>`${n}\u00b2 - ${a+b}${n} + ${a*b} = 0`;const gt=xs.every(a=>ys.every(b=>a>b)),ge=xs.every(a=>ys.every(b=>a>=b)),lt=xs.every(a=>ys.every(b=>a<b)),le=xs.every(a=>ys.every(b=>a<=b)),eqq=xs.every(a=>ys.every(b=>a===b));
  let ans=eqq?4:gt?0:lt?2:ge?1:le?3:4;const opts=['x > y','x \u2265 y','x < y','x \u2264 y','x = y or no relation can be established'];
  return{text:`I. ${eq('x',p,q)}\nII. ${eq('y',u,v)}\n\nSolve both equations and select the correct relation between x and y.`,opts,ans,exp:`x can be ${p} or ${q}; y can be ${u} or ${v}.`}}
