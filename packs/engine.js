@@ -4,7 +4,7 @@ module.exports=function(seed){
 const R=rng(seed);const ri=(a,b)=>a+Math.floor(R()*(b-a+1));const pick=a=>a[Math.floor(R()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // build MCQ: correct value + distractors -> 5 options
-function mc(text,correct,dis,exp){const d=[...new Set(dis.map(String))].filter(x=>x!==String(correct));const o=shuf([String(correct),...d.slice(0,4)]);if(o.length<5)throw new Error('need 5 options: '+text.slice(0,60));return{text,opts:o,ans:o.indexOf(String(correct)),exp}}
+function mc(text,correct,dis,exp){const d=[...new Set(dis.map(String))].filter(x=>x!==String(correct));let o=shuf([String(correct),...d.slice(0,4)]);if(o.length<5)throw new Error('need 5 options: '+text.slice(0,60));const num=x=>/^-?[0-9.]+%?$/.test(x);if(o.every(num))o.sort((a,b)=>parseFloat(a)-parseFloat(b));return{text,opts:o,ans:o.indexOf(String(correct)),exp}}
 function fixed(text,opts,ans,exp){return{text,opts,ans,exp}}
 const STD=['Only I is true','Only II is true','Either I or II is true','Neither I nor II is true','Both I and II are true'];
 function stdAns(t1,t2,comp){if(t1&&t2)return 4;if(t1)return 0;if(t2)return 1;return comp?2:3}
@@ -43,13 +43,12 @@ function coding(){const [w1,w2]=shuf(CW).slice(0,2);const k=pick([2,3,4,-1,-2,5]
  const text='In a certain code language, '+w1+' is written as '+sh(w1,k)+'. How will '+w2+' be written in that code language?';
  return mc(text,e,[sh(w2,k+1),sh(w2,k-1),sh(w2,-k),w2.split('').reverse().join(''),sh(w2,k+2)],'Each letter moves '+(k>0?k+' step(s) forward':(-k)+' step(s) back')+' in the alphabet.')}
 // ---- blood relations (fixed templates, correct by construction)
-function blood(i){const N=shuf(['Ravi','Meena','Arun','Sita','Kiran','Neha','Rohan','Divya']);const [P,Q,Rr,S]=N;
- const T=[
- {t:`${P} is the father of ${Q}. ${Q} is the sister of ${Rr}. ${Rr} is the mother of ${S}. How is ${P} related to ${S}?`,a:'Maternal grandfather',d:['Paternal grandfather','Father','Uncle','Brother-in-law']},
- {t:`${P} and ${Q} are a married couple. ${Rr} is their daughter. ${S} is ${Rr}'s brother. How is ${Q} related to ${S}?`,a:'Mother or father (parent)',d:['Uncle or aunt','Grandparent','Cousin','Brother or sister']},
- {t:`${P} is the mother of ${Q}. ${Q} is the brother of ${Rr}. ${Rr} is the father of ${S}. How is ${P} related to ${S}?`,a:'Paternal grandmother',d:['Maternal grandmother','Mother','Aunt','Sister']},
- {t:`${P} is the son of ${Q}. ${Q} is the sister of ${Rr}. ${Rr} is the father of ${S}. How is ${P} related to ${S}?`,a:'Cousin',d:['Brother','Uncle','Nephew','Father']}];
- const x=T[i%4];return mc(x.t,x.a,x.d,'Follow the chain one step at a time.')}
+function blood(i){const M=shuf(['Ravi','Arun','Rohan','Vikram','Suresh','Anil']),F=shuf(['Meena','Sita','Neha','Divya','Anita','Kavita']);const m=()=>M.pop(),f=()=>F.pop();
+ const T=[()=>{const P=m(),Q=f(),Rr=f(),S=pick([m(),f()]);return{t:`${P} is the father of ${Q}. ${Q} is the sister of ${Rr}. ${Rr} is the mother of ${S}. How is ${P} related to ${S}?`,a:'Maternal grandfather',d:['Paternal grandfather','Father','Uncle','Brother-in-law']}},
+ ()=>{const Q=m(),P=f(),Rr=f(),S=m();return{t:`${Q} is the husband of ${P}. ${Rr} is their daughter. ${S} is ${Rr}'s brother. How is ${P} related to ${S}?`,a:'Mother',d:['Aunt','Sister','Grandmother','Mother-in-law']}},
+ ()=>{const P=f(),Q=m(),Rr=m(),S=pick([m(),f()]);return{t:`${P} is the mother of ${Q}. ${Q} is the brother of ${Rr}. ${Rr} is the father of ${S}. How is ${P} related to ${S}?`,a:'Paternal grandmother',d:['Maternal grandmother','Mother','Aunt','Sister']}},
+ ()=>{const P=m(),Q=f(),Rr=m(),S=pick([m(),f()]);return{t:`${P} is the son of ${Q}. ${Q} is the sister of ${Rr}. ${Rr} is the father of ${S}. How is ${P} related to ${S}?`,a:'Cousin',d:['Brother','Uncle','Nephew','Father']}}];
+ const x=T[i%4]();return mc(x.t,x.a,x.d,'Follow the chain one step at a time.')}
 // ---- direction sense
 const DIRN={'1,1':'North-East','1,-1':'South-East','-1,1':'North-West','-1,-1':'South-West'};
 function direction(){const tr=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);const dx=tr[0],dy=tr[1],c=ri(2,6);const a=dy+c;

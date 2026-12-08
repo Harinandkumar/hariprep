@@ -13,7 +13,7 @@ G('In which network topology are all devices connected to a central hub or switc
 const ga=[
 G('The Reserve Bank of India was established in the year:','1935',['1925','1947','1949','1955']),
 G('The headquarters of NABARD is located in:','Mumbai',['New Delhi','Pune','Hyderabad','Kolkata']),
-G('The rate at which the RBI lends short-term money to commercial banks against government securities is called:','Repo rate',['Reverse repo rate','Bank rate','MSF rate','Base rate']),
+G('Under the liquidity adjustment facility, the rate at which the RBI lends short-term funds to commercial banks against government securities is called the:','Repo rate',['Reverse repo rate','Bank rate','Cash reserve ratio','Base rate']),
 G('The portion of net demand and time liabilities that banks must keep as cash with the RBI is called:','Cash Reserve Ratio',['Statutory Liquidity Ratio','Repo rate','Capital adequacy ratio','Bank rate']),
 G('Under SLR, banks must keep a part of their deposits with themselves in the form of:','Liquid assets such as cash, gold and government securities',['Only foreign currency','Only equity shares','Only corporate bonds','Loans to other banks']),
 G('The Unified Payments Interface (UPI) was developed by:','National Payments Corporation of India',['Reserve Bank of India','SEBI','IRDAI','NABARD']),
@@ -37,7 +37,7 @@ G('The Gini coefficient is used to measure:','Income inequality',['Inflation','U
 G('The headquarters of the International Monetary Fund is in:','Washington, D.C.',['Geneva','New York','Paris','Basel']),
 G('The headquarters of the Asian Development Bank is in:','Manila',['Tokyo','Beijing','Singapore','Bangkok']),
 G('The World Trade Organization has its headquarters in:','Geneva',['New York','Washington, D.C.','London','Brussels']),
-G('Who is known as the father of the Green Revolution in India?','M. S. Swaminathan',['Verghese Kurien','Norman Borlaug','Homi Bhabha','C. Subramaniam']),
+G('Who is known as the father of the Green Revolution in India?','M. S. Swaminathan',['Verghese Kurien','B. P. Pal','Homi Bhabha','Jawaharlal Nehru']),
 G('The financial year in India runs from:','1 April to 31 March',['1 January to 31 December','1 July to 30 June','1 October to 30 September','15 April to 14 April']),
 G('The Atal Pension Yojana was launched in:','2015',['2010','2013','2017','2019']),
 G('The headquarters of Bank of Baroda is in:','Vadodara',['Ahmedabad','Surat','Mumbai','Jaipur']),
@@ -63,8 +63,8 @@ n=0;const CL='Directions: Read the passage. Choose the word that best fits the b
 const PC='Reading habits are changing. Many people now (1) books on their phones instead of buying printed copies. This is (2) convenient, since a single device can hold hundreds of titles. However, some readers (3) that paper books help them concentrate (4). Libraries have therefore started to offer both formats so that readers can (5) what suits them.';
 const clz=k=>CL+'('+k+').\n\n'+PC+'\n\n';
 const en1=[
-G(clz(1),'read',['reads','reading','to read','have reading']),G(clz(2),'undoubtedly',['undoubted','doubting','doubtfully','doubted']),G(clz(3),'claim',['claims','claiming','to claim','claimed']),G(clz(4),'better',['best','good','well','more good']),G(clz(5),'choose',['chose','choosing','chosen','chooses']),
-...[['The committee','have decided','to postpone the meeting','until next week.'],['Neither of the two answers','were correct,','so the teacher','asked him to try again.'],['She is','one of the best','teacher','in our school.'],['He has been','living in this city','since five years.','It is a quiet place.']].map((s,i)=>{const ans=[1,1,2,2][i];const o=s.concat(['No error']);return[`Find the part of the sentence that has a grammatical error. If there is no error, select 'No error'.\n\n(A) ${s[0]} (B) ${s[1]} (C) ${s[2]} (D) ${s[3]}`,o,ans,'']}),
+G(clz(1),'read',['reads','reading','to read','have reading']),G(clz(2),'undoubtedly',['undoubted','doubting','doubtfully','doubted']),G(clz(3),'claim',['claims','claiming','to claim','claimed']),G(clz(4),'better',['best','good','goodly','more good']),G(clz(5),'choose',['chose','choosing','chosen','chooses']),
+...[['The quality of','these products','are very good','and the price is low.'],['Neither of the two answers','were correct,','so the teacher','asked him to try again.'],['She is','one of the best','teacher','in our school.'],['He has been','living in this city','since five years.','It is a quiet place.']].map((s,i)=>{const ans=[2,1,2,2][i];const o=s.concat(['No error']);return[`Find the part of the sentence that has a grammatical error. If there is no error, select 'No error'.\n\n(A) ${s[0]} (B) ${s[1]} (C) ${s[2]} (D) ${s[3]}`,o,ans,'']}),
 ['Find the part of the sentence that has a grammatical error. If there is no error, select \'No error\'.\n\n(A) The manager asked (B) the staff to submit (C) their reports (D) by Friday.',['The manager asked','the staff to submit','their reports','by Friday.','No error'],4,''],
 G('The new policy is meant to ___ the burden on small borrowers, not add to it.','ease',['increase','worsen','multiply','magnify']),
 G('He was so ___ in his work that he did not hear the bell.','absorbed',['absent','abolished','abstained','abandoned']),
@@ -77,7 +77,7 @@ G('Choose the replacement for the phrase in brackets that makes the sentence cor
 G('Choose the replacement for the phrase in brackets that makes the sentence correct. If no replacement is needed, choose \'No correction required\'.\n\nShe prefers tea [than] coffee.','to',['No correction required','over than','rather than','from']),
 G('Choose the replacement for the phrase in brackets that makes the sentence correct. If no replacement is needed, choose \'No correction required\'.\n\nThey have been waiting [since two hours].','for two hours',['No correction required','from two hours','since two hour','by two hours']),
 ['Rearrange the sentences A, B, C and D into a meaningful paragraph. Choose the correct order.\n\nA. The shop then sent a small team to repair the machine.\nB. Last week, the printer in our office stopped working.\nC. We called the shop where it was bought.\nD. It was working again within an hour.',['BCAD','BACD','CBAD','BCDA','ABCD'],0,''],
-['Rearrange the sentences A, B, C and D into a meaningful paragraph. Choose the correct order.\n\nA. As a result, the village now has a steady supply of water.\nB. The villagers dug a new well last year.\nC. Earlier, women had to walk several kilometres to fetch water.\nD. They also built a small tank to store the extra water.',['CBAD','BCDA','DCBA','CDBA','CBDA'],4,''],
+['Rearrange the sentences A, B, C and D into a meaningful paragraph. Choose the correct order.\n\nA. As a result of both steps, the village now has a steady supply of water.\nB. The villagers dug a new well last year.\nC. Earlier, women had to walk several kilometres to fetch water.\nD. They also built a small tank to store the extra water.',['CBAD','BCDA','DCBA','CDBA','CBDA'],4,''],
 ['Rearrange the sentences A, B, C and D into a meaningful paragraph. Choose the correct order.\n\nA. This helps buyers decide faster.\nB. Many online stores now show customer ratings next to each product.\nC. However, some ratings can be fake.\nD. Buyers should therefore read a few detailed reviews as well.',['ABCD','BCAD','BACD','CABD','DBAC'],2,''],
 G('Choose the word most similar in meaning to \'candid\'.','frank',['secretive','polite','careless','rude']),
 G('Choose the word most opposite in meaning to \'scarce\'.','plentiful',['rare','limited','tiny','meagre']),

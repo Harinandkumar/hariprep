@@ -80,7 +80,7 @@ G(IMP+'Many a student [have failed] this exam.','has failed',['No correction req
 G(IMP+'He insisted [to go] with us.','on going',['No correction required','for going','to went','at go']),
 [JUM+'A. Soon, the whole street joined in.\nB. A small boy started cleaning the park near his house.\nC. Others saw him and offered to help.\nD. By evening, the park was spotless.',['BCAD','BACD','CBAD','BCDA','ABCD'],0,''],
 [JUM+'A. So he decided to learn how to cook for himself.\nB. Ravi had moved to a new city for work.\nC. At first, his meals were burnt or tasteless.\nD. With practice, he now cooks very well.',['BCAD','ABCD','BACD','CBAD','BADC'],2,''],
-[JUM+'A. Therefore, banks advise customers never to share it.\nB. An OTP is a code that is valid for one transaction only.\nC. Fraudsters often call people and ask for it.\nD. Anyone who knows it can complete the payment.',['BDCA','BCDA','ABCD','DBCA','BACD'],0,''],
+[JUM+'A. Therefore, banks advise customers never to share it.\nB. An OTP is a code that is valid for one transaction only.\nC. Fraudsters often call people and ask for it.\nD. Anyone who knows it can complete the payment.',['BDCA','CBDA','ABCD','DBCA','BACD'],0,''],
 G('Choose the word most similar in meaning to \'frugal\'.','thrifty',['wasteful','greedy','poor','generous']),
 G('Choose the word most opposite in meaning to \'expand\'.','contract',['extend','grow','stretch','widen']),
 G('Choose the word most similar in meaning to \'brief\'.','short',['lengthy','endless','heavy','bright']),
