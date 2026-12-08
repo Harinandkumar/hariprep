@@ -42,3 +42,8 @@ input,select,textarea,.btn,button.btn{font-size:16px}.btn,button.btn{padding:13p
 table{display:block;overflow-x:auto;max-width:100%;font-size:14px}td,th{padding:8px}th{white-space:nowrap}td:first-child{min-width:110px}
 footer a{display:inline-block;margin:0 14px 8px 0}}
 @media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
+.card{position:relative;cursor:pointer}
+.card h3 a{color:var(--b2)!important;text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:rgba(79,70,229,.15)}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card h3 a::before{content:"";}
+.card .btn{position:relative;z-index:2}
