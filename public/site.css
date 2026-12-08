@@ -10,7 +10,7 @@ button.lnk{background:none;border:0;color:#1d2433;font:inherit;cursor:pointer;ma
 
 img,video{max-width:100%;height:auto}.w{overflow-wrap:anywhere}
 @media (max-width:640px){
-.nav{height:auto;flex-wrap:wrap;padding:8px 16px;gap:6px}.nav nav{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.nav nav a,button.lnk{margin-left:0}
+.nav{height:56px;padding:0 16px;position:relative}.burger{display:flex!important}.nav nav{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;border-bottom:1px solid #dde3ee;box-shadow:0 8px 16px rgba(20,30,60,.08);flex-direction:column;align-items:stretch;padding:6px 0 10px;z-index:50}header.open .nav nav{display:flex}.nav nav a,.nav nav button.lnk{margin:0;padding:13px 20px;font-size:16px;text-align:left;width:100%;box-sizing:border-box;border-radius:0}.nav nav form{display:block!important}.nav nav a.btn{margin:8px 16px 4px;width:auto;text-align:center;border-radius:8px}header{position:sticky;top:0;z-index:40}
 .hero{padding:22px 0 6px}.hero h1{font-size:26px;line-height:1.2}
 .form{margin:16px auto}input,select,textarea,.btn,button.btn{font-size:16px}.btn,button.btn{display:inline-block;padding:11px 16px}
 table{display:block;overflow-x:auto;max-width:100%;font-size:14px}td,th{padding:6px}th{white-space:nowrap}
@@ -22,3 +22,5 @@ footer a{display:inline-block;margin:0 12px 6px 0}
 
 .qimg{width:100%;max-width:840px;height:auto;border:1px solid #cfd6df;background:#fff;display:block}
 @media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:10px;background:none;border:1px solid #dde3ee;border-radius:10px;cursor:pointer}.burger span{display:block;height:2px;background:#1d2433;border-radius:2px;transition:.2s}header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.nav nav a:hover{color:#1b5e9b}
