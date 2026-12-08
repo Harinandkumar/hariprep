@@ -1,0 +1,17 @@
+<%- include('head') %><h1>Request a mock</h1>
+<p>Have a PDF of a question paper or a syllabus and want a mock test made from it? Send it here with the exam name. Our team reads every request and adds the mock to HariPrep when it is ready.</p>
+<p><small>Only PDF files up to 15 MB. Your file is private: only the HariPrep team can open it, and it is never shown to other users. Please upload only papers you are allowed to share.</small></p>
+<form class="card" id="rf" onsubmit="return false"><label>Exam name<input id="exam" maxlength="150" placeholder="e.g. Bihar STET 2026, SSC CGL" required></label>
+<label>Note (optional)<textarea id="note" maxlength="1500" placeholder="Anything we should know: language, number of questions, answer key included or not"></textarea></label>
+<label>PDF file<input id="pdf" type="file" accept="application/pdf,.pdf" required></label>
+<p id="rmsg" role="status"></p><button class="btn" id="rbtn">Send request</button></form>
+<script>
+(function(){var b=document.getElementById('rbtn'),m=document.getElementById('rmsg');
+b.onclick=function(){var f=document.getElementById('pdf').files[0],e=document.getElementById('exam').value.trim();m.style.color='#b00020';
+if(!e){m.textContent='Please enter the exam name.';return}if(!f){m.textContent='Please choose a PDF file.';return}
+if(f.size>15*1024*1024){m.textContent='File is too large. Maximum 15 MB.';return}
+b.disabled=true;m.style.color='#333';m.textContent='Uploading...';
+fetch('/request-mock?exam='+encodeURIComponent(e)+'&note='+encodeURIComponent(document.getElementById('note').value.trim())+'&filename='+encodeURIComponent(f.name),{method:'POST',headers:{'x-csrf-token':'<%= csrf %>','content-type':'application/pdf'},body:f}).then(function(r){return r.json().catch(function(){return{error:'Upload failed. Please try again.'}})}).then(function(j){b.disabled=false;if(j.ok){document.getElementById('rf').innerHTML='<h3>Request received</h3><p>Thank you! We will add the mock soon. You can see its status below.</p><p><a class="btn" href="/request-mock">Send another</a></p>'}else{m.style.color='#b00020';m.textContent=j.error||'Upload failed.'}}).catch(function(){b.disabled=false;m.style.color='#b00020';m.textContent='Network error. Please try again.'})}})();
+</script>
+<% if(mine.length){ %><h2>Your requests</h2><div style="overflow-x:auto"><table><tr><th>Exam</th><th>Status</th><th>Sent</th><th>Mock</th></tr><% mine.forEach(function(x){ %><tr><td><%= x.exam %></td><td><%= x.status==='done'?'Done':'Pending' %></td><td><%= new Date(Number(x.created)).toISOString().slice(0,10) %></td><td><% if(x.mock_url){ %><a href="<%= x.mock_url %>">Open</a><% }else{ %>-<% } %></td></tr><% }) %></table></div><% } %>
+<%- include('foot') %>
