@@ -28,7 +28,8 @@ const THEMES={
  ssc:{label:'SSC-style interface',head:'#0b3d6b',accent:'#0b6fa4',calc:null},
  ibps:{label:'Banking exam style interface',head:'#12355b',accent:'#1f6f8b',calc:'basic',sectional:true},
  jee:{label:'JEE Main style interface',head:'#243b6b',accent:'#e8590c',calc:null},
- neet:{label:'NEET style interface',head:'#14532d',accent:'#157f4b',calc:null}};
+ neet:{label:'NEET style interface',head:'#14532d',accent:'#157f4b',calc:null},
+ tcs:{label:'TCS iON-style interface',head:'#14386b',accent:'#0f6cbd',calc:'basic'}};
 const N=Number,fix=x=>Math.round(x*100)/100;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e ORDER BY e.id';
@@ -109,6 +110,7 @@ app.get('/attempt/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!
 app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=? WHERE id=?',[JSON.stringify(q.body.answers||{}),a.id]);r.json({ok:1})}));
 async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
  if(g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
+  if(x.type==='CODE'){let tt=1;try{tt=JSON.parse(x.options).tests.length||1}catch(e){}const p=Math.max(0,Math.min(tt,Math.floor(N(g&&g.p)||0)));st=p===tt?'correct':'wrong';m=fix(N(x.marks)*p/tt);s+=m;return{id:x.id,section:x.section,st,m}}
   if(x.type==='MCQ')ok=+g===+ans;else if(x.type==='MSQ')ok=Array.isArray(g)&&JSON.stringify(g.map(Number).sort())===JSON.stringify(ans.map(Number).sort());else if(Array.isArray(ans)){const v=parseFloat(g);ok=!isNaN(v)&&v>=ans[0]-1e-9&&v<=ans[1]+1e-9}else ok=Math.abs(parseFloat(g)-parseFloat(ans))<1e-6;
   if(ok){st='correct';m=N(x.marks)}else{st='wrong';m=x.type==='MCQ'?-N(x.neg):0}}
  s+=m;return{id:x.id,section:x.section,st,m}});return{score:fix(s),det}}

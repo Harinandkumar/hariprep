@@ -58,6 +58,28 @@
 .gfoot{background:#617b8c;color:#fff;text-align:center;font-size:11px;padding:3px}
 #gmod{display:none;position:fixed;inset:0;background:#0008;z-index:90;align-items:center;justify-content:center}.gmb{background:#fff;width:min(94vw,820px);max-height:88vh;display:flex;flex-direction:column}.gmh{display:flex;justify-content:space-between;background:#147eb3;color:#fff;padding:8px 12px}#gmc{overflow:auto;padding:12px;line-height:1.5}.gqp{border-bottom:1px solid #ddd;padding:8px 0}
 
+
+.t-tcs{--head:#14386b;--accent:#0f6cbd;background:#fff}
+.t-tcs .top{background:#fff;color:#14386b;border-bottom:3px solid #0f6cbd;padding:8px 14px}.t-tcs .top b{font-size:16px;color:#14386b}.t-tcs .top span{color:#455}
+.t-tcs .hdr2{background:#eaf2fb;border-bottom:1px solid #b9cfe8}.t-tcs .timer span{background:#14386b;border-radius:2px}
+.t-tcs .tabs{background:#fff;border-bottom:1px solid #0f6cbd;padding:6px 14px;gap:6px;align-items:center}.t-tcs .tab{border:1px solid #0f6cbd;border-radius:3px;background:#fff;color:#0f6cbd;padding:6px 14px;font-weight:normal}.t-tcs .tab.act{background:#0f6cbd;color:#fff;font-weight:bold}
+.t-tcs .calc{background:#fff;border:1px solid #0f6cbd;color:#0f6cbd;border-radius:3px}
+.t-tcs .left{border-right:0}.t-tcs .qhead{padding:0;border:0;flex-direction:column}.t-tcs #mk{order:-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:7px 14px;font-weight:normal;font-size:12px;background:#f5f8fc;border-bottom:1px solid #d3deeb}.t-tcs #mk .p{color:#1a7f37}.t-tcs #mk .n{color:#c62828}
+.t-tcs #qt{padding:7px 14px;font-weight:bold;font-size:15px;border-bottom:1px solid #d3deeb}
+.t-tcs .qbody{padding:14px 18px}.t-tcs .opt{display:flex;align-items:center;gap:6px;margin:8px 0}.t-tcs .opt input{margin:0 8px 0 0}
+.t-tcs .btns{background:#f5f8fc;border-top:1px solid #b9cfe8;padding:10px 14px}.t-tcs .b{border-radius:2px;border:1px solid #8aa6c6;background:#fff;color:#14386b;font-weight:bold}
+.t-tcs .btns .v{order:1;background:#fff;color:#14386b;border-color:#8aa6c6}.t-tcs .btns .b:nth-child(2){order:2}.t-tcs .btns .g{order:3;margin-left:auto;background:#0f6cbd;color:#fff;border-color:#0f6cbd}.t-tcs .btns .sp,.t-tcs .btns .sp+.b{display:none}
+.t-tcs .right{background:#eaf2fb;width:290px}.t-tcs .cand{background:#eaf2fb;border:0}.t-tcs .av{background:#c9d6e5;border-radius:2px;color:#6b7c93}
+.t-tcs .leg{background:#f7fafd;border:0}.t-tcs .sh{border-radius:0;color:#000;font-weight:bold}
+.t-tcs .na{background:#d9d9d9;border:1px solid #aaa;border-radius:3px}
+.t-tcs .not{background:#e53935;color:#fff;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
+.t-tcs .ans{background:#43a047;color:#fff;border:0;border-radius:0;clip-path:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%)}
+.t-tcs .mark,.t-tcs .mans{background:#7b3fa0;color:#fff;border-radius:50%}.t-tcs .mans:after{background:#43a047}
+.t-tcs .sect{background:#0f6cbd}.t-tcs .pal{background:#eaf2fb;grid-template-columns:repeat(4,1fr)}.t-tcs .pal .sh{width:100%;max-width:48px;height:38px}.t-tcs .cur{outline:2px solid #0f6cbd}
+.t-tcs .sum{display:none}.t-tcs .rb{background:#eaf2fb;border:0;justify-content:center}.t-tcs .rb .sub{background:#0f6cbd;border-color:#0f6cbd;color:#fff}
+.cdq textarea{width:100%;min-height:240px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid #8aa6c6;border-radius:4px;padding:10px;tab-size:4;margin-top:8px}
+.cdq .sm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.cdq .sm pre{margin:0}.cdq .cb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cdq .co{white-space:pre-wrap;font-size:13px}.cdq .ok{color:#1a7f37;font-weight:bold}.cdq .no{color:#c62828;font-weight:bold}
+@media (max-width:820px){.t-tcs .top{padding:6px 10px}.t-tcs .btns{display:flex;flex-wrap:wrap}.t-tcs .btns .b,.t-tcs .btns .g,.t-tcs .btns .v{grid-column:auto;flex:1 1 auto;min-height:38px;font-size:12px}.t-tcs .btns .g{margin-left:0}.t-tcs .right{width:min(88vw,300px)}.t-tcs .pal .sh{height:38px}.cdq .sm{grid-template-columns:1fr}}
 .pbtn,.pclose,.pback{display:none}
 @media (max-width:820px){
 body{height:100vh;height:100dvh}
@@ -124,7 +146,7 @@ function calcOpen(){document.getElementById('calcBox').style.display='block'}fun
 document.addEventListener('keydown',e=>{if(document.getElementById('calcBox').style.display=='block'&&!(e.target.tagName=='INPUT')){if(/^[0-9+\-*\/().]$/.test(e.key)){ck(e.key)}else if(e.key=='Enter')ck('=');else if(e.key=='Backspace')ck('<-')}});
 </script>
 <script>
-const GATE=<%= t.ui_type=='gate' %>;const SEC=[];const QS=<%- JSON.stringify(qs).replace(/</g,'\\u003c') %>;QS.forEach(q=>{let s=SEC.find(x=>x.n==q.section);if(!s){s={n:q.section,q:[]};SEC.push(s)}s.q.push(q)});
+const GATE=<%= t.ui_type=='gate'||t.ui_type=='tcs' %>;const SEC=[];const QS=<%- JSON.stringify(qs).replace(/</g,'\\u003c') %>;QS.forEach(q=>{let s=SEC.find(x=>x.n==q.section);if(!s){s={n:q.section,q:[]};SEC.push(s)}s.q.push(q)});
 const ATT=<%= a.id %>;let sec=<%= left %>;const saved=<%- JSON.stringify(saved).replace(/</g,'\\u003c') %>;
 let S=0,I=0;const st={};const resp=saved;const k=(s,i)=>s+"-"+i;
 SEC.forEach((s,si)=>s.q.forEach((q,i)=>{if(resp[q.id]!==undefined)st[k(si,i)]={v:1,a:1}}));
@@ -132,14 +154,44 @@ document.getElementById('tabs').innerHTML=SEC.map((s,i)=>'<div class="tab" data-
 function cls(s,i){const x=st[k(s,i)];if(!x||!x.v)return"na";if(x.m&&x.a)return"mans";if(x.m)return"mark";if(x.a)return"ans";return"not"}
 function cur(){return SEC[S].q[I]}
 let draft=null;
-function readDraft(){const q=cur();if(q.type=='NAT'){const v=document.getElementById('nin').value;return v===''?undefined:v}
+function readDraft(){const q=cur();if(q.type=='CODE'){const cs=CODE[q.id];if(!cs)return undefined;const e=document.getElementById('cin');if(e)cs.c=e.value;if(cs.c===q.options.starter&&cs.p===undefined)return undefined;return{c:cs.c,p:cs.p||0}}
+ if(q.type=='NAT'){const v=document.getElementById('nin').value;return v===''?undefined:v}
  const c=[...document.querySelectorAll('.opt input')].map((e,i)=>e.checked?i:-1).filter(i=>i>=0);if(q.type=='MCQ')return c.length?c[0]:undefined;return c.length?c:undefined}
+const CODE={};let PY=null,PYP=null;const HASCODE=QS.some(q=>q.type=='CODE');
+const RUNPY=`
+import sys,io
+def __run(code,inp):
+    lines=iter(inp.split("\\n"))
+    out=io.StringIO();old=sys.stdout;sys.stdout=out
+    g={"__name__":"__main__","input":lambda *a:next(lines)}
+    err=""
+    try:
+        exec(compile(code,"solution","exec"),g)
+    except BaseException as e:
+        err=type(e).__name__+": "+str(e)
+    finally:
+        sys.stdout=old
+    return out.getvalue(),err
+`;
+function loadPy(){if(PYP)return PYP;PYP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';sc.onload=()=>loadPyodide().then(async p=>{await p.runPythonAsync(RUNPY);PY=p;res(p)}).catch(rej);sc.onerror=rej;document.head.appendChild(sc)});return PYP}
+if(HASCODE)setTimeout(loadPy,800);
+function needRun(){const q=cur();if(q.type!='CODE')return false;const e=document.getElementById('cin'),cs=CODE[q.id];if(!cs)return false;if(e)cs.c=e.value;return cs.rc!==cs.c&&cs.c!==q.options.starter}
+async function runTests(sampleOnly){const q=cur(),cs=CODE[q.id],o=document.getElementById('cout'),e=document.getElementById('cin');if(e)cs.c=e.value;
+ if(o)o.textContent='Running...';let py;try{py=await loadPy()}catch(x){if(o)o.textContent='Could not load Python. Check your connection.';return}
+ const T=sampleOnly?q.options.sample:q.options.tests,run=py.globals.get('__run');let pass=0,h='';
+ T.forEach((t,i)=>{let r;try{r=run(cs.c,t[0]).toJs()}catch(x){r=['','Error: '+x]}const got=String(r[0]).replace(/\s+$/,''),ok=!r[1]&&got===t[1].trim();if(ok)pass++;
+  h+='Test '+(i+1)+(sampleOnly?'':' (hidden)')+': '+(ok?'<span class="ok">Passed</span>':'<span class="no">Failed</span>');
+  if(!ok&&sampleOnly)h+=' expected '+esc(t[1])+', got '+esc(got)+(r[1]?' | '+esc(r[1]):'');else if(!ok&&r[1])h+=' | '+esc(r[1]);h+='<br>'});
+ run.destroy();if(!sampleOnly){cs.p=pass;cs.rc=cs.c}
+ const oo=document.getElementById('cout');if(oo&&cur()===q)oo.innerHTML='<b>'+pass+' / '+T.length+' passed</b><br>'+h}
 function render(){const q=cur();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
  document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('act',i==S));
  document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent=(GATE?"Question No. ":"Question ")+(I+1);
  if(GATE){const ng=q.type=='MCQ'&&q.neg?(Math.abs(q.neg*3-1)<.01?'1/3':Math.abs(q.neg*3-2)<.01?'2/3':String(Math.round(q.neg*100)/100)):'0';document.getElementById('mk').innerHTML='<span><b>Question Type: '+q.type+'</b></span><span>Marks for correct answer: <b class="p">'+q.marks+'</b> | Negative Marks: <b class="n">'+ng+'</b></span>'}else document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
  const sv=resp[q.id];let h=qhtml(q.text);
- if(q.type=='NAT')h+='<div class="nat">Enter your answer:<br><br><input type="text" id="nin" readonly value="'+(sv===undefined?'':sv)+'" placeholder="use keypad"><div class="keys">'+"789456123 0.-".split("").map(c=>c==" "?"<span></span>":"<button class=b onclick=\"kp('"+c+"')\">"+c+"</button>").join("")+'<button class=b onclick="kp(\'B\')">&#9003;</button><button class=b onclick="kp(\'C\')">Clr</button></div></div>';
+ if(q.type=='CODE'){const o=q.options,cs=CODE[q.id]=CODE[q.id]||{};if(cs.c===undefined){cs.c=(sv&&sv.c!==undefined)?sv.c:o.starter;if(sv){cs.p=sv.p;cs.rc=sv.c}}
+  h+='<div class="cdq"><b>Language: Python 3</b> (read with input(), print the answer)'+o.sample.map((x,i)=>'<div class="sm"><div>Sample input '+(i+1)+'<pre>'+esc(x[0])+'</pre></div><div>Sample output<pre>'+esc(x[1])+'</pre></div></div>').join('')+'<textarea id="cin" spellcheck="false">'+esc(cs.c)+'</textarea><div class="cb"><button class="b" onclick="runTests(true)">Run samples</button><button class="b" onclick="runTests(false)">Run all tests</button></div><div class="co" id="cout">'+(cs.p!==undefined?'Last result: '+cs.p+' of '+o.tests.length+' tests passed.':'')+'</div></div>'}
+ else if(q.type=='NAT')h+='<div class="nat">Enter your answer:<br><br><input type="text" id="nin" readonly value="'+(sv===undefined?'':sv)+'" placeholder="use keypad"><div class="keys">'+"789456123 0.-".split("").map(c=>c==" "?"<span></span>":"<button class=b onclick=\"kp('"+c+"')\">"+c+"</button>").join("")+'<button class=b onclick="kp(\'B\')">&#9003;</button><button class=b onclick="kp(\'C\')">Clr</button></div></div>';
  else h+=q.options.map((o,i)=>'<label class="opt"><input type="'+(q.type=='MSQ'?'checkbox':'radio')+'" name="o" '+((q.type=='MSQ'?(sv||[]).includes(i):sv===i)?'checked':'')+'> ('+"ABCDEF"[i]+')'+ohtml(o)+'</label>').join('');
  document.getElementById('qb').innerHTML=h;
  const p=document.getElementById('pal');p.innerHTML='';SEC[S].q.forEach((_,i)=>{const d=document.createElement('span');d.className='sh '+cls(S,i)+(i==I?' cur':'');d.textContent=i+1;d.onclick=()=>{I=i;render();pal(0)};p.appendChild(d)});
@@ -156,15 +208,16 @@ function pal(o){document.getElementById('rt').classList.toggle('open',!!o);docum
 function kp(c){const e=document.getElementById('nin');if(c=='B')e.value=e.value.slice(0,-1);else if(c=='C')e.value='';else e.value+=c}
 function persist(){fetch('/attempt/'+ATT+'/save',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).catch(()=>{})}
 function commit(mark){const q=cur(),v=readDraft(),x=st[k(S,I)];if(v===undefined){delete resp[q.id];x.a=0}else{resp[q.id]=v;x.a=1}x.m=mark?1:0;persist()}
-function sn(){commit(0);mv(1)}function mr(){commit(1);mv(1)}
-function clr(){const q=cur();delete resp[q.id];st[k(S,I)].a=0;persist();render()}
+async function sn(){if(needRun())await runTests(false);commit(0);mv(1)}async function mr(){if(needRun())await runTests(false);commit(1);mv(1)}
+function clr(){const q=cur();delete CODE[q.id];delete resp[q.id];st[k(S,I)].a=0;persist();render()}
 function mv(d){I+=d;if(I>=SEC[S].q.length){if(S<SEC.length-1){S++;I=0}else I=SEC[S].q.length-1}if(I<0){if(S>0){S--;I=SEC[S].q.length-1}else I=0}render()}
 document.querySelectorAll('.tab').forEach((e,i)=>e.onclick=()=>{if(ST&&i<LOCK)return;S=i;I=0;render()});
-let done=false;function finish(){if(done)return;done=true;fetch('/attempt/'+ATT+'/submit',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).then(r=>r.json()).then(j=>location.href=j.url)}
+let done=false,fin=false;async function finish(){if(fin)return;fin=true;if(cur().type=='CODE'){try{if(needRun())await Promise.race([runTests(false),new Promise(r=>setTimeout(r,15000))]);if(readDraft()!==undefined)commit(0)}catch(e){}}
+ if(done)return;done=true;fetch('/attempt/'+ATT+'/submit',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).then(r=>r.json()).then(j=>location.href=j.url)}
 function submitAsk(){const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));if(confirm('Answered: '+(c[2]+c[4])+'\nNot answered: '+c[1]+'\nMarked for review: '+(c[3]+c[4])+'\nNot visited: '+c[0]+'\n\nSubmit the test?'))finish()}
 const ST=<%- JSON.stringify(secTimes).replace(/</g,'\\u003c') %>;let LOCK=0;
 const CUM=[];if(ST){let c=0;SEC.forEach(s=>{c+=(ST[s.n]||0)*60;CUM.push(c)})}
-function secCheck(){if(!ST)return;const el=<%= t.duration %>*60-sec;let al=CUM.findIndex(c=>el<c);if(al<0)al=SEC.length-1;if(al>LOCK){LOCK=al;if(S<al){commit(0);S=al;I=0;render()}}
+function secCheck(){if(!ST)return;const el=<%= t.duration %>*60-sec;let al=CUM.findIndex(c=>el<c);if(al<0)al=SEC.length-1;if(al>LOCK){LOCK=al;if(S<al){const go=()=>{commit(0);S=al;I=0;render()};if(needRun())runTests(false).then(go,go);else go()}}
  const rem=Math.max(0,CUM[LOCK]-el);document.getElementById('stime').textContent='Section time: '+f(rem/60|0)+':'+f(rem%60)}
 const f=n=>String(n).padStart(2,'0');function tick(){document.getElementById('t').textContent=f(sec/3600|0)+':'+f(sec%3600/60|0)+':'+f(sec%60);if(sec<=0)finish()}
 setInterval(()=>{sec--;tick();secCheck()},1000);tick();secCheck();
