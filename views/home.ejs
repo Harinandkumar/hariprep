@@ -1,6 +1,6 @@
 <%- include('head') %>
 <section class="hero">
- <span class="eyebrow"><%= L.hero_eyebrow %></span>
+ <div class="hero-top"><span class="eyebrow"><%= L.hero_eyebrow %></span><a class="hero-lang" href="/lang/<%= L._lang==='hi'?'en':'hi' %>" hreflang="<%= L._lang==='hi'?'en':'hi' %>" title="<%= L.lang_switch_title %>"><%= L.lang_switch %></a></div>
  <h1><%= L.hero_h1 %></h1>
  <p><%= L.hero_p %></p>
  <div class="hero-actions"><a class="btn" href="/exams"><%= L.hero_cta1 %></a><a class="btn ghost" href="/answer-key"><%= L.hero_cta2 %></a><a class="btn ghost" href="#request"><%= L.hero_cta3 %></a></div>
