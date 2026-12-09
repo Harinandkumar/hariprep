@@ -62,7 +62,7 @@
       <td><%= m.lang||'English' %></td>
       <td><%= d.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
       <td><%= m.status %></td>
-      <td><a href="/request-mock"><%= L.dash_req_open %></a></td>
+      <td><a href="/request-mock/<%= m.id %>"><%= L.dash_req_open %></a></td>
     </tr>
     <% }) %>
   </table>

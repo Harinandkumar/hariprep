@@ -1,5 +1,28 @@
-<%- include('head') %><p class="crumbs"><a href="/">Home</a> / <a href="/exams/<%= t.es %>"><%= t.en %></a> / <%= t.title %></p><h1><%= t.title %></h1>
-<p><%= L.mk_duration %>: <b><%= t.duration %> <%= L.mk_minutes %></b>. <%= L.mk_interface %>: <b><%= TH.label %></b>. <%= L.mk_autosubmit %><% if(t.sec_times){ %> <%= L.mk_sections_timed %><% } %></p>
-<div class="panel"><table><tr><th><%= L.mk_sec %></th><th><%= L.mk_qs %></th><th><%= L.mk_marks %></th></tr><% qs.forEach(s=>{ %><tr><td><%= s.section %></td><td><%= s.n %></td><td><%= s.m %></td></tr><% }) %></table></div>
-<h2><%= L.mk_instr %></h2><ul><li><%= L.mk_i1 %></li><li><%= L.mk_i2 %></li><li><%= L.mk_i3 %></li><li><%= L.mk_i4 %></li></ul>
-<p><a class="btn" href="/mock/<%= t.slug %>/start"><%= user?L.mk_start:L.mk_login %></a></p><%- include('foot') %>
+<%- include('head') %>
+<% var totQ=qs.reduce(function(s,x){return s+Number(x.n)},0), totM=qs.reduce(function(s,x){return s+Number(x.m||0)},0); %>
+<div class="pagehead">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/exams/<%= t.es %>"><%= t.en %></a> / <%= t.title %></p>
+  <h1><%= t.title %></h1>
+  <p><%= t.en %> · <%= L.mk_duration %> <%= t.duration %> <%= L.mk_minutes %> · <%= totQ %> <%= L.mk_qs.toLowerCase() %> · <%= L.mk_interface %>: <%= TH.label %></p>
+</div>
+<div class="two">
+  <div class="panel">
+    <h2 style="margin-top:0"><%= L.mk_instr %></h2>
+    <ul style="margin-bottom:0"><li><%= L.mk_i1 %></li><li><%= L.mk_i2 %></li><li><%= L.mk_i3 %></li><li><%= L.mk_i4 %></li></ul>
+    <p style="margin:12px 0 0"><small><%= L.mk_autosubmit %><% if(t.sec_times){ %> <%= L.mk_sections_timed %><% } %></small></p>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0"><%= L.mk_glance %></h2>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><span><%= L.mk_duration %></span><b><%= t.duration %></b><i><%= L.mk_minutes %></i></div>
+      <div class="stat"><span><%= L.mk_qs %></span><b><%= totQ %></b><i><%= L.mk_total_marks %> <%= Math.round(totM*100)/100 %></i></div>
+    </div>
+    <table>
+      <tr><th><%= L.mk_sec %></th><th><%= L.mk_qs %></th><th><%= L.mk_marks %></th></tr>
+      <% qs.forEach(function(s){ %><tr><td><%= s.section %></td><td><%= s.n %></td><td><%= Math.round(Number(s.m||0)*100)/100 %></td></tr><% }) %>
+    </table>
+    <p style="margin:14px 0 6px"><a class="btn" style="display:block;text-align:center" href="/mock/<%= t.slug %>/start"><%= user?L.mk_start:L.mk_login %></a></p>
+    <p style="margin:0"><small><%= L.mk_start_note %></small></p>
+  </div>
+</div>
+<%- include('foot') %>

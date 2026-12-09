@@ -16,7 +16,14 @@ app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:
 app.locals.ver=(process.env.RENDER_GIT_COMMIT||String(Date.now())).slice(0,10);app.use(express.static('public',{maxAge:PROD?'1d':0,setHeaders:(r,p)=>{if(/\.(css|js|html)$/.test(p)&&!p.includes('/gate/'))r.setHeader('Cache-Control','no-cache')}}));
 const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
 // CSRF
-function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;L.L=langPack(lg);L.csrf=q.session.csrf}
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+// Turn bare URLs and site paths inside a message body into real links. Text is escaped first, then only the
+// URL substrings become anchors, so nothing a sender types can inject markup.
+function linkify(s){return escHtml(s).replace(/(^|[\s(])((?:https?:\/\/|\/(?!\/))[^\s<]*)/g,function(m,pre,u){
+ var trail='';while(u.length&&/[.,;:!?)\]}'"'"'"]/.test(u.slice(-1))){trail=u.slice(-1)+trail;u=u.slice(0,-1)}
+ if(!u||u==='/')return m;
+ return pre+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+trail})}
+function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session.csrf}
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
  if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:'Session expired',p:'Please go back, refresh the page and try again.',title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
