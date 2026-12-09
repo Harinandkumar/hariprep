@@ -11,7 +11,7 @@
 </div>
 <p>Rank among attempts of this test: <b><%= rank %></b> of <%= tot %><% if(nAtt>=3&&avgScore!==null){ %> &nbsp; Average score on this paper: <b><%= avgScore %></b> from <%= nAtt %> attempts<% } %></p>
 <% const tkeys=Object.keys(times||{}); const ttot=tkeys.reduce((s2,k)=>s2+Number(times[k]||0),0); %>
-<% if(tkeys.length){ %><p>Average time on a question you attempted: <b><%= Math.round(ttot/tkeys.length/1000) %> s</b> &middot; total time recorded: <b><%= Math.round(ttot/60000) %> min</b>.</p><% } %>
+<% if(tkeys.length){ %><p>Average time on a question you attempted: <b><%= Math.round(ttot/tkeys.length/1000) %> s</b> &middot; total time recorded: <b><%= ttot<60000?Math.round(ttot/1000)+' s':(Math.round(ttot/6000)/10)+' min' %></b>.</p><% } %>
 <p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start">Retry this paper</a> <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()">Share score card</button><% } %></p><h2>Section-wise</h2><table><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr><% Object.keys(sec).forEach(k=>{ %><tr><td><%= k %></td><td><%= sec[k].correct %></td><td><%= sec[k].wrong %></td><td><%= sec[k].skipped %></td><td><%= Math.round(sec[k].score*100)/100 %></td></tr><% }) %></table>
 <h2>Answer review</h2>
 <div class="noprint" id="rf" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px">
