@@ -1,5 +1,13 @@
-<%- include('head') %><h1>Admin</h1><p><a class="btn" href="/admin/requests">Mock requests</a> <a class="btn" href="/admin/papers">Paper library</a></p><% if(flash){ %><p class="flash"><%= flash %></p><% } %>
-<h2>Tests</h2><table><tr><th>Exam</th><th>Test</th><th>Questions</th></tr><% tests.forEach(t=>{ %><tr><td><%= t.en %></td><td><a href="/admin/test/<%= t.id %>"><%= t.title %></a></td><td><%= t.nq %></td></tr><% }) %></table>
+<%- include('head') %><h1>Admin</h1><p><a class="btn" href="/admin/requests">Mock requests</a> <a class="btn" href="/admin/users">Users</a> <a class="btn" href="/admin/papers">Paper library</a></p><% if(flash){ %><p class="flash"><%= flash %></p><% } %>
+<div class="stats">
+ <div class="stat"><span>Registered users</span><b><%= st.users %></b><i><%= st.active7 %> active in the last 7 days</i></div>
+ <div class="stat"><span>Tests completed</span><b><%= st.attempts %></b><i>all accounts, all papers</i></div>
+ <div class="stat"><span>Mock requests</span><b><%= st.reqs %></b><i><%= st.pending %> waiting on a reply</i></div>
+ <div class="stat"><span>Uploaded papers</span><b><%= st.papers %></b><i>response sheets in the library</i></div>
+</div>
+<p><small>Active means the account submitted at least one test in the last 7 days. Counts come straight from the database.</small></p>
+<h2>Tests</h2><table><tr><th>Exam</th><th>Test</th><th>Questions</th><th>Attempts</th></tr><% tests.forEach(t=>{ %><tr><td><%= t.en %></td><td><a href="/admin/test/<%= t.id %>"><%= t.title %></a></td><td><%= t.nq %></td><td><%= t.att %></td></tr><% }) %></table>
+
 <div class="grid" style="margin-top:20px">
 <form class="card" method="post" action="/admin/exam"><input type="hidden" name="_csrf" value="<%= csrf %>"><h3>New exam</h3><input name="slug" placeholder="slug e.g. cat-mba" required><input name="name" placeholder="Name" required><select name="ui_type"><% themes.forEach(x=>{ %><option><%= x %></option><% }) %></select><textarea name="description" placeholder="Short description (SEO)"></textarea><textarea name="pattern" placeholder="Pattern and marking"></textarea><textarea name="syllabus" placeholder="Syllabus"></textarea><input name="eligibility" placeholder="Eligibility"><textarea name="faqs" placeholder="FAQs, one per line: Question|Answer"></textarea><button class="btn">Add exam</button></form>
 <form class="card" method="post" action="/admin/test"><input type="hidden" name="_csrf" value="<%= csrf %>"><h3>New mock test</h3><select name="exam_id"><% exams.forEach(e=>{ %><option value="<%= e.id %>"><%= e.name %></option><% }) %></select><input name="slug" placeholder="slug" required><input name="title" placeholder="Title" required><input name="duration" type="number" placeholder="Total minutes" required><input name="sec_times" placeholder="Optional sectional timing: English:10,Quant:10,Reasoning:10"><button class="btn">Add test</button></form>

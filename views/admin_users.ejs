@@ -1,0 +1,25 @@
+<%- include('head') %>
+<h1>Users</h1>
+<p><a class="btn" href="/admin">Back to admin</a></p>
+<div class="stats">
+ <div class="stat"><span>Registered users</span><b><%= st.users %></b></div>
+ <div class="stat"><span>Active in last 7 days</span><b><%= st.active7 %></b><i>submitted at least one test</i></div>
+ <div class="stat"><span>Have taken a test</span><b><%= st.withAttempts %></b><i>one or more submitted</i></div>
+</div>
+<p><small>Last active is the most recent attempt start or submission on the account. Accounts with no attempt yet show a dash.</small></p>
+<table>
+ <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Attempts</th><th>Completed</th><th>Last active</th><th>Requests</th></tr>
+ <% rows.forEach(function(u){ %>
+ <tr>
+  <td><%= u.id %></td>
+  <td><%= u.name %></td>
+  <td><%= u.email %></td>
+  <td><%= u.role %></td>
+  <td><%= u.att %></td>
+  <td><%= u.done %></td>
+  <td><%= u.last?new Date(num(u.last)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'-' %></td>
+  <td><%= u.reqs %></td>
+ </tr>
+ <% }) %>
+</table>
+<%- include('foot') %>
