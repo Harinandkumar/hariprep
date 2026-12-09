@@ -224,3 +224,5 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media (max-width:640px){.stat b{font-size:22px}}
 /* dashboard: on phones the score-% column is the one to drop so the date still fits */
 @media (max-width:560px){table.t-attempts th:nth-child(3),table.t-attempts td:nth-child(3){display:none}}
+/* admin tables: keep short headers and ids on one line */
+@media (min-width:561px){table th{white-space:nowrap}table td:first-child{white-space:nowrap}}
