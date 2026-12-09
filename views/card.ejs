@@ -1,11 +1,11 @@
 <%- include('head') %>
-<div class="card" style="max-width:680px;margin:24px auto;text-align:center">
- <p style="color:#666;margin:0 0 4px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:12px">HariPrep score card</p>
- <h1 style="margin:6px 0 10px;font-size:24px"><%= t.title %></h1>
- <div style="font-size:46px;font-weight:800;line-height:1.1"><%= a.score %> <span style="font-size:22px;color:#666;font-weight:600">/ <%= total %></span></div>
- <p style="margin:12px 0 4px"><b><%= acc %>%</b> accuracy on <%= T.correct+T.wrong %> attempted</p>
- <p style="margin:0 0 14px;color:#555"><%= T.correct %> correct &middot; <%= T.wrong %> wrong &middot; <%= T.skipped %> skipped</p>
- <p style="color:#666;font-size:13px;margin:0 0 18px">Taken on <%= new Date(Number(a.submitted)).toDateString() %>. This card shows the score only: no name, email or candidate details.</p>
+<div class="scorecard">
+ <p class="kicker">HariPrep score card</p>
+ <h1><%= t.title %></h1>
+ <div class="big"><%= a.score %> <small>/ <%= total %></small></div>
+ <p class="sub"><b><%= acc %>%</b> accuracy on <%= T.correct+T.wrong %> attempted</p>
+ <p class="sub"><%= T.correct %> correct &middot; <%= T.wrong %> wrong &middot; <%= T.skipped %> skipped</p>
+ <p class="fine">Taken on <%= new Date(Number(a.submitted)).toDateString() %>. This card shows the score only: no name, email or candidate details.</p>
  <a class="btn" href="/exams">Try a free mock on HariPrep</a>
 </div>
 <%- include('foot') %>

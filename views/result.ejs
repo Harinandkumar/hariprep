@@ -1,17 +1,17 @@
 <%- include('head') %><style>@media print{header,footer,.noprint{display:none!important}.card{break-inside:avoid;page-break-inside:avoid}}</style>
 <% const T={correct:0,wrong:0,skipped:0,unknown:0}; det.forEach(d=>{T[d.st]=(T[d.st]||0)+1}); const att=T.correct+T.wrong; const acc=att?Math.round(T.correct*1000/att)/10:0; %>
 <h1>Result: <%= t.title %></h1>
-<div class="rs-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0">
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">SCORE</span><div style="font-size:24px;font-weight:800"><%= a.score %> / <%= total %></div></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">ACCURACY</span><div style="font-size:24px;font-weight:800"><%= acc %>%</div><small style="color:#666;display:block;white-space:normal;font-size:11px;padding:2px 0">on <%= att %> attempted</small></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">CORRECT</span><div style="font-size:24px;font-weight:800"><%= T.correct %></div></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">WRONG</span><div style="font-size:24px;font-weight:800"><%= T.wrong %></div></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">SKIPPED</span><div style="font-size:24px;font-weight:800"><%= T.skipped %></div></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">TIME</span><div style="font-size:24px;font-weight:800"><%= mins %> min</div></div>
+<div class="stats">
+ <div class="stat"><span>Score</span><b><%= a.score %> / <%= total %></b></div>
+ <div class="stat"><span>Accuracy</span><b><%= acc %>%</b><i>on <%= att %> attempted</i></div>
+ <div class="stat"><span>Correct</span><b><%= T.correct %></b></div>
+ <div class="stat"><span>Wrong</span><b><%= T.wrong %></b></div>
+ <div class="stat"><span>Skipped</span><b><%= T.skipped %></b></div>
+ <div class="stat"><span>Time</span><b><%= mins %> min</b></div>
 </div>
 <p>Rank among attempts of this test: <b><%= rank %></b> of <%= tot %><% if(nAtt>=3&&avgScore!==null){ %> &nbsp; Average score on this paper: <b><%= avgScore %></b> from <%= nAtt %> attempts<% } %></p>
 <% const tkeys=Object.keys(times||{}); const ttot=tkeys.reduce((s2,k)=>s2+Number(times[k]||0),0); %>
-<% if(tkeys.length){ %><p>Average time on a question you attempted: <b><%= Math.round(ttot/tkeys.length/1000) %> s</b> &middot; total time recorded: <b><%= ttot<60000?Math.round(ttot/1000)+' s':(Math.round(ttot/6000)/10)+' min' %></b>.</p><% } %>
+<% if(tkeys.length){ %><p class="avgline">Average time on a question you attempted: <b><%= Math.round(ttot/tkeys.length/1000) %> s</b> &middot; total time recorded: <b><%= ttot<60000?Math.round(ttot/1000)+' s':(Math.round(ttot/6000)/10)+' min' %></b>.</p><% } %>
 <p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start">Retry this paper</a> <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()">Share score card</button><% } %></p><h2>Section-wise</h2><table><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr><% Object.keys(sec).forEach(k=>{ %><tr><td><%= k %></td><td><%= sec[k].correct %></td><td><%= sec[k].wrong %></td><td><%= sec[k].skipped %></td><td><%= Math.round(sec[k].score*100)/100 %></td></tr><% }) %></table>
 <h2>Answer review</h2>
 <div class="noprint" id="rf" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px">

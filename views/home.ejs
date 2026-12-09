@@ -1,5 +1,24 @@
-<%- include('head') %><section class="hero"><h1>Free Online Mock Tests with Exam-Style Interfaces</h1><p>Practice GATE, SSC, IBPS, JEE and NEET. Timer, question palette, negative marking and instant analysis.</p><a class="btn" href="/exams">Browse exams</a></section>
-<div class="card" style="margin:16px 0 4px"><h3><a href="/response-sheet">STET response sheet checker</a> <small style="vertical-align:middle">Free tool</small></h3><p>Got your Bihar STET response sheet PDF from the BSEB portal? Upload it and see your score: correct, wrong, unattempted, percentage and a question-by-question review.</p><a class="btn" href="/response-sheet">Check my response sheet</a></div>
-<h2>Popular exams</h2><div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> mock test(s)</small></div><% }) %></div>
-<h2>Why practise here</h2><ul><li>Each exam uses its own screen style (GATE, SSC, banking, JEE, NEET).</li><li>Instant score with correct negative marking, section-wise analysis and answer review.</li><li>Free account to save every attempt.</li></ul>
+<%- include('head') %>
+<section class="hero">
+ <span class="eyebrow">Free mock tests</span>
+ <h1>Practice on the screen your exam actually uses</h1>
+ <p>GATE, SSC, IBPS, JEE, NEET and Bihar state exams, each with its own test interface. Real timer, question palette, negative marking, and full analysis the moment you submit.</p>
+ <div class="hero-actions"><a class="btn" href="/exams">Browse exams</a><a class="btn ghost" href="/response-sheet">Check a response sheet</a></div>
+ <ul class="hero-points"><li><%= exams.length %> exams live</li><li>Exam marking, no rounding</li><li>Free account saves every attempt</li></ul>
+</section>
+<div class="strip">
+ <div>
+  <h3>STET response sheet checker <small>Free tool</small></h3>
+  <p>Upload the Bihar STET response sheet PDF from the BSEB portal and get your score in seconds: correct, wrong, unattempted, percentage and a question-by-question review.</p>
+ </div>
+ <a class="btn quiet" href="/response-sheet">Check my response sheet</a>
+</div>
+<h2>Popular exams</h2>
+<div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> mock test<%= e.n==1?"":"s" %></small></div><% }) %></div>
+<h2>Why practise here</h2>
+<div class="feats">
+ <div class="feat"><div class="dot">1</div><h3>Exam-accurate screens</h3><p>Each exam keeps its own interface style, so the paper looks and behaves like the one on test day.</p></div>
+ <div class="feat"><div class="dot">2</div><h3>Marking you can trust</h3><p>Instant score with the paper's own negative marking, a section-wise breakdown and a review of every question.</p></div>
+ <div class="feat"><div class="dot">3</div><h3>Your progress, kept</h3><p>A free account saves every attempt, so you can compare papers over time and see what improved.</p></div>
+</div>
 <% if(posts.length){ %><h2>From the blog</h2><div class="grid"><% posts.forEach(p=>{ %><div class="card"><h3><a href="/blog/<%= p.slug %>"><%= p.title %></a></h3><p><%= p.excerpt %></p></div><% }) %></div><% } %><%- include('foot') %>
