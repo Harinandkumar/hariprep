@@ -23,16 +23,17 @@ function linkify(s){return escHtml(s).replace(/(^|[\s(])((?:https?:\/\/|\/(?!\/)
  var trail='';while(u.length&&/[.,;:!?)\]}'"'"'"]/.test(u.slice(-1))){trail=u.slice(-1)+trail;u=u.slice(0,-1)}
  if(!u||u==='/')return m;
  return pre+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+trail})}
+const tr=(q,k)=>langPack(((q.session&&q.session.lang)==='hi')?'hi':'en')[k];
 function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session.csrf}
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
- if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:'Session expired',p:'Please go back, refresh the page and try again.',title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
+ if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:tr(q,'err_sess_h'),p:tr(q,'err_sess_p'),title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
-const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:'Too many attempts',p:'Please wait a few minutes and try again.'});a.push(now);hits.set(k,a);n()};
+const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:tr(q,'err_rate_h'),p:tr(q,'err_rate_p')});a.push(now);hits.set(k,a);n()};
 setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
 app.use((q,r,n)=>{setLocals(q,r);n()});
 app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
 const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
-const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:'Admin only'});
+const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:tr(q,'err_admin_h')});
 const THEMES={
  gate:{label:'GATE-style interface',head:'#2b2b2b',accent:'#1b5e9b',calc:'sci',nat:true},
  ssc:{label:'SSC-style interface',head:'#0b3d6b',accent:'#0b6fa4',calc:null},
@@ -96,7 +97,7 @@ app.post('/register',rl('reg',10,9e5),A(async(q,r)=>{const{name,email,password}=
  q.session.regenerate(()=>{q.session.user={id:i.id,name:name.trim(),email:email.toLowerCase().trim(),role};r.redirect(next.startsWith('/')&&!next.startsWith('//')?next:'/dashboard')})}));
 app.get('/login',(q,r)=>r.render('auth',{mode:'login',title:'Login | '+SITE,next:q.query.next||''}));
 app.post('/login',rl('login',10,9e5),A(async(q,r)=>{const u=await db.get('SELECT * FROM users WHERE email=?',[(q.body.email||'').toLowerCase().trim()]);const next=q.body.next||'';
- if(!u||!bcrypt.compareSync(q.body.password||'',u.hash))return r.render('auth',{mode:'login',msg:'Wrong email or password',title:'Login',next});
+ if(!u||!bcrypt.compareSync(q.body.password||'',u.hash))return r.render('auth',{mode:'login',msg:tr(q,'auth_wrong'),title:'Login',next});
  q.session.regenerate(()=>{q.session.user={id:u.id,name:u.name,email:u.email,role:u.role};r.redirect(next.startsWith('/')&&!next.startsWith('//')?next:'/dashboard')})}));
 app.post('/logout',(q,r)=>q.session.destroy(()=>r.redirect('/')));
 app.get('/forgot',(q,r)=>r.render('forgot',{title:'Forgot password | '+SITE,sent:false,devLink:null}));
@@ -106,8 +107,8 @@ app.post('/forgot',rl('forgot',5,9e5),A(async(q,r)=>{const email=(q.body.email||
  r.render('forgot',{title:'Forgot password',sent:true,devLink})}));
 async function resetRow(tok){return db.get('SELECT * FROM resets WHERE token_hash=? AND used=0 AND exp>?',[crypto.createHash('sha256').update(tok||'').digest('hex'),Date.now()])}
 app.get('/reset/:tok',A(async(q,r)=>r.render('reset',{ok:!!await resetRow(q.params.tok),tok:q.params.tok,title:'Reset password',desc:''})));
-app.post('/reset/:tok',rl('reset',10,9e5),A(async(q,r)=>{const row=await resetRow(q.params.tok);if(!row||!q.body.password||q.body.password.length<8)return r.render('reset',{ok:!!row,tok:q.params.tok,msg:row?'Password must be at least 8 characters':null,title:'Reset password'});
- await db.run('UPDATE users SET hash=? WHERE id=?',[bcrypt.hashSync(q.body.password,10),row.user_id]);await db.run('UPDATE resets SET used=1 WHERE id=?',[row.id]);r.render('msg',{h:'Password updated',p:'You can now log in with your new password.'})}));
+app.post('/reset/:tok',rl('reset',10,9e5),A(async(q,r)=>{const row=await resetRow(q.params.tok);if(!row||!q.body.password||q.body.password.length<8)return r.render('reset',{ok:!!row,tok:q.params.tok,msg:row?tr(q,'auth_short'):null,title:'Reset password'});
+ await db.run('UPDATE users SET hash=? WHERE id=?',[bcrypt.hashSync(q.body.password,10),row.user_id]);await db.run('UPDATE resets SET used=1 WHERE id=?',[row.id]);r.render('msg',{h:tr(q,'auth_done_h'),p:tr(q,'auth_done_p')})}));
 app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
  const a=await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[uid]);
  const reqs=await db.all('SELECT id,exam,lang,status,created,mock_url FROM mock_requests WHERE user_id=? ORDER BY id DESC LIMIT 20',[uid]);

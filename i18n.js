@@ -60,6 +60,15 @@ en: {
   res_sec: 'Section-wise', res_sec_p: 'Accuracy in each section, with the score it carried.', res_t_sec: 'Section', res_review: 'Answer review',
   res_all: 'All', res_notatt: 'Not attempted', res_your: 'Your answer', res_correct_a: 'Correct', res_hidden: 'Hidden tests passed: {p} of {n} (tested in your browser)',
   res_copied: 'Score card link copied', res_copy: 'Copy this link', res_card: 'HariPrep score card', card_fine: 'This card shows the score only: no name, email or candidate details.', card_cta: 'Try a free mock on HariPrep',
+  auth_login: 'Login', auth_register: 'Register', auth_create: 'Create account', auth_name: 'Name', auth_email: 'Email', auth_password: 'Password',
+  auth_wrong: 'Wrong email or password', auth_new: 'New here?', auth_have: 'Have an account?', auth_forgot_q: 'Forgot password?',
+  auth_forgot: 'Forgot password', auth_sent: 'If that email is registered, a reset link has been sent. It is valid for 1 hour.',
+  auth_dev: 'Dev mode (email service not configured):', auth_dev_link: 'reset link', auth_send: 'Send reset link',
+  auth_reset_h: 'Set a new password', auth_bad: 'This link is invalid or expired.', auth_new_one: 'Request a new one',
+  auth_new_pw: 'New password (min 8 characters)', auth_update: 'Update password', auth_short: 'Password must be at least 8 characters',
+  auth_done_h: 'Password updated', auth_done_p: 'You can now log in with your new password.',
+  err_sess_h: 'Session expired', err_sess_p: 'Please go back, refresh the page and try again.',
+  err_rate_h: 'Too many attempts', err_rate_p: 'Please wait a few minutes and try again.', err_admin_h: 'Admin only',
 },
 hi: {
   lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
@@ -120,6 +129,15 @@ hi: {
   res_sec: 'सेक्शन-वार', res_sec_p: 'हर सेक्शन की सटीकता, उसके स्कोर के साथ।', res_t_sec: 'सेक्शन', res_review: 'उत्तर समीक्षा',
   res_all: 'सभी', res_notatt: 'नहीं किया', res_your: 'आपका उत्तर', res_correct_a: 'सही उत्तर', res_hidden: 'छिपे टेस्ट पास: {p} / {n} (आपके ब्राउज़र में जाँचे)',
   res_copied: 'स्कोर कार्ड लिंक कॉपी हो गया', res_copy: 'यह लिंक कॉपी करें', res_card: 'HariPrep स्कोर कार्ड', card_fine: 'इस कार्ड पर सिर्फ़ स्कोर है: नाम, ईमेल या अभ्यर्थी की कोई जानकारी नहीं।', card_cta: 'HariPrep पर मुफ़्त मॉक आज़माएँ',
+  auth_login: 'लॉगिन', auth_register: 'रजिस्टर', auth_create: 'खाता बनाएँ', auth_name: 'नाम', auth_email: 'ईमेल', auth_password: 'पासवर्ड',
+  auth_wrong: 'ईमेल या पासवर्ड गलत है', auth_new: 'नए हैं?', auth_have: 'पहले से खाता है?', auth_forgot_q: 'पासवर्ड भूल गए?',
+  auth_forgot: 'पासवर्ड भूल गए', auth_sent: 'अगर यह ईमेल पंजीकृत है, तो रीसेट लिंक भेज दिया गया है। यह 1 घंटे तक चलेगा।',
+  auth_dev: 'डेव मोड (ईमेल सेवा सेट नहीं है):', auth_dev_link: 'रीसेट लिंक', auth_send: 'रीसेट लिंक भेजें',
+  auth_reset_h: 'नया पासवर्ड सेट करें', auth_bad: 'यह लिंक अमान्य या खत्म हो चुका है।', auth_new_one: 'नया लिंक माँगें',
+  auth_new_pw: 'नया पासवर्ड (कम से कम 8 अक्षर)', auth_update: 'पासवर्ड बदलें', auth_short: 'पासवर्ड कम से कम 8 अक्षर का होना चाहिए',
+  auth_done_h: 'पासवर्ड बदल गया', auth_done_p: 'अब आप नए पासवर्ड से लॉगिन कर सकते हैं।',
+  err_sess_h: 'सेशन खत्म हो गया', err_sess_p: 'कृपया पीछे जाएँ, पेज रीफ़्रेश करें और फिर कोशिश करें।',
+  err_rate_h: 'बहुत ज़्यादा कोशिशें', err_rate_p: 'कृपया कुछ मिनट रुककर फिर कोशिश करें।', err_admin_h: 'सिर्फ़ एडमिन',
 }
 };
 function L(lang){
