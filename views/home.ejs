@@ -1,24 +1,58 @@
 <%- include('head') %>
 <section class="hero">
- <span class="eyebrow">Free mock tests</span>
- <h1>Practice on the screen your exam actually uses</h1>
- <p>GATE, SSC, IBPS, JEE, NEET and Bihar state exams, each with its own test interface. Real timer, question palette, negative marking, and full analysis the moment you submit.</p>
- <div class="hero-actions"><a class="btn" href="/exams">Browse exams</a><a class="btn ghost" href="/answer-key">Check your answer key</a></div>
- <ul class="hero-points"><li><%= exams.length %> exams live</li><li>Exam marking, no rounding</li><li>Free account saves every attempt</li></ul>
+ <span class="eyebrow"><%= L.hero_eyebrow %></span>
+ <h1><%= L.hero_h1 %></h1>
+ <p><%= L.hero_p %></p>
+ <div class="hero-actions"><a class="btn" href="/exams"><%= L.hero_cta1 %></a><a class="btn ghost" href="/answer-key"><%= L.hero_cta2 %></a></div>
+ <ul class="hero-points"><li><%= L._fmt('hero_pt1',{n:exams.length}) %></li><li><%= L.hero_pt2 %></li><li><%= L.hero_pt3 %></li></ul>
 </section>
 <div class="strip">
  <div>
-  <h3>Answer Key Checker <small>Free tool</small></h3>
-  <p>Upload the Bihar STET response sheet PDF from the BSEB portal and get your score in seconds: correct, wrong, unattempted, percentage and a question-by-question review.</p>
+  <h3><%= L.strip_title %> <small><%= L.strip_badge %></small></h3>
+  <p><%= L.strip_p %></p>
  </div>
- <a class="btn quiet" href="/answer-key">Check my answer key</a>
+ <a class="btn quiet" href="/answer-key"><%= L.strip_btn %></a>
 </div>
-<h2>Popular exams</h2>
-<div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> mock test<%= e.n==1?"":"s" %></small></div><% }) %></div>
-<h2>Why practise here</h2>
+<h2><%= L.h_popular %></h2>
+<div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> <%= e.n==1?L.mock_suffix:L.mocks_suffix %></small></div><% }) %></div>
+
+<section class="panel" id="request">
+ <h2><%= L.req_t %></h2>
+ <p><%= L.req_p %></p>
+ <% if(user){ %>
+ <form id="hreq" onsubmit="return false">
+  <div class="two">
+   <label><%= L.req_exam %><input id="hrexam" maxlength="150" placeholder="<%= L.req_exam_ph %>"></label>
+   <label><%= L.req_lang %><select id="hrlang"><option value="English"><%= L.req_lang_en %></option><option value="Hindi"><%= L.req_lang_hi %></option><option value="Other"><%= L.req_lang_other %></option></select></label>
+  </div>
+  <label><%= L.req_msg %><textarea id="hrmsg" maxlength="2000" placeholder="<%= L.req_msg_ph %>"></textarea></label>
+  <p id="hrstatus" role="status"></p>
+  <button class="btn" id="hrbtn" type="button"><%= L.req_send %></button>
+ </form>
+ <p style="margin-top:12px"><a href="/request-mock"><%= L.req_view_all %></a></p>
+ <% }else{ %>
+ <a class="btn" href="/login"><%= L.req_login %></a>
+ <% } %>
+</section>
+
+<h2><%= L.h_why %></h2>
 <div class="feats">
- <div class="feat"><div class="dot">1</div><h3>Exam-accurate screens</h3><p>Each exam keeps its own interface style, so the paper looks and behaves like the one on test day.</p></div>
- <div class="feat"><div class="dot">2</div><h3>Marking you can trust</h3><p>Instant score with the paper's own negative marking, a section-wise breakdown and a review of every question.</p></div>
- <div class="feat"><div class="dot">3</div><h3>Your progress, kept</h3><p>A free account saves every attempt, so you can compare papers over time and see what improved.</p></div>
+ <div class="feat"><div class="dot">1</div><h3><%= L.feat1_t %></h3><p><%= L.feat1_p %></p></div>
+ <div class="feat"><div class="dot">2</div><h3><%= L.feat2_t %></h3><p><%= L.feat2_p %></p></div>
+ <div class="feat"><div class="dot">3</div><h3><%= L.feat3_t %></h3><p><%= L.feat3_p %></p></div>
 </div>
-<% if(posts.length){ %><h2>From the blog</h2><div class="grid"><% posts.forEach(p=>{ %><div class="card"><h3><a href="/blog/<%= p.slug %>"><%= p.title %></a></h3><p><%= p.excerpt %></p></div><% }) %></div><% } %><%- include('foot') %>
+<% if(posts.length){ %><h2><%= L.h_blog %></h2><div class="grid"><% posts.forEach(p=>{ %><div class="card"><h3><a href="/blog/<%= p.slug %>"><%= p.title %></a></h3><p><%= p.excerpt %></p></div><% }) %></div><% } %>
+<% if(user){ %><script>
+(function(){var b=document.getElementById('hrbtn'),st=document.getElementById('hrstatus'),T='<%= csrf %>';
+b.onclick=function(){var exam=document.getElementById('hrexam').value.trim(),lang=document.getElementById('hrlang').value,msg=document.getElementById('hrmsg').value.trim();
+st.style.color='#b00020';
+if(!exam){st.textContent='Please enter the exam name.';return}
+b.disabled=true;st.style.color='#5b6675';st.textContent='<%= L.req_sending %>';
+fetch('/request-mock',{method:'POST',headers:{'x-csrf-token':T,'content-type':'application/json'},body:JSON.stringify({exam:exam,message:msg,lang:lang})})
+ .then(function(r){return r.json().catch(function(){return{error:'Upload failed. Please try again.'}})})
+ .then(function(j){b.disabled=false;
+  if(j.ok){document.getElementById('hreq').innerHTML='<p class="ok"><b><%= L.req_ok %></b></p><p><a class="btn" href="/request-mock/'+j.id+'"><%= L.req_open %></a></p>'}
+  else{st.style.color='#b00020';st.textContent=j.error||'Something went wrong.'}})
+ .catch(function(){b.disabled=false;st.style.color='#b00020';st.textContent='Network error. Please try again.'})}})();
+</script><% } %>
+<%- include('foot') %>

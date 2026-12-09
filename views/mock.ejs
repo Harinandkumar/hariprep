@@ -1,5 +1,5 @@
 <%- include('head') %><p class="crumbs"><a href="/">Home</a> / <a href="/exams/<%= t.es %>"><%= t.en %></a> / <%= t.title %></p><h1><%= t.title %></h1>
-<p>Duration: <b><%= t.duration %> minutes</b>. Interface: <b><%= TH.label %></b>. The test auto-submits when time ends.<% if(t.sec_times){ %> Sections are timed separately and you cannot return to a finished section.<% } %></p>
-<div class="panel"><table><tr><th>Section</th><th>Questions</th><th>Marks</th></tr><% qs.forEach(s=>{ %><tr><td><%= s.section %></td><td><%= s.n %></td><td><%= s.m %></td></tr><% }) %></table></div>
-<h2>Instructions</h2><ul><li>One question at a time. Use Save &amp; Next to save an answer; clicking a palette number does not save.</li><li>Mark for Review &amp; Next saves and flags the question.</li><li>MCQ has negative marking as shown on each question; MSQ and NAT have none.</li><li>Leaving the tab gives a warning; 3 warnings auto-submit.</li></ul>
-<p><a class="btn" href="/mock/<%= t.slug %>/start"><%= user?'Start test':'Login to start' %></a></p><%- include('foot') %>
+<p><%= L.mk_duration %>: <b><%= t.duration %> <%= L.mk_minutes %></b>. <%= L.mk_interface %>: <b><%= TH.label %></b>. <%= L.mk_autosubmit %><% if(t.sec_times){ %> <%= L.mk_sections_timed %><% } %></p>
+<div class="panel"><table><tr><th><%= L.mk_sec %></th><th><%= L.mk_qs %></th><th><%= L.mk_marks %></th></tr><% qs.forEach(s=>{ %><tr><td><%= s.section %></td><td><%= s.n %></td><td><%= s.m %></td></tr><% }) %></table></div>
+<h2><%= L.mk_instr %></h2><ul><li><%= L.mk_i1 %></li><li><%= L.mk_i2 %></li><li><%= L.mk_i3 %></li><li><%= L.mk_i4 %></li></ul>
+<p><a class="btn" href="/mock/<%= t.slug %>/start"><%= user?L.mk_start:L.mk_login %></a></p><%- include('foot') %>

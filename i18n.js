@@ -1,0 +1,102 @@
+// Two-language UI copy. English is the default; Hindi is chosen with the header switch.
+// Exam content (questions, options, paper titles, exam names from the database) is never translated here.
+const D = {
+en: {
+  lang_name: 'English', lang_switch: 'हिंदी', lang_switch_title: 'Switch to Hindi',
+  nav_home: 'Home', nav_exams: 'Explore Exams', nav_blog: 'Blog', nav_request: 'Request a mock', nav_dashboard: 'Dashboard',
+  nav_admin: 'Admin', nav_login: 'Login', nav_register: 'Register', nav_logout: 'Logout',
+  hero_eyebrow: 'Free mock tests',
+  hero_h1: 'Prepare Smarter. Practice Better. Succeed Faster.',
+  hero_p: 'Your one-stop destination for competitive exam preparation. Practice mock tests, improve your performance and achieve your goals with HariPrep.',
+  hero_cta1: 'Browse exams', hero_cta2: 'Check your answer key',
+  hero_pt1: '{n} exams live', hero_pt2: 'Exam marking, no rounding', hero_pt3: 'Free account saves every attempt',
+  strip_title: 'Answer Key Checker', strip_badge: 'Free tool',
+  strip_p: 'Upload the Bihar STET response sheet PDF from the BSEB portal and get your score in seconds: correct, wrong, unattempted, percentage and a question-by-question review.',
+  strip_btn: 'Check my answer key',
+  h_popular: 'Popular exams', h_why: 'Why practise here', h_blog: 'From the blog',
+  feat1_t: 'Exam-accurate screens', feat1_p: "Each exam keeps its own interface style, so the paper looks and behaves like the one on test day.",
+  feat2_t: 'Marking you can trust', feat2_p: "Instant score with the paper's own negative marking, a section-wise breakdown and a review of every question.",
+  feat3_t: 'Your progress, kept', feat3_p: 'A free account saves every attempt, so you can compare papers over time and see what improved.',
+  mock_suffix: 'mock test', mocks_suffix: 'mock tests',
+  req_t: 'Request a mock test', req_p: 'Tell us which exam you need and which language you want the paper in. We read every request and reply in the same thread.',
+  req_exam: 'Exam name', req_exam_ph: 'e.g. Bihar STET 2026, SSC CGL',
+  req_lang: 'Language of the mock', req_lang_en: 'English', req_lang_hi: 'Hindi', req_lang_other: 'Other (write in the message)',
+  req_msg: 'Message (optional)', req_msg_ph: 'Topic, number of questions, answer key included or not',
+  req_pdf: 'PDF (optional)', req_send: 'Send request', req_sending: 'Sending...',
+  req_ok: 'Request received. We will reply in the same thread.', req_open: 'Open my request',
+  req_login: 'Log in to request a mock test', req_mine: 'Your mock requests', req_view_all: 'See all my requests',
+  exams_h1: 'All exams', exams_lead: 'Every exam on HariPrep keeps its own test screen. Pick one to see its mocks, pattern and syllabus.',
+  ex_mocks_h: 'Available mock tests', ex_soon: 'Coming soon.', ex_view: 'View and start',
+  ex_papers_meta: 'paper added from uploaded response sheets', ex_papers_meta_pl: 'papers added from uploaded response sheets',
+  ex_new_h: 'New from uploaded response sheets', ex_new_open: 'Open that mock',
+  ex_key_h: 'Check your answer key', ex_key_p: 'Upload the PDF you downloaded from the BSEB portal and see your score: correct, wrong, unattempted, percentage and a question-by-question review.',
+  ex_key_btn: 'Check my answer key',
+  ex_official_h: 'Official sources', ex_external_h: 'External resources: memory-based papers',
+  ex_pattern_h: 'exam pattern and marking', ex_syllabus_h: 'syllabus', ex_elig_h: 'Eligibility', ex_faq_h: 'Frequently asked questions',
+  mk_duration: 'Duration', mk_minutes: 'minutes', mk_interface: 'Interface', mk_autosubmit: 'The test auto-submits when time ends.',
+  mk_sections_timed: 'Sections are timed separately and you cannot return to a finished section.',
+  mk_sec: 'Section', mk_qs: 'Questions', mk_marks: 'Marks', mk_instr: 'Instructions',
+  mk_i1: 'One question at a time. Use Save & Next to save an answer; clicking a palette number does not save.',
+  mk_i2: 'Mark for Review & Next saves and flags the question.',
+  mk_i3: 'MCQ has negative marking as shown on each question; MSQ and NAT have none.',
+  mk_i4: 'Leaving the tab gives a warning; 3 warnings auto-submit.',
+  mk_start: 'Start test', mk_login: 'Login to start',
+  f_about: 'About', f_blog: 'Blog', f_key: 'Answer Key Checker', f_req: 'Request a mock', f_contact: 'Contact',
+  f_privacy: 'Privacy', f_terms: 'Terms', f_sitemap: 'Sitemap',
+  f_disclaimer: 'HariPrep is an independent practice platform and is not affiliated with any exam authority.'
+},
+hi: {
+  lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
+  nav_home: 'होम', nav_exams: 'परीक्षाएँ देखें', nav_blog: 'ब्लॉग', nav_request: 'मॉक का अनुरोध', nav_dashboard: 'डैशबोर्ड',
+  nav_admin: 'एडमिन', nav_login: 'लॉगिन', nav_register: 'रजिस्टर', nav_logout: 'लॉगआउट',
+  hero_eyebrow: 'मुफ़्त मॉक टेस्ट',
+  hero_h1: 'समझदारी से तैयारी करें। बेहतर अभ्यास करें। तेज़ी से सफल हों।',
+  hero_p: 'प्रतियोगी परीक्षा की तैयारी के लिए एक ही जगह। HariPrep के साथ मॉक टेस्ट दें, अपना प्रदर्शन सुधारें और अपना लक्ष्य पाएँ।',
+  hero_cta1: 'परीक्षाएँ देखें', hero_cta2: 'अपनी उत्तर कुंजी जाँचें',
+  hero_pt1: '{n} परीक्षाएँ उपलब्ध', hero_pt2: 'परीक्षा जैसी मार्किंग, कोई गोलाई नहीं', hero_pt3: 'मुफ़्त खाते में हर प्रयास सुरक्षित',
+  strip_title: 'उत्तर कुंजी जाँच', strip_badge: 'मुफ़्त टूल',
+  strip_p: 'BSEB पोर्टल से डाउनलोड की गई बिहार STET रिस्पॉन्स शीट PDF अपलोड करें और कुछ सेकंड में स्कोर पाएँ: सही, गलत, छूटे हुए, प्रतिशत और हर प्रश्न की समीक्षा।',
+  strip_btn: 'मेरी उत्तर कुंजी जाँचें',
+  h_popular: 'लोकप्रिय परीक्षाएँ', h_why: 'यहाँ अभ्यास क्यों करें', h_blog: 'ब्लॉग से',
+  feat1_t: 'परीक्षा जैसी स्क्रीन', feat1_p: 'हर परीक्षा का अपना इंटरफ़ेस है, इसलिए पेपर परीक्षा के दिन जैसा ही दिखता और चलता है।',
+  feat2_t: 'भरोसेमंद मार्किंग', feat2_p: 'पेपर की अपनी नेगेटिव मार्किंग के साथ तुरंत स्कोर, सेक्शन-वार विवरण और हर प्रश्न की समीक्षा।',
+  feat3_t: 'आपकी प्रगति सुरक्षित', feat3_p: 'मुफ़्त खाता हर प्रयास सहेजता है, इसलिए आप समय के साथ पेपरों की तुलना कर सकते हैं।',
+  mock_suffix: 'मॉक टेस्ट', mocks_suffix: 'मॉक टेस्ट',
+  req_t: 'मॉक टेस्ट का अनुरोध करें', req_p: 'बताइए कौन-सी परीक्षा चाहिए और पेपर किस भाषा में चाहिए। हम हर अनुरोध पढ़ते हैं और उसी थ्रेड में जवाब देते हैं।',
+  req_exam: 'परीक्षा का नाम', req_exam_ph: 'जैसे बिहार STET 2026, SSC CGL',
+  req_lang: 'मॉक की भाषा', req_lang_en: 'अंग्रेज़ी', req_lang_hi: 'हिंदी', req_lang_other: 'अन्य (संदेश में लिखें)',
+  req_msg: 'संदेश (वैकल्पिक)', req_msg_ph: 'विषय, प्रश्नों की संख्या, उत्तर कुंजी चाहिए या नहीं',
+  req_pdf: 'PDF (वैकल्पिक)', req_send: 'अनुरोध भेजें', req_sending: 'भेजा जा रहा है...',
+  req_ok: 'अनुरोध मिल गया। हम उसी थ्रेड में जवाब देंगे।', req_open: 'मेरा अनुरोध खोलें',
+  req_login: 'मॉक का अनुरोध करने के लिए लॉगिन करें', req_mine: 'आपके मॉक अनुरोध', req_view_all: 'मेरे सभी अनुरोध देखें',
+  exams_h1: 'सभी परीक्षाएँ', exams_lead: 'HariPrep पर हर परीक्षा का अपना टेस्ट स्क्रीन है। मॉक, पैटर्न और सिलेबस देखने के लिए एक चुनें।',
+  ex_mocks_h: 'उपलब्ध मॉक टेस्ट', ex_soon: 'जल्द आ रहा है।', ex_view: 'देखें और शुरू करें',
+  ex_papers_meta: 'पेपर अपलोड की गई रिस्पॉन्स शीट से जोड़ा गया', ex_papers_meta_pl: 'पेपर अपलोड की गई रिस्पॉन्स शीट से जोड़े गए',
+  ex_new_h: 'अपलोड की गई रिस्पॉन्स शीट से नया', ex_new_open: 'वह मॉक खोलें',
+  ex_key_h: 'अपनी उत्तर कुंजी जाँचें', ex_key_p: 'BSEB पोर्टल से डाउनलोड की गई PDF अपलोड करें और अपना स्कोर देखें: सही, गलत, छूटे हुए, प्रतिशत और हर प्रश्न की समीक्षा।',
+  ex_key_btn: 'मेरी उत्तर कुंजी जाँचें',
+  ex_official_h: 'आधिकारिक स्रोत', ex_external_h: 'बाहरी स्रोत: स्मृति-आधारित पेपर',
+  ex_pattern_h: 'परीक्षा पैटर्न और मार्किंग', ex_syllabus_h: 'सिलेबस', ex_elig_h: 'पात्रता', ex_faq_h: 'अक्सर पूछे जाने वाले प्रश्न',
+  mk_duration: 'अवधि', mk_minutes: 'मिनट', mk_interface: 'इंटरफ़ेस', mk_autosubmit: 'समय खत्म होने पर टेस्ट अपने आप सबमिट हो जाता है।',
+  mk_sections_timed: 'सेक्शन का समय अलग है और पूरा हुए सेक्शन में वापस नहीं जा सकते।',
+  mk_sec: 'सेक्शन', mk_qs: 'प्रश्न', mk_marks: 'अंक', mk_instr: 'निर्देश',
+  mk_i1: 'एक समय पर एक प्रश्न। उत्तर सहेजने के लिए Save & Next दबाएँ; पैलेट का नंबर दबाने से उत्तर नहीं सहेजा जाता।',
+  mk_i2: 'Mark for Review & Next उत्तर सहेजता है और प्रश्न को चिह्नित करता है।',
+  mk_i3: 'MCQ में नेगेटिव मार्किंग है जैसा हर प्रश्न पर दिखता है; MSQ और NAT में नहीं।',
+  mk_i4: 'टैब छोड़ने पर चेतावनी मिलती है; 3 चेतावनियों पर टेस्ट अपने आप सबमिट हो जाता है।',
+  mk_start: 'टेस्ट शुरू करें', mk_login: 'शुरू करने के लिए लॉगिन करें',
+  f_about: 'हमारे बारे में', f_blog: 'ब्लॉग', f_key: 'उत्तर कुंजी जाँच', f_req: 'मॉक का अनुरोध', f_contact: 'संपर्क',
+  f_privacy: 'प्राइवेसी', f_terms: 'नियम', f_sitemap: 'साइटमैप',
+  f_disclaimer: 'HariPrep एक स्वतंत्र अभ्यास प्लेटफ़ॉर्म है और किसी परीक्षा संस्था से जुड़ा नहीं है।'
+}
+};
+function L(lang){
+  const l = lang === 'hi' ? 'hi' : 'en';
+  const pick = k => (D[l] && D[l][k] != null ? D[l][k] : (D.en[k] != null ? D.en[k] : k));
+  const out = {};
+  for (const k of Object.keys(D.en)) out[k] = pick(k);
+  out._lang = l;
+  out._fmt = (k, vars) => String(out[k] || '').replace(/\{(\w+)\}/g, (m, v) => (vars && vars[v] != null ? vars[v] : m));
+  return out;
+}
+module.exports = { L, LANGS: ['en', 'hi'], dict: D };

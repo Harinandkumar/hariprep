@@ -1,17 +1,18 @@
 /* HariPrep design system: tokens, layout, components */
 :root{
- --ink:#0b1220;--ink2:#242f3f;--mut:#5b6675;--mut2:#8a94a3;
- --line:#e4e8ee;--line2:#eef1f5;--bg:#f5f7fa;--surface:#fff;
- --brand:#1f4bd8;--brand-600:#1a3fbb;--brand-50:#eef2fe;--brand-100:#dbe3fd;
- --accent:#f59e0b;--ok:#0e9f6e;--ok-50:#e7f7f1;--bad:#d92d20;--bad-50:#fdeceb;
+ /* HariPrep palette (navy + royal blue), one place so the whole site flips together */
+ --ink:#0f172a;--ink2:#1e293b;--mut:#64748b;--mut2:#94a3b8;
+ --line:#e2e8f0;--line2:#eef2f6;--bg:#f8fafc;--surface:#fff;
+ --brand:#2563eb;--brand-600:#1d4ed8;--brand-50:#eff6ff;--brand-100:#dbeafe;--navy:#172554;
+ --accent:#f59e0b;--ok:#16a34a;--ok-50:#f0fdf4;--bad:#dc2626;--bad-50:#fef2f2;
  --r-sm:8px;--r:12px;--r-lg:16px;--pill:999px;
- --sh1:0 1px 2px rgba(11,18,32,.06);
- --sh2:0 6px 18px rgba(11,18,32,.07);
- --sh3:0 22px 48px rgba(11,18,32,.14);
- --ff:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+ --sh1:0 1px 2px rgba(15,23,42,.06);
+ --sh2:0 6px 18px rgba(15,23,42,.07);
+ --sh3:0 22px 48px rgba(15,23,42,.14);
+ --ff:Inter,Poppins,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
  --w:1080px;
  /* aliases kept for the exam screens and older views */
- --b1:#1f4bd8;--b2:#1f4bd8;--gold:#f59e0b;--ind:#0b1220;
+ --b1:#2563eb;--b2:#2563eb;--gold:#f59e0b;--ind:#172554;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -42,6 +43,9 @@ header{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(12px)
 .nav nav a.btn{padding:10px 16px;color:#fff!important;font-weight:600}
 .nav nav a.btn:hover{background:var(--brand-600);color:#fff!important}
 button.lnk{background:none;border:0;font:inherit;cursor:pointer}
+.nav nav a.lang{border:1px solid var(--line);border-radius:var(--pill);padding:6px 12px;font-size:13.5px;font-weight:700;color:var(--ink);margin-left:6px}
+.nav nav a.lang:hover{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 
 /* buttons */
 .btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff!important;padding:12px 20px;border-radius:var(--r-sm);border:1px solid transparent;cursor:pointer;text-decoration:none!important;font-size:15px;font-weight:600;letter-spacing:-.005em;box-shadow:var(--sh1);transition:background .14s,box-shadow .14s,transform .14s;line-height:1.2}
@@ -54,8 +58,8 @@ button.lnk{background:none;border:0;font:inherit;cursor:pointer}
 .btn.sm{padding:9px 14px;font-size:14px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;margin:22px 0 8px;padding:44px 40px;border-radius:20px;background:var(--ink);color:#fff;box-shadow:var(--sh3)}
-.hero:before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(31,75,216,.55),transparent 62%)}
+.hero{position:relative;overflow:hidden;margin:22px 0 8px;padding:44px 40px;border-radius:20px;background:var(--navy);color:#fff;box-shadow:var(--sh3)}
+.hero:before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.45),transparent 62%)}
 .hero:after{content:"";position:absolute;left:-80px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.16),transparent 65%)}
 .hero>*{position:relative;z-index:1}
 .hero .eyebrow{color:#9fb0d8}
@@ -201,6 +205,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  .scorecard{margin:18px auto;padding:26px 20px}
  .scorecard .big{font-size:46px}
  .stat b{font-size:23px}
+ .two{grid-template-columns:1fr}
+ .nav nav a.lang{margin:6px 2px 2px;text-align:center}
  .noprint>.btn{display:flex;width:100%;margin:0 0 8px}
  .avgline b{white-space:nowrap}
  footer a{display:inline-block;margin:0 14px 8px 0}

@@ -22,5 +22,5 @@ impl.init=async()=>{for(const s of [
 `CREATE TABLE IF NOT EXISTS push_tokens(token TEXT PRIMARY KEY,user_id INT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS papers(id ${PK},key TEXT UNIQUE,subject TEXT,exam_date TEXT,shift TEXT,nq INT,questions TEXT,status TEXT DEFAULT 'pending',reason TEXT,test_id INT,uploads INT DEFAULT 1,created BIGINT,updated BIGINT)`,
 `CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY,data TEXT,exp BIGINT)`]) await impl.exec(s);
- for(const c of ['ALTER TABLE attempts ADD COLUMN times TEXT','ALTER TABLE attempts ADD COLUMN share TEXT'])try{await impl.exec(c)}catch(e){}};
+ for(const c of ['ALTER TABLE attempts ADD COLUMN times TEXT','ALTER TABLE attempts ADD COLUMN share TEXT','ALTER TABLE mock_requests ADD COLUMN lang TEXT'])try{await impl.exec(c)}catch(e){}};
 module.exports=impl;

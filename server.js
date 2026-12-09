@@ -1,5 +1,6 @@
 const express=require('express'),session=require('express-session'),bcrypt=require('bcryptjs'),crypto=require('crypto');
 const db=require('./db'),sendMail=require('./mail'),seed=require('./seed');
+const {L:langPack}=require('./i18n');
 const PROD=process.env.NODE_ENV==='production';
 const BASE=process.env.BASE_URL||(PROD?'https://hariprep.onrender.com':'http://localhost:'+(process.env.PORT||3000));
 const SITE=process.env.SITE_NAME||'HariPrep';
@@ -20,7 +21,8 @@ app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toStr
 // rate limit (in memory; use a shared store if you run several instances)
 const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:'Too many attempts',p:'Please wait a few minutes and try again.'});a.push(now);hits.set(k,a);n()};
 setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
-app.use((q,r,n)=>{const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;n()});
+app.use((q,r,n)=>{const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;L.L=langPack(lg);n()});
+app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
 const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
 const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:'Admin only'});
 const THEMES={
@@ -98,7 +100,7 @@ async function resetRow(tok){return db.get('SELECT * FROM resets WHERE token_has
 app.get('/reset/:tok',A(async(q,r)=>r.render('reset',{ok:!!await resetRow(q.params.tok),tok:q.params.tok,title:'Reset password',desc:''})));
 app.post('/reset/:tok',rl('reset',10,9e5),A(async(q,r)=>{const row=await resetRow(q.params.tok);if(!row||!q.body.password||q.body.password.length<8)return r.render('reset',{ok:!!row,tok:q.params.tok,msg:row?'Password must be at least 8 characters':null,title:'Reset password'});
  await db.run('UPDATE users SET hash=? WHERE id=?',[bcrypt.hashSync(q.body.password,10),row.user_id]);await db.run('UPDATE resets SET used=1 WHERE id=?',[row.id]);r.render('msg',{h:'Password updated',p:'You can now log in with your new password.'})}));
-app.get('/dashboard',need,A(async(q,r)=>r.render('dashboard',{a:await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[q.session.user.id]),title:'My Dashboard'})));
+app.get('/dashboard',need,A(async(q,r)=>{const a=await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[q.session.user.id]);const reqs=await db.all('SELECT id,exam,lang,status,created,mock_url FROM mock_requests WHERE user_id=? ORDER BY id DESC LIMIT 20',[q.session.user.id]);r.render('dashboard',{a,reqs,title:'My Dashboard'})}));
 // attempts
 app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE slug=?',[q.params.slug]);if(!t)return r.sendStatus(404);
  let a=await db.get('SELECT * FROM attempts WHERE user_id=? AND test_id=? AND submitted IS NULL',[q.session.user.id,t.id]);
@@ -148,7 +150,8 @@ app.post('/request-mock',need,rl('reqmock',8,36e5),tooBig,A(async(q,r)=>{
  if(!pdf&&!msg)return r.status(400).json({error:'Please write a message or attach a PDF.'});
  const n=await db.get('SELECT count(*) c FROM mock_requests WHERE user_id=? AND created>?',[uid(q),Date.now()-864e5]);if(Number(n.c)>=10)return r.status(429).json({error:'Daily request limit reached. Please try again tomorrow.'});
  const fn=String(q.query.filename||'upload.pdf').replace(/[^\w.\- ]+/g,'_').slice(0,100),now=Date.now();
- const x=await db.run('INSERT INTO mock_requests(user_id,exam,note,filename,size,pdf,status,created) VALUES(?,?,?,?,?,?,?,?)',[uid(q),exam,msg,pdf?fn:null,pdf?pdf.length:0,pdf,'pending',now]);
+ const rawLang=js?(q.body&&q.body.lang):(q.query&&q.query.lang);const lv=String(rawLang||'').toLowerCase();const rqLang=lv==='hi'||lv==='hindi'?'Hindi':lv==='en'||lv==='english'?'English':(rawLang?String(rawLang).slice(0,40):null);
+ const x=await db.run('INSERT INTO mock_requests(user_id,exam,note,filename,size,pdf,status,created,lang) VALUES(?,?,?,?,?,?,?,?,?)',[uid(q),exam,msg,pdf?fn:null,pdf?pdf.length:0,pdf,'pending',now,rqLang]);
  await db.run('INSERT INTO mock_messages(request_id,sender,body,created) VALUES(?,?,?,?)',[x.id,'user',msg||'(PDF attached)',now]);
  r.json({ok:1,id:x.id})}));
 const myReq=async(q)=>db.get('SELECT id,exam,status,created,mock_url,filename,size FROM mock_requests WHERE id=? AND user_id=?',[N(q.params.id),uid(q)]);
