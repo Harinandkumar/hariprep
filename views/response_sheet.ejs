@@ -11,6 +11,8 @@
 .rs-chip[aria-pressed="true"]{background:var(--b2);border-color:var(--b2);color:#fff}
 .rs-ok{color:#15803d;font-weight:600}.rs-bad{color:#dc2626;font-weight:600}.rs-skip{color:#64748b;font-weight:600}
 #rsmsg{min-height:22px}
+.rs-note{color:var(--mut);font-size:13.5px;margin:4px 0 0;line-height:1.5}
+@media(max-width:560px){.rs-stat.score{grid-column:1/-1}.rs-stat.score b{font-size:32px}}
 </style>
 <p><a href="/">Home</a> / <a href="/exams/bihar-stet">Bihar STET</a> / Response sheet checker</p>
 <h1>STET response sheet checker</h1>
@@ -19,10 +21,10 @@
 <form class="card" id="rsform" onsubmit="return false">
   <label for="rspdf">Your response sheet PDF</label>
   <input id="rspdf" type="file" accept="application/pdf,.pdf">
-  <p><small>PDF up to 10 MB. The file you get from the portal is usually under 1 MB.</small></p>
+  <p class="rs-note">PDF up to 10 MB. The file you get from the portal is usually under 1 MB.</p>
   <p id="rsmsg" role="status"></p>
   <button class="btn" id="rsgo" type="button">Check my score</button>
-  <p><small>Your PDF is read in memory to count the answers and then discarded. We do not save it, and your name, application number, roll number, centre and photo are never read into the result, stored or shown to anyone.</small></p>
+  <p class="rs-note">Your PDF is read in memory to count the answers and then discarded. We do not save it, and your name, application number, roll number, centre and photo are never read into the result, stored or shown to anyone.</p>
 </form>
 
 <section id="rsout" hidden>
