@@ -233,3 +233,5 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .hero-lang{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--pill);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff!important;font-size:13.5px;font-weight:600;text-decoration:none!important;backdrop-filter:blur(4px)}
 .hero-lang:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}
 .hero-lang span{font-size:8px;color:#93c5fd}
+/* language pills never wrap */
+.lang,.hero-lang{white-space:nowrap}
