@@ -1,6 +1,6 @@
 <%- include('head') %><h1>Paper library</h1><p><a href="/admin">Back to admin</a></p>
 <% if(flash){ %><p class="flash"><%= flash %></p><% } %>
-<p>Every response sheet uploaded to the <a href="/response-sheet">STET response sheet checker</a> is kept here as exam content only: questions, options, correct answers, subject, exam date and shift. No candidate details and no uploaded answers. A paper is de-duplicated on exam date + shift + subject, and only becomes a mock once it passes the checks (whole paper, complete numbering, 4 options and a correct answer on every question).</p>
+<p>Every response sheet uploaded to the <a href="/answer-key">Answer Key Checker</a> is kept here as exam content only: questions, options, correct answers, subject, exam date and shift. No candidate details and no uploaded answers. A paper is de-duplicated on exam date + shift + subject, and only becomes a mock once it passes the checks (whole paper, complete numbering, 4 options and a correct answer on every question).</p>
 <% if(!papers.length){ %><p>No papers yet.</p><% }else{ %>
 <table><tr><th>#</th><th>Paper</th><th>Date</th><th>Shift</th><th>Qs</th><th>Uploads</th><th>Status</th><th>Mock</th><th></th></tr>
 <% papers.forEach(p=>{ %><tr><td><%= p.id %></td><td><%= p.subject %></td><td><%= p.exam_date %></td><td><%= p.shift %></td><td><%= p.nq %></td><td><%= p.uploads %></td><td><b><%= p.status %></b><% if(p.reason){ %><br><small><%= p.reason %></small><% } %></td>

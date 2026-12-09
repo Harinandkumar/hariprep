@@ -3,15 +3,15 @@
  <span class="eyebrow">Free mock tests</span>
  <h1>Practice on the screen your exam actually uses</h1>
  <p>GATE, SSC, IBPS, JEE, NEET and Bihar state exams, each with its own test interface. Real timer, question palette, negative marking, and full analysis the moment you submit.</p>
- <div class="hero-actions"><a class="btn" href="/exams">Browse exams</a><a class="btn ghost" href="/response-sheet">Check a response sheet</a></div>
+ <div class="hero-actions"><a class="btn" href="/exams">Browse exams</a><a class="btn ghost" href="/answer-key">Check your answer key</a></div>
  <ul class="hero-points"><li><%= exams.length %> exams live</li><li>Exam marking, no rounding</li><li>Free account saves every attempt</li></ul>
 </section>
 <div class="strip">
  <div>
-  <h3>STET response sheet checker <small>Free tool</small></h3>
+  <h3>Answer Key Checker <small>Free tool</small></h3>
   <p>Upload the Bihar STET response sheet PDF from the BSEB portal and get your score in seconds: correct, wrong, unattempted, percentage and a question-by-question review.</p>
  </div>
- <a class="btn quiet" href="/response-sheet">Check my response sheet</a>
+ <a class="btn quiet" href="/answer-key">Check my answer key</a>
 </div>
 <h2>Popular exams</h2>
 <div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> mock test<%= e.n==1?"":"s" %></small></div><% }) %></div>

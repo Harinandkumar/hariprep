@@ -34,10 +34,27 @@
 .rs-tag{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:center}
 .rs-tag--ok{background:#dcfce7;color:#15803d}
 .rs-tag--bad{background:#fee2e2;color:#b91c1c}
+#rsload{display:none}
+.rs-load{margin:18px 0;padding:22px 24px;border-radius:var(--r-lg);background:#3c1a8f;color:#fff;box-shadow:0 18px 40px rgba(60,26,143,.28)}
+.rs-ltop{display:flex;gap:14px;align-items:flex-start}
+.rs-ltop b{display:block;font-size:17px;letter-spacing:-.01em;color:#fff}
+.rs-ltop p{margin:4px 0 0;color:#d7cdf7;font-size:14.5px}
+.rs-spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fbbf24;animation:rsspin .9s linear infinite;margin-top:2px}
+@keyframes rsspin{to{transform:rotate(360deg)}}
+.rs-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:16px 0 14px}
+.rs-bar i{display:block;height:100%;width:34%;border-radius:99px;background:#fbbf24;animation:rsslide 1.5s ease-in-out infinite}
+@keyframes rsslide{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+.rs-stages{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0}
+.rs-stages li{color:#b9a9ee;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.rs-stages li:before{content:"";width:8px;height:8px;border-radius:50%;background:#5b41a8;flex:none}
+.rs-stages li.on{color:#fff}
+.rs-stages li.on:before{background:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.22)}
+@media(max-width:560px){.rs-load{padding:18px}.rs-ltop b{font-size:16px}.rs-stages{flex-direction:column;gap:6px}}
 @media(max-width:560px){.rs-stat.score{grid-column:1/-1}.rs-stat.score b{font-size:32px}.rs-opt{font-size:15px}.rs-tag{font-size:10.5px}}
 </style>
-<p><a href="/">Home</a> / <a href="/exams/bihar-stet">Bihar STET</a> / Response sheet checker</p>
-<h1>STET response sheet checker</h1>
+<p><a href="/">Home</a> / <a href="/exams/bihar-stet">Bihar STET</a> / Answer key checker</p>
+<h1>Answer Key Checker</h1>
+<p class="rs-note" style="font-size:15px;color:var(--ink2);margin:0 0 14px">Works for any shift and any subject: the score comes from the answer key printed on your own response sheet, not from a key of ours.</p>
 <p>Upload the response sheet PDF you downloaded from the BSEB portal and get your score in a few seconds: how many correct, how many wrong, how many left blank, your percentage, and a full question-by-question analysis with the real question, all four options, what you marked and what was right.</p>
 
 <form class="card" id="rsform" onsubmit="return false">
@@ -52,6 +69,17 @@
   <p class="rs-note">Your PDF is read in memory and then discarded: we do not save the file. Your name, application number, roll number, centre, photo and your own answers are never stored or shown to anyone. What we do keep is the exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift), so the paper can be added to our free mock library for that shift. <a href="/privacy">Privacy policy</a>.</p>
 </form>
 
+<section id="rsload" class="rs-load" aria-live="polite" role="status">
+ <div class="rs-ltop"><span class="rs-spin" aria-hidden="true"></span>
+  <div><b>Aapki sheet check ho rahi hai</b><p id="rsloadp">Reading the PDF you just picked.</p></div>
+ </div>
+ <div class="rs-bar"><i></i></div>
+ <ul class="rs-stages">
+  <li id="rsst1" class="on">PDF padh rahe hain</li>
+  <li id="rsst2">Questions match kar rahe hain</li>
+  <li id="rsst3">Score nikal rahe hain</li>
+ </ul>
+</section>
 <section id="rsout" hidden>
   <h2>Your result</h2>
   <p id="rssubject"></p>
@@ -131,13 +159,21 @@
     var f=el('rspdf').files[0];
     if(!f){say('Please choose your response sheet PDF first.',1);return}
     if(f.size>10*1024*1024){say('That file is over 10 MB. Please upload the original response sheet PDF from the portal.',1);return}
-    go.disabled=true;say('Reading your response sheet, this takes a few seconds...',0);
-    var slow=setTimeout(function(){say('Still reading. A full 150-question sheet takes up to about 20 seconds.',0)},6000);
+    go.disabled=true;go.textContent='Checking...';
+    var load=el('rsload'),lp=el('rsloadp'),st1=el('rsst1'),st2=el('rsst2'),st3=el('rsst3');
+    st1.className='on';st2.className='';st3.className='';
+    lp.textContent='Reading the PDF you just picked.';
+    load.hidden=false;
+    try{load.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+    var s2=setTimeout(function(){st2.className='on';lp.textContent='Matching the questions on your sheet with the paper.'},1400);
+    var s3=setTimeout(function(){st3.className='on';lp.textContent='Adding up your score.'},3600);
+    var slow=setTimeout(function(){lp.textContent='Bada sheet hai, abhi bhi padh rahe hain. A full 150-question sheet can take up to about 20 seconds.'},9000);
+    function stopLoad(){clearTimeout(s2);clearTimeout(s3);clearTimeout(slow);load.hidden=true;go.textContent='Check my score';go.disabled=false}
 
     fetch('/response-sheet/score',{method:'POST',headers:{'x-csrf-token':T,'content-type':'application/pdf'},body:f})
       .then(function(r){return r.json().catch(function(){return{error:'Could not read the reply from the server. Please try again.'}})})
       .then(function(j){
-        go.disabled=false;clearTimeout(slow);
+        stopLoad();
         if(!j.ok){say(j.error||'Something went wrong. Please try again.',1);out.hidden=true;return}
         say('',0);
         rows=j.rows;
@@ -161,7 +197,7 @@
         draw();out.hidden=false;
         out.scrollIntoView({behavior:'smooth',block:'start'});
       })
-      .catch(function(){clearTimeout(slow);go.disabled=false;say('Network error. Please check your connection and try again.',1)});
+      .catch(function(){stopLoad();say('Network error. Please check your connection and try again.',1)});
   };
 })();
 </script>
