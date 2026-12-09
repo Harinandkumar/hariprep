@@ -3,7 +3,7 @@
 <h1>Result: <%= t.title %></h1>
 <div class="rs-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0">
  <div class="card"><span style="font-size:12px;color:#666;font-weight:700">SCORE</span><div style="font-size:24px;font-weight:800"><%= a.score %> / <%= total %></div></div>
- <div class="card"><span style="font-size:12px;color:#666;font-weight:700">ACCURACY</span><div style="font-size:24px;font-weight:800"><%= acc %>%</div><small style="color:#666">on <%= att %> attempted</small></div>
+ <div class="card"><span style="font-size:12px;color:#666;font-weight:700">ACCURACY</span><div style="font-size:24px;font-weight:800"><%= acc %>%</div><small style="color:#666;display:block;white-space:normal;font-size:11px;padding:2px 0">on <%= att %> attempted</small></div>
  <div class="card"><span style="font-size:12px;color:#666;font-weight:700">CORRECT</span><div style="font-size:24px;font-weight:800"><%= T.correct %></div></div>
  <div class="card"><span style="font-size:12px;color:#666;font-weight:700">WRONG</span><div style="font-size:24px;font-weight:800"><%= T.wrong %></div></div>
  <div class="card"><span style="font-size:12px;color:#666;font-weight:700">SKIPPED</span><div style="font-size:24px;font-weight:800"><%= T.skipped %></div></div>
