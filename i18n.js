@@ -69,6 +69,11 @@ en: {
   auth_done_h: 'Password updated', auth_done_p: 'You can now log in with your new password.',
   err_sess_h: 'Session expired', err_sess_p: 'Please go back, refresh the page and try again.',
   err_rate_h: 'Too many attempts', err_rate_p: 'Please wait a few minutes and try again.', err_admin_h: 'Admin only',
+  pg_about_h: 'About HariPrep', pg_about_p: 'Free online mock tests with exam-style interfaces. An independent practice platform, not affiliated with any exam authority.',
+  pg_contact_h: 'Contact', pg_contact_p: 'Email: ',
+  pg_privacy_h: 'Privacy Policy', pg_privacy_p: 'We store your name, email and test attempts only to run the service. When you upload a Bihar STET response sheet, the PDF is read in memory and not saved: your name, application number, roll number, centre, photo and your own answers are never stored. The exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift) is kept so the same paper can be added to our free mock library for that shift. We do not sell data. Draft text: review before launch.',
+  pg_terms_h: 'Terms of Use', pg_terms_p: 'Mock tests are for practice and not affiliated with any exam authority. Draft text: review before launch.',
+  pg_404_h: 'Page not found', pg_500_h: 'Something went wrong', pg_500_p: 'Please try again.',
 },
 hi: {
   lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
@@ -138,6 +143,11 @@ hi: {
   auth_done_h: 'पासवर्ड बदल गया', auth_done_p: 'अब आप नए पासवर्ड से लॉगिन कर सकते हैं।',
   err_sess_h: 'सेशन खत्म हो गया', err_sess_p: 'कृपया पीछे जाएँ, पेज रीफ़्रेश करें और फिर कोशिश करें।',
   err_rate_h: 'बहुत ज़्यादा कोशिशें', err_rate_p: 'कृपया कुछ मिनट रुककर फिर कोशिश करें।', err_admin_h: 'सिर्फ़ एडमिन',
+  pg_about_h: 'HariPrep के बारे में', pg_about_p: 'परीक्षा जैसे इंटरफ़ेस वाले मुफ़्त ऑनलाइन मॉक टेस्ट। एक स्वतंत्र अभ्यास प्लेटफ़ॉर्म, किसी परीक्षा संस्था से जुड़ा नहीं।',
+  pg_contact_h: 'संपर्क', pg_contact_p: 'ईमेल: ',
+  pg_privacy_h: 'प्राइवेसी नीति', pg_privacy_p: 'आपका नाम, ईमेल और टेस्ट प्रयास सिर्फ़ सेवा चलाने के लिए रखे जाते हैं। बिहार STET रिस्पॉन्स शीट अपलोड करने पर PDF सिर्फ़ मेमोरी में पढ़ी जाती है और सहेजी नहीं जाती: आपका नाम, आवेदन संख्या, रोल नंबर, केंद्र, फ़ोटो और आपके उत्तर कभी संग्रहीत नहीं होते। शीट पर छपी परीक्षा सामग्री (प्रश्न, विकल्प, सही उत्तर, विषय, परीक्षा तिथि और शिफ़्ट) रखी जाती है ताकि वही पेपर उस शिफ़्ट के लिए हमारी मुफ़्त मॉक लाइब्रेरी में जोड़ा जा सके। हम डेटा नहीं बेचते। मसौदा पाठ: लॉन्च से पहले समीक्षा करें।',
+  pg_terms_h: 'उपयोग की शर्तें', pg_terms_p: 'मॉक टेस्ट सिर्फ़ अभ्यास के लिए हैं और किसी परीक्षा संस्था से जुड़े नहीं हैं। मसौदा पाठ: लॉन्च से पहले समीक्षा करें।',
+  pg_404_h: 'पेज नहीं मिला', pg_500_h: 'कुछ गड़बड़ हो गई', pg_500_p: 'कृपया फिर कोशिश करें।',
 }
 };
 function L(lang){

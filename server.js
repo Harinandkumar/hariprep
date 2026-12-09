@@ -231,13 +231,13 @@ app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSE
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
 app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
-app.get('/about',(q,r)=>r.render('msg',{h:'About '+SITE,p:'Free online mock tests with exam-style interfaces. Independent practice platform, not affiliated with any exam authority.'}));
-app.get('/contact',(q,r)=>r.render('msg',{h:'Contact',p:'Email: '+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
-app.get('/privacy',(q,r)=>r.render('msg',{h:'Privacy Policy',p:'We store your name, email and test attempts only to run the service. When you upload a Bihar STET response sheet, the PDF is read in memory and not saved: your name, application number, roll number, centre, photo and your own answers are never stored. The exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift) is kept so the same paper can be added to our free mock library for that shift. We do not sell data. Draft text: review before launch.'}));
-app.get('/terms',(q,r)=>r.render('msg',{h:'Terms of Use',p:'Mock tests are for practice and not affiliated with any exam authority. Draft text: review before launch.'}));
+app.get('/about',(q,r)=>r.render('msg',{h:tr(q,'pg_about_h'),p:tr(q,'pg_about_p')}));
+app.get('/contact',(q,r)=>r.render('msg',{h:tr(q,'pg_contact_h'),p:tr(q,'pg_contact_p')+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
+app.get('/privacy',(q,r)=>r.render('msg',{h:tr(q,'pg_privacy_h'),p:tr(q,'pg_privacy_p')}));
+app.get('/terms',(q,r)=>r.render('msg',{h:tr(q,'pg_terms_h'),p:tr(q,'pg_terms_p')}));
 app.get('/healthz',(q,r)=>r.send('ok'));
-app.use((q,r)=>r.status(404).render('msg',{h:'Page not found'}));
-app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:'Something went wrong',p:'Please try again.'})});
+app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
+app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:tr(q,'pg_500_h'),p:tr(q,'pg_500_p')})});
 async function ensureAdmin(){const e=(process.env.ADMIN_EMAIL||'').toLowerCase().trim(),p=process.env.ADMIN_PASSWORD;if(!e||!p)return console.log('No ADMIN_EMAIL/ADMIN_PASSWORD set: no admin account provisioned');
  if(p.length<8)throw new Error('ADMIN_PASSWORD must be at least 8 characters');const u=await db.get('SELECT id FROM users WHERE email=?',[e]);
  if(u)await db.run("UPDATE users SET role='admin',hash=? WHERE id=?",[bcrypt.hashSync(p,10),u.id]);else await db.run("INSERT INTO users(name,email,hash,role) VALUES(?,?,?,'admin')",['Admin',e,bcrypt.hashSync(p,10)])}
