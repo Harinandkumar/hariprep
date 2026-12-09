@@ -71,13 +71,13 @@
 
 <section id="rsload" class="rs-load" aria-live="polite" role="status">
  <div class="rs-ltop"><span class="rs-spin" aria-hidden="true"></span>
-  <div><b>Aapki sheet check ho rahi hai</b><p id="rsloadp">Reading the PDF you just picked.</p></div>
+  <div><b>Checking your answer key</b><p id="rsloadp">Reading the PDF you just picked.</p></div>
  </div>
  <div class="rs-bar"><i></i></div>
  <ul class="rs-stages">
-  <li id="rsst1" class="on">PDF padh rahe hain</li>
-  <li id="rsst2">Questions match kar rahe hain</li>
-  <li id="rsst3">Score nikal rahe hain</li>
+  <li id="rsst1" class="on">Reading your PDF&hellip;</li>
+  <li id="rsst2">Matching questions&hellip;</li>
+  <li id="rsst3">Calculating your score&hellip;</li>
  </ul>
 </section>
 <section id="rsout" hidden>
@@ -167,7 +167,7 @@
     try{load.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
     var s2=setTimeout(function(){st2.className='on';lp.textContent='Matching the questions on your sheet with the paper.'},1400);
     var s3=setTimeout(function(){st3.className='on';lp.textContent='Adding up your score.'},3600);
-    var slow=setTimeout(function(){lp.textContent='Bada sheet hai, abhi bhi padh rahe hain. A full 150-question sheet can take up to about 20 seconds.'},9000);
+    var slow=setTimeout(function(){lp.textContent='Still working. A full 150-question sheet can take about 20 seconds.'},9000);
     function stopLoad(){clearTimeout(s2);clearTimeout(s3);clearTimeout(slow);load.hidden=true;go.textContent='Check my score';go.disabled=false}
 
     fetch('/response-sheet/score',{method:'POST',headers:{'x-csrf-token':T,'content-type':'application/pdf'},body:f})
