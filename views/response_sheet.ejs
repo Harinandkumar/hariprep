@@ -42,10 +42,13 @@
 
 <form class="card" id="rsform" onsubmit="return false">
   <label for="rspdf">Your response sheet PDF</label>
-  <input id="rspdf" type="file" accept="application/pdf,.pdf">
-  <p class="rs-note">PDF up to 10 MB. The file you get from the portal is usually under 1 MB.</p>
+  <div id="rsdrop" style="border:2px dashed #c7d2fe;border-radius:12px;padding:16px;text-align:center;background:#f8faff;margin:8px 0">
+    <input id="rspdf" type="file" accept="application/pdf,.pdf">
+    <p class="rs-note" style="margin:10px 0 0">You can also drag the PDF into this box. Up to 10 MB; the file from the portal is usually under 1 MB.</p>
+  </div>
+  <p id="rsfname" style="font-weight:600;margin:0 0 6px"></p>
   <p id="rsmsg" role="status"></p>
-  <button class="btn" id="rsgo" type="button">Check my score</button>
+  <button class="btn" id="rsgo" type="button" disabled>Check my score</button>
   <p class="rs-note">Your PDF is read in memory and then discarded: we do not save the file. Your name, application number, roll number, centre, photo and your own answers are never stored or shown to anyone. What we do keep is the exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift), so the paper can be added to our free mock library for that shift. <a href="/privacy">Privacy policy</a>.</p>
 </form>
 
@@ -90,6 +93,13 @@
 (function(){
   var T='<%= csrf %>', go=document.getElementById('rsgo'), msg=document.getElementById('rsmsg'),
       out=document.getElementById('rsout'), rows=[], filter='wrong';
+  var inp=document.getElementById('rspdf'), fname=document.getElementById('rsfname'), drop=document.getElementById('rsdrop');
+  function pick(){var f=inp.files&&inp.files[0];fname.textContent=f?('Selected: '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)'):'';go.disabled=!f}
+  inp.addEventListener('change',pick);
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#4f46e5';drop.style.background='#eef2ff'})});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#c7d2fe';drop.style.background='#f8faff'})});
+  drop.addEventListener('drop',function(ev){var d=ev.dataTransfer;if(d&&d.files&&d.files.length){try{inp.files=d.files}catch(x){}pick()}});
+  pick();
   function el(id){return document.getElementById(id)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function say(t,bad){msg.className=bad?'rs-bad':'';msg.textContent=t}

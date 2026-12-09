@@ -37,7 +37,8 @@ app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db
 app.get('/exams',A(async(q,r)=>r.render('exams',{exams:await db.all(examsQ),title:`All Exams - Free Mock Tests | ${SITE}`,desc:'Browse all exams and free mock tests.'})));
 app.get('/exams/:slug',A(async(q,r)=>{const e=await db.get('SELECT * FROM exams WHERE slug=?',[q.params.slug]);if(!e)return r.status(404).render('msg',{h:'Exam not found'});
  const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);const faqs=JSON.parse(e.faqs||'[]');
- r.render('exam',{e,tests,faqs,title:`${e.name} Free Mock Tests, Pattern & Syllabus | ${SITE}`,desc:`${e.name}: ${e.description}`.slice(0,155),
+ const papersRows=await db.all("SELECT p.subject,p.exam_date,p.shift,p.test_id,t.slug FROM papers p JOIN tests t ON t.id=p.test_id WHERE t.exam_id=? AND p.status='published' ORDER BY p.id DESC",[e.id]);
+ r.render('exam',{papers:papersRows,e,tests,faqs,title:`${e.name} Free Mock Tests, Pattern & Syllabus | ${SITE}`,desc:`${e.name}: ${e.description}`.slice(0,155),
  ld:[{"@context":"https://schema.org","@type":"Course","name":e.name+' Mock Tests',"description":e.description,"provider":{"@type":"Organization","name":SITE,"url":BASE}},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Exams","item":BASE+'/exams'},{"@type":"ListItem","position":3,"name":e.name,"item":BASE+'/exams/'+e.slug}]},
  ...(faqs.length?[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}]:[])]})}));
@@ -123,7 +124,8 @@ app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a
  const det=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
  const sec={};det.forEach(d=>{sec[d.section]=sec[d.section]||{correct:0,wrong:0,skipped:0,score:0};sec[d.section][d.st]++;sec[d.section].score+=d.m});
  const rank=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND score>?',[t.id,a.score]);const tot=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
- r.render('result',{a,t,det,qs,total,sec,ans:JSON.parse(a.answers||'{}'),rank:N(rank.c)+1,tot:N(tot.c),mins:Math.round((N(a.submitted)-N(a.started))/6e3)/10,title:'Result - '+t.title})}));
+ const ag=await db.get('SELECT count(*) c, avg(score) av FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
+ r.render('result',{a,t,det,qs,total,sec,ans:JSON.parse(a.answers||'{}'),rank:N(rank.c)+1,tot:N(tot.c),nAtt:N(ag.c),avgScore:ag.av==null?null:Math.round(N(ag.av)*100)/100,mins:Math.round((N(a.submitted)-N(a.started))/6e3)/10,title:'Result - '+t.title})}));
 // admin
 function parseCSV(s){const rows=[];let row=[],f='',inq=false;for(let i=0;i<s.length;i++){const c=s[i];if(inq){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else inq=false}else f+=c}else if(c=='"')inq=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
 const LET='ABCDEF';
