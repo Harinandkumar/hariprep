@@ -213,3 +213,12 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
 @media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
 @media print{header,footer,.noprint{display:none!important}.card,.panel,.stat{box-shadow:none}}
+
+/* dashboard: section accuracy bars (CSS only, no chart library) */
+.secrow{margin:14px 0}
+.secrow-t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.secrow-t span{font-size:13px;color:var(--mut)}
+.bar{height:8px;background:var(--line2);border-radius:var(--pill);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:var(--pill);background:var(--brand)}
+.bar i.g{background:var(--ok)}.bar i.a{background:var(--accent)}.bar i.r{background:var(--bad)}
+@media (max-width:640px){.stat b{font-size:22px}}

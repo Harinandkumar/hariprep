@@ -1,1 +1,71 @@
-<%- include('head') %><h1>My dashboard</h1><p><a href="/request-mock">My mock requests and messages</a></p><% if(!a.length){ %><p>No attempts yet. <a href="/exams">Pick a mock test</a>.</p><% }else{ %><table><tr><th>Test</th><th>Score</th><th>Status</th><th></th></tr><% a.forEach(x=>{ %><tr><td><a href="/mock/<%= x.slug %>"><%= x.title %></a></td><td><%= x.submitted?x.score:'-' %></td><td><%= x.submitted?'Submitted':'In progress' %></td><td><a href="<%= x.submitted?'/result/'+x.id:'/attempt/'+x.id %>"><%= x.submitted?'Result':'Resume' %></a></td></tr><% }) %></table><% } %><%- include('foot') %>
+<%- include('head') %>
+<div class="pagehead">
+  <h1><%= L.dash_h1 %></h1>
+  <p><%= L.dash_sub %></p>
+</div>
+
+<div class="stats">
+  <div class="stat"><span><%= L.dash_stat_tests %></span><b><%= stats.n %></b><i><%= stats.total %> <%= L.dash_attempted %></i></div>
+  <div class="stat"><span><%= L.dash_stat_avg %></span><b><%= stats.avg==null?'-':stats.avg+'%' %></b><i><%= L.dash_stat_best %>: <%= stats.best==null?'-':stats.best+'%' %></i></div>
+  <div class="stat"><span><%= L.dash_stat_acc %></span><b><%= stats.acc==null?'-':stats.acc+'%' %></b><i><%= stats.corr %> <%= L.dash_correct %> / <%= stats.wrong %> <%= L.dash_wrong %> / <%= stats.skip %> <%= L.dash_skip %></i></div>
+  <div class="stat"><span><%= L.dash_stat_time %></span><b><%= stats.mins %> <%= L.dash_mins %></b></div>
+</div>
+
+<% if(!stats.n){ %>
+<div class="panel">
+  <p style="margin:0 0 12px"><%= L.dash_none %></p>
+  <a class="btn" href="/exams"><%= L.dash_pick %></a>
+</div>
+<% }else{ %>
+<div class="panel">
+  <h2 style="margin-top:0"><%= L.dash_recent %></h2>
+  <table>
+    <tr><th><%= L.dash_t_test %></th><th><%= L.dash_t_score %></th><th><%= L.dash_t_pct %></th><th><%= L.dash_t_date %></th><th></th></tr>
+    <% a.slice(0,12).forEach(function(x){ var d=new Date(num(x.submitted||x.started)); %>
+    <tr>
+      <td><a href="/mock/<%= x.slug %>"><%= x.title %></a></td>
+      <td><%= x.submitted ? x.score : '-' %></td>
+      <td><%= x.submitted ? (x.pct + '%') : '-' %></td>
+      <td><%= d.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
+      <td><a href="<%= x.submitted?('/result/'+x.id):('/attempt/'+x.id) %>"><%= x.submitted?L.dash_view:L.dash_resume %></a></td>
+    </tr>
+    <% }) %>
+  </table>
+</div>
+<% } %>
+
+<% if(secs.length){ %>
+<div class="panel">
+  <h2 style="margin-top:0"><%= L.dash_sec %></h2>
+  <p style="margin-top:-6px"><%= L.dash_sec_p %></p>
+  <% secs.forEach(function(s){ var w=s.acc==null?0:s.acc; %>
+  <div class="secrow">
+    <div class="secrow-t"><b><%= s.name %></b><span><%= s.acc==null?'-':s.acc+'%' %> · <%= s.correct %> <%= L.dash_correct %>, <%= s.wrong %> <%= L.dash_wrong %>, <%= s.skipped %> <%= L.dash_skip %></span></div>
+    <div class="bar"><i style="width:<%= w %>%" class="<%= w>=70?'g':(w>=40?'a':'r') %>"></i></div>
+  </div>
+  <% }) %>
+</div>
+<% } %>
+
+<div class="panel">
+  <h2 style="margin-top:0"><%= L.dash_reqs %></h2>
+  <% if(!reqs.length){ %>
+    <p style="margin:0 0 12px"><%= L.dash_req_none %></p>
+    <a class="btn" href="/request-mock"><%= L.dash_req_new %></a>
+  <% }else{ %>
+  <p style="margin-top:-6px"><%= L.dash_reqs_p %></p>
+  <table>
+    <tr><th><%= L.dash_req_exam %></th><th><%= L.dash_req_lang %></th><th><%= L.dash_req_date %></th><th><%= L.dash_req_status %></th><th></th></tr>
+    <% reqs.forEach(function(m){ var d=new Date(num(m.created)); %>
+    <tr>
+      <td><%= m.exam %></td>
+      <td><%= m.lang||'English' %></td>
+      <td><%= d.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
+      <td><%= m.status %></td>
+      <td><a href="/request-mock"><%= L.dash_req_open %></a></td>
+    </tr>
+    <% }) %>
+  </table>
+  <% } %>
+</div>
+<%- include('foot') %>

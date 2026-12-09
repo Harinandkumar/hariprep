@@ -16,12 +16,13 @@ app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:
 app.locals.ver=(process.env.RENDER_GIT_COMMIT||String(Date.now())).slice(0,10);app.use(express.static('public',{maxAge:PROD?'1d':0,setHeaders:(r,p)=>{if(/\.(css|js|html)$/.test(p)&&!p.includes('/gate/'))r.setHeader('Cache-Control','no-cache')}}));
 const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
 // CSRF
-app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;
+function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;L.L=langPack(lg);L.csrf=q.session.csrf}
+app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
  if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:'Session expired',p:'Please go back, refresh the page and try again.',title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
 const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:'Too many attempts',p:'Please wait a few minutes and try again.'});a.push(now);hits.set(k,a);n()};
 setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
-app.use((q,r,n)=>{const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;L.L=langPack(lg);n()});
+app.use((q,r,n)=>{setLocals(q,r);n()});
 app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
 const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
 const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:'Admin only'});
@@ -100,7 +101,21 @@ async function resetRow(tok){return db.get('SELECT * FROM resets WHERE token_has
 app.get('/reset/:tok',A(async(q,r)=>r.render('reset',{ok:!!await resetRow(q.params.tok),tok:q.params.tok,title:'Reset password',desc:''})));
 app.post('/reset/:tok',rl('reset',10,9e5),A(async(q,r)=>{const row=await resetRow(q.params.tok);if(!row||!q.body.password||q.body.password.length<8)return r.render('reset',{ok:!!row,tok:q.params.tok,msg:row?'Password must be at least 8 characters':null,title:'Reset password'});
  await db.run('UPDATE users SET hash=? WHERE id=?',[bcrypt.hashSync(q.body.password,10),row.user_id]);await db.run('UPDATE resets SET used=1 WHERE id=?',[row.id]);r.render('msg',{h:'Password updated',p:'You can now log in with your new password.'})}));
-app.get('/dashboard',need,A(async(q,r)=>{const a=await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[q.session.user.id]);const reqs=await db.all('SELECT id,exam,lang,status,created,mock_url FROM mock_requests WHERE user_id=? ORDER BY id DESC LIMIT 20',[q.session.user.id]);r.render('dashboard',{a,reqs,title:'My Dashboard'})}));
+app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
+ const a=await db.all('SELECT a.*,t.title,t.slug FROM attempts a JOIN tests t ON t.id=a.test_id WHERE user_id=? ORDER BY a.id DESC',[uid]);
+ const reqs=await db.all('SELECT id,exam,lang,status,created,mock_url FROM mock_requests WHERE user_id=? ORDER BY id DESC LIMIT 20',[uid]);
+ const mx={};(await db.all('SELECT test_id,SUM(marks) m,COUNT(*) c FROM questions GROUP BY test_id')).forEach(x=>{mx[x.test_id]={max:N(x.m),n:N(x.c)}});
+ const done=a.filter(x=>x.submitted);
+ let corr=0,wrong=0,skip=0,sumPct=0,best=null,timed=0;const secAgg={};
+ done.forEach(x=>{let d=[];try{d=JSON.parse(x.detail||'[]')}catch(e){}
+  d.forEach(o=>{const k=o.section||'General';secAgg[k]=secAgg[k]||{correct:0,wrong:0,skipped:0};if(secAgg[k][o.st]!=null)secAgg[k][o.st]++;
+   if(o.st==='correct')corr++;else if(o.st==='wrong')wrong++;else skip++});
+  const mm=(mx[x.test_id]||{}).max||0;x.pct=mm?Math.round(N(x.score)/mm*1000)/10:0;sumPct+=x.pct;
+  if(best===null||x.pct>best)best=x.pct;timed+=Math.max(0,(N(x.submitted)-N(x.started))/1000)});
+ const stats={n:done.length,total:a.length,avg:done.length?Math.round(sumPct/done.length*10)/10:null,best,
+  acc:(corr+wrong)?Math.round(corr/(corr+wrong)*1000)/10:null,corr,wrong,skip,mins:Math.round(timed/60)};
+ const secs=Object.keys(secAgg).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
+ r.render('dashboard',{a,reqs,stats,secs,title:'My Dashboard'})}));
 // attempts
 app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE slug=?',[q.params.slug]);if(!t)return r.sendStatus(404);
  let a=await db.get('SELECT * FROM attempts WHERE user_id=? AND test_id=? AND submitted IS NULL',[q.session.user.id,t.id]);

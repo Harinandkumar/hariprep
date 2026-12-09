@@ -43,7 +43,16 @@ en: {
   mk_start: 'Start test', mk_login: 'Login to start',
   f_about: 'About', f_blog: 'Blog', f_key: 'Answer Key Checker', f_req: 'Request a mock', f_contact: 'Contact',
   f_privacy: 'Privacy', f_terms: 'Terms', f_sitemap: 'Sitemap',
-  f_disclaimer: 'HariPrep is an independent practice platform and is not affiliated with any exam authority.'
+  f_disclaimer: 'HariPrep is an independent practice platform and is not affiliated with any exam authority.',
+  dash_h1: 'My dashboard', dash_sub: 'Everything you have practised, in one place.',
+  dash_stat_tests: 'Tests completed', dash_stat_avg: 'Average score', dash_stat_best: 'Best score', dash_stat_acc: 'Accuracy', dash_stat_time: 'Time practised',
+  dash_recent: 'Recent attempts', dash_sec: 'Section-wise accuracy', dash_sec_p: 'Every section you have attempted, weakest first.', dash_weak: 'Needs work first',
+  dash_reqs: 'Your mock requests', dash_reqs_p: 'Requests you sent from the request form, with the language you asked for.',
+  dash_none: 'You have not completed a test yet.', dash_pick: 'Pick a mock test', dash_resume: 'Resume', dash_view: 'View result',
+  dash_t_test: 'Test', dash_t_score: 'Score', dash_t_pct: 'Score %', dash_t_date: 'Date', dash_t_action: 'Action', dash_t_sec: 'Section', dash_t_correct: 'Correct', dash_t_wrong: 'Wrong', dash_t_skip: 'Skipped', dash_t_acc: 'Accuracy',
+  dash_attempted: 'attempted', dash_correct: 'correct', dash_wrong: 'wrong', dash_skip: 'skipped', dash_mins: 'min',
+  dash_req_none: 'No requests yet.', dash_req_new: 'Request a mock test', dash_req_exam: 'Exam', dash_req_lang: 'Language', dash_req_date: 'Sent', dash_req_status: 'Status', dash_req_open: 'Open',
+  dash_inprog: 'In progress',
 },
 hi: {
   lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
@@ -87,7 +96,16 @@ hi: {
   mk_start: 'टेस्ट शुरू करें', mk_login: 'शुरू करने के लिए लॉगिन करें',
   f_about: 'हमारे बारे में', f_blog: 'ब्लॉग', f_key: 'उत्तर कुंजी जाँच', f_req: 'मॉक का अनुरोध', f_contact: 'संपर्क',
   f_privacy: 'प्राइवेसी', f_terms: 'नियम', f_sitemap: 'साइटमैप',
-  f_disclaimer: 'HariPrep एक स्वतंत्र अभ्यास प्लेटफ़ॉर्म है और किसी परीक्षा संस्था से जुड़ा नहीं है।'
+  f_disclaimer: 'HariPrep एक स्वतंत्र अभ्यास प्लेटफ़ॉर्म है और किसी परीक्षा संस्था से जुड़ा नहीं है।',
+  dash_h1: 'मेरा डैशबोर्ड', dash_sub: 'आपका सारा अभ्यास, एक जगह।',
+  dash_stat_tests: 'पूरे किए टेस्ट', dash_stat_avg: 'औसत स्कोर', dash_stat_best: 'सबसे अच्छा स्कोर', dash_stat_acc: 'सटीकता', dash_stat_time: 'अभ्यास का समय',
+  dash_recent: 'हाल के प्रयास', dash_sec: 'सेक्शन-वार सटीकता', dash_sec_p: 'जो भी सेक्शन आपने किया, सबसे कमज़ोर पहले।', dash_weak: 'पहले इन पर काम करें',
+  dash_reqs: 'आपके मॉक अनुरोध', dash_reqs_p: 'अनुरोध फ़ॉर्म से भेजे गए अनुरोध, उस भाषा के साथ जो आपने चुनी थी।',
+  dash_none: 'आपने अभी कोई टेस्ट पूरा नहीं किया है।', dash_pick: 'मॉक टेस्ट चुनें', dash_resume: 'जारी रखें', dash_view: 'परिणाम देखें',
+  dash_t_test: 'टेस्ट', dash_t_score: 'स्कोर', dash_t_pct: 'स्कोर %', dash_t_date: 'तारीख़', dash_t_action: 'कार्रवाई', dash_t_sec: 'सेक्शन', dash_t_correct: 'सही', dash_t_wrong: 'गलत', dash_t_skip: 'छोड़े', dash_t_acc: 'सटीकता',
+  dash_attempted: 'किए', dash_correct: 'सही', dash_wrong: 'गलत', dash_skip: 'छोड़े', dash_mins: 'मिनट',
+  dash_req_none: 'अभी कोई अनुरोध नहीं।', dash_req_new: 'मॉक टेस्ट का अनुरोध करें', dash_req_exam: 'परीक्षा', dash_req_lang: 'भाषा', dash_req_date: 'भेजा गया', dash_req_status: 'स्थिति', dash_req_open: 'खोलें',
+  dash_inprog: 'जारी है',
 }
 };
 function L(lang){
