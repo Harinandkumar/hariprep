@@ -60,7 +60,12 @@ app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{
  let res;try{res=await rsRead.parse(b,STETKEY)}catch(e){console.error('response-sheet: parse failed',e&&e.name);return r.status(400).json({error:'We could not read this PDF. Please download the response sheet again from the portal and upload that file.'})}
  if(res.error)return r.status(400).json({error:res.message});
  const km=res.keyMatch;
- r.json({ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared)})}));
+ const payload={ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared)};
+ const body=JSON.stringify(payload);
+ if(body.length>20000&&/\bgzip\b/.test(q.get('accept-encoding')||'')){
+  const buf=require('zlib').gzipSync(Buffer.from(body));
+  return r.set('Content-Encoding','gzip').type('application/json').send(buf)}
+ r.json(payload)}));
 // blog
 app.get('/blog',A(async(q,r)=>r.render('blog',{posts:await db.all('SELECT slug,title,excerpt,created FROM posts ORDER BY id DESC'),title:`Exam Preparation Blog | ${SITE}`,desc:'Preparation guides and tips for competitive exams.'})));
 app.get('/blog/:slug',A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE slug=?',[q.params.slug]);if(!p)return r.status(404).render('msg',{h:'Post not found'});

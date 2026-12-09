@@ -9,14 +9,36 @@
 .rs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .rs-chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .rs-chip[aria-pressed="true"]{background:var(--b2);border-color:var(--b2);color:#fff}
-.rs-ok{color:#15803d;font-weight:600}.rs-bad{color:#dc2626;font-weight:600}.rs-skip{color:#64748b;font-weight:600}
 #rsmsg{min-height:22px}
 .rs-note{color:var(--mut);font-size:13.5px;margin:4px 0 0;line-height:1.5}
-@media(max-width:560px){.rs-stat.score{grid-column:1/-1}.rs-stat.score b{font-size:32px}}
+.rs-q{background:#fff;border:1px solid var(--line);border-left:4px solid #cbd5e1;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.rs-q--wrong{border-left-color:#dc2626}
+.rs-q--correct{border-left-color:#16a34a}
+.rs-q--unattempted{border-left-color:#94a3b8}
+.rs-qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.rs-qn{font-weight:800;font-size:14px;color:#334155;letter-spacing:.02em}
+.rs-res{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.rs-res--correct{background:#dcfce7;color:#15803d}
+.rs-res--wrong{background:#fee2e2;color:#b91c1c}
+.rs-res--unattempted{background:#e2e8f0;color:#475569}
+.rs-qt{margin:0 0 10px;font-size:15px;line-height:1.55}
+.rs-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rs-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.5;background:#fbfcfe}
+.rs-opt--correct{border-color:#86efac;background:#f0fdf4}
+.rs-opt--yours{border-color:#fca5a5;background:#fef2f2}
+.rs-opt--yours.rs-opt--correct{border-color:#86efac;background:#f0fdf4}
+.rs-on{flex:0 0 22px;height:22px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.rs-opt--correct .rs-on{background:#16a34a;color:#fff}
+.rs-opt--yours:not(.rs-opt--correct) .rs-on{background:#dc2626;color:#fff}
+.rs-ot{flex:1 1 auto;overflow-wrap:anywhere}
+.rs-tag{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:center}
+.rs-tag--ok{background:#dcfce7;color:#15803d}
+.rs-tag--bad{background:#fee2e2;color:#b91c1c}
+@media(max-width:560px){.rs-stat.score{grid-column:1/-1}.rs-stat.score b{font-size:32px}.rs-opt{font-size:15px}.rs-tag{font-size:10.5px}}
 </style>
 <p><a href="/">Home</a> / <a href="/exams/bihar-stet">Bihar STET</a> / Response sheet checker</p>
 <h1>STET response sheet checker</h1>
-<p>Upload the response sheet PDF you downloaded from the BSEB portal and get your score in a few seconds: how many correct, how many wrong, how many left blank, your percentage, and a question-by-question review.</p>
+<p>Upload the response sheet PDF you downloaded from the BSEB portal and get your score in a few seconds: how many correct, how many wrong, how many left blank, your percentage, and a full question-by-question analysis with the real question, all four options, what you marked and what was right.</p>
 
 <form class="card" id="rsform" onsubmit="return false">
   <label for="rspdf">Your response sheet PDF</label>
@@ -38,19 +60,20 @@
     <div class="rs-stat"><span>Unattempted</span><b id="rsskip">-</b></div>
   </div>
   <p id="rsnote"></p>
-  <h2>Question-wise review</h2>
+  <h2>Question-wise analysis</h2>
+  <p class="rs-note">The question and the four options as printed on your sheet, in English. The Hindi text on the sheet is not reproduced here.</p>
   <div class="rs-chips" role="group" aria-label="Filter questions">
-    <button class="rs-chip" type="button" data-f="all" aria-pressed="true">All</button>
-    <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false">Wrong</button>
+    <button class="rs-chip" type="button" data-f="all" aria-pressed="false">All</button>
+    <button class="rs-chip" type="button" data-f="wrong" aria-pressed="true">Wrong</button>
     <button class="rs-chip" type="button" data-f="unattempted" aria-pressed="false">Unattempted</button>
     <button class="rs-chip" type="button" data-f="correct" aria-pressed="false">Correct</button>
   </div>
-  <div style="overflow-x:auto"><table id="rstab"><thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  <div id="rslist"></div>
 </section>
 
 <section class="sec">
   <h2>How this works</h2>
-  <p>The response sheet BSEB releases on the portal prints two things for every question: the option you marked and the option the board has marked correct. This tool reads those two values from your own PDF, compares them, and shows the score. Because the correct answers come from your sheet, it works for every shift and every subject, not only for the paper in our mock tests.</p>
+  <p>The response sheet BSEB releases on the portal prints two things for every question: the option you marked and the option the board has marked correct. This tool reads those two values from your own PDF, compares them, and shows the score with the full question and options. Because the correct answers come from your sheet, it works for every shift and every subject, not only for the paper in our mock tests.</p>
   <p>STET has no negative marking: one mark for each correct answer, zero for a wrong or blank one. So your score is simply the number of correct answers out of 150.</p>
   <div class="faq">
     <h2>Common questions</h2>
@@ -66,17 +89,28 @@
 <script>
 (function(){
   var T='<%= csrf %>', go=document.getElementById('rsgo'), msg=document.getElementById('rsmsg'),
-      out=document.getElementById('rsout'), rows=[], filter='all';
+      out=document.getElementById('rsout'), rows=[], filter='wrong';
   function el(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function say(t,bad){msg.className=bad?'rs-bad':'';msg.textContent=t}
-  function opt(v){return v?'Option '+v:'—'}
-  function label(st){return st==='correct'?'Correct':st==='wrong'?'Wrong':'Unattempted'}
-  function cls(st){return st==='correct'?'rs-ok':st==='wrong'?'rs-bad':'rs-skip'}
+  function resLabel(st){return st==='correct'?'Correct':st==='wrong'?'Wrong':'Unattempted'}
   function draw(){
-    var tb=el('rstab').tBodies[0], h='';
-    for(var i=0;i<rows.length;i++){var r=rows[i];if(filter!=='all'&&r.st!==filter)continue;
-      h+='<tr><td>'+r.n+'</td><td>'+opt(r.yours)+'</td><td>'+opt(r.correct)+'</td><td class="'+cls(r.st)+'">'+label(r.st)+'</td></tr>'}
-    tb.innerHTML=h||'<tr><td colspan="4">Nothing in this filter.</td></tr>';
+    var h='', shown=0;
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i]; if(filter!=='all'&&r.st!==filter)continue; shown++;
+      var opts=r.o||[], li='';
+      for(var k=0;k<opts.length;k++){
+        var n=k+1, isCorrect=(n===r.correct), isYours=(n===r.yours), cls='rs-opt', tags='';
+        if(isCorrect)cls+=' rs-opt--correct';
+        if(isYours&&!isCorrect)cls+=' rs-opt--yours';
+        if(isYours)tags+='<span class="rs-tag '+(isCorrect?'rs-tag--ok':'rs-tag--bad')+'">Your answer</span>';
+        if(isCorrect&&!isYours)tags+='<span class="rs-tag rs-tag--ok">Correct answer</span>';
+        li+='<li class="'+cls+'"><span class="rs-on">'+n+'</span><span class="rs-ot">'+esc(opts[k])+'</span>'+tags+'</li>';
+      }
+      h+='<article class="rs-q rs-q--'+r.st+'"><div class="rs-qtop"><span class="rs-qn">Question '+r.n+'</span><span class="rs-res rs-res--'+r.st+'">'+resLabel(r.st)+'</span></div>'+
+         '<p class="rs-qt">'+esc(r.q)+'</p><ul class="rs-opts">'+li+'</ul></article>';
+    }
+    el('rslist').innerHTML=h||'<p>Nothing in this filter.</p>';
   }
   var chips=document.querySelectorAll('.rs-chip');
   for(var i=0;i<chips.length;i++){(function(c){c.onclick=function(){
@@ -105,8 +139,11 @@
         if(j.samePaper)n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
         if(j.unattempted===0)n+=' You answered every question.';
         el('rsnote').innerHTML=n;
-        filter='all';
-        for(var k=0;k<chips.length;k++)chips[k].setAttribute('aria-pressed',chips[k].getAttribute('data-f')==='all'?'true':'false');
+        var counts={all:j.max,wrong:j.wrong,unattempted:j.unattempted,correct:j.correct};
+        var names={all:'All',wrong:'Wrong',unattempted:'Unattempted',correct:'Correct'};
+        for(var k=0;k<chips.length;k++){var f=chips[k].getAttribute('data-f');chips[k].textContent=names[f]+' '+counts[f]}
+        filter=j.wrong>0?'wrong':'all';
+        for(var k=0;k<chips.length;k++)chips[k].setAttribute('aria-pressed',chips[k].getAttribute('data-f')===filter?'true':'false');
         draw();out.hidden=false;
         out.scrollIntoView({behavior:'smooth',block:'start'});
       })
