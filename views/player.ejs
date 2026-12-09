@@ -177,7 +177,7 @@ function loadPy(){if(PYP)return PYP;PYP=new Promise((res,rej)=>{const sc=documen
 if(HASCODE)setTimeout(loadPy,800);
 function needRun(){const q=cur();if(q.type!='CODE')return false;const e=document.getElementById('cin'),cs=CODE[q.id];if(!cs)return false;if(e)cs.c=e.value;return cs.rc!==cs.c&&cs.c!==q.options.starter}
 async function runTests(sampleOnly){const q=cur(),cs=CODE[q.id],o=document.getElementById('cout'),e=document.getElementById('cin');if(e)cs.c=e.value;
- if(o)o.textContent='Running...';let py;try{py=await loadPy()}catch(x){if(o)o.textContent='Could not load Python. Check your connection.';return}
+ if(o)o.textContent=PY?'Running...':'Loading Python (about 10 MB the first time, then it stays loaded)...';let py;try{py=await loadPy()}catch(x){if(o)o.textContent='Could not load Python. Check your connection.';return}
  const T=sampleOnly?q.options.sample:q.options.tests,run=py.globals.get('__run');let pass=0,h='';
  T.forEach((t,i)=>{let r;try{r=run(cs.c,t[0]).toJs()}catch(x){r=['','Error: '+x]}const got=String(r[0]).replace(/\s+$/,''),ok=!r[1]&&got===t[1].trim();if(ok)pass++;
   h+='Test '+(i+1)+(sampleOnly?'':' (hidden)')+': '+(ok?'<span class="ok">Passed</span>':'<span class="no">Failed</span>');

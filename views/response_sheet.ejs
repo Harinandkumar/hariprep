@@ -122,10 +122,12 @@
     if(!f){say('Please choose your response sheet PDF first.',1);return}
     if(f.size>10*1024*1024){say('That file is over 10 MB. Please upload the original response sheet PDF from the portal.',1);return}
     go.disabled=true;say('Reading your response sheet, this takes a few seconds...',0);
+    var slow=setTimeout(function(){say('Still reading. A full 150-question sheet takes up to about 20 seconds.',0)},6000);
+
     fetch('/response-sheet/score',{method:'POST',headers:{'x-csrf-token':T,'content-type':'application/pdf'},body:f})
       .then(function(r){return r.json().catch(function(){return{error:'Could not read the reply from the server. Please try again.'}})})
       .then(function(j){
-        go.disabled=false;
+        go.disabled=false;clearTimeout(slow);
         if(!j.ok){say(j.error||'Something went wrong. Please try again.',1);out.hidden=true;return}
         say('',0);
         rows=j.rows;
@@ -138,7 +140,7 @@
         var n='Scored against the correct answers printed on your own response sheet, so this works for any shift.';
         if(j.library==='added'||j.library==='known'){n+=' This shift\'s paper'+(j.paper?' ('+esc(j.paper)+')':'')+' '+(j.library==='added'?'is now':'is already')+' in our mock library'+(j.mockSlug?': <a href="/mock/'+encodeURIComponent(j.mockSlug)+'">practise it here</a>':'')+'.'}
         else if(j.library==='held'){n+=' We have saved this shift\'s paper for review; it becomes a mock once an admin checks it.'}
-        if(j.samePaper)n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
+        if(j.samePaper&&j.library!=='added'&&j.library!=='known')n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
         if(j.unattempted===0)n+=' You answered every question.';
         el('rsnote').innerHTML=n;
         var counts={all:j.max,wrong:j.wrong,unattempted:j.unattempted,correct:j.correct};
@@ -149,7 +151,7 @@
         draw();out.hidden=false;
         out.scrollIntoView({behavior:'smooth',block:'start'});
       })
-      .catch(function(){go.disabled=false;say('Network error. Please check your connection and try again.',1)});
+      .catch(function(){clearTimeout(slow);go.disabled=false;say('Network error. Please check your connection and try again.',1)});
   };
 })();
 </script>
