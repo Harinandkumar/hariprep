@@ -222,3 +222,5 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .bar i{display:block;height:100%;border-radius:var(--pill);background:var(--brand)}
 .bar i.g{background:var(--ok)}.bar i.a{background:var(--accent)}.bar i.r{background:var(--bad)}
 @media (max-width:640px){.stat b{font-size:22px}}
+/* dashboard: on phones the score-% column is the one to drop so the date still fits */
+@media (max-width:560px){table.t-attempts th:nth-child(3),table.t-attempts td:nth-child(3){display:none}}

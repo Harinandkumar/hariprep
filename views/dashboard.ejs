@@ -19,7 +19,7 @@
 <% }else{ %>
 <div class="panel">
   <h2 style="margin-top:0"><%= L.dash_recent %></h2>
-  <table>
+  <table class="t-attempts">
     <tr><th><%= L.dash_t_test %></th><th><%= L.dash_t_score %></th><th><%= L.dash_t_pct %></th><th><%= L.dash_t_date %></th><th></th></tr>
     <% a.slice(0,12).forEach(function(x){ var d=new Date(num(x.submitted||x.started)); %>
     <tr>
