@@ -44,6 +44,23 @@ app.get('/mock/:slug',A(async(q,r)=>{const t=await db.get('SELECT t.*,e.name en,
  const qs=await db.all('SELECT section,count(*) n,sum(marks) m FROM questions WHERE test_id=? GROUP BY section',[t.id]);
  r.render('mock',{t,qs,TH:THEMES[t.ui_type]||THEMES.gate,title:`${t.title} - ${t.en} Online Mock Test | ${SITE}`,desc:`Attempt ${t.title} free online with an exam-style ${t.en} interface and get instant results.`,
  ld:[{"@context":"https://schema.org","@type":"Quiz","name":t.title,"educationalLevel":t.en,"provider":{"@type":"Organization","name":SITE}}]})}));
+// ---- STET response sheet checker: scores the candidate's own PDF, stores nothing ----
+const rsRead=require('./lib/responsesheet');
+let STETKEY=null;try{STETKEY=require('./packs/stet2026.json').map(x=>Number(x.answer)+1)}catch(e){}
+const rlj=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();const a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).json({error:'Too many uploads from this connection. Please try again in a few minutes.'});a.push(now);hits.set(k,a);n()};
+const sheetRaw=express.raw({type:['application/pdf','application/octet-stream'],limit:10*1024*1024});
+const sheetBody=(q,r,n)=>sheetRaw(q,r,e=>{if(e)return r.status(e.type==='entity.too.large'?413:400).json({error:e.type==='entity.too.large'?'That file is over 10 MB. Please upload the original response sheet PDF from the portal.':'We could not read the upload. Please try again.'});n()});
+app.get('/response-sheet',(q,r)=>r.render('response_sheet',{title:`STET Response Sheet Checker: Score Your BSEB Sheet | ${SITE}`,desc:'Upload your Bihar STET response sheet PDF and see how many answers are correct, how many wrong, how many unattempted, your percentage and a question-wise review. Free, and the file is not stored.',canon:BASE+'/response-sheet',
+ ld:[{"@context":"https://schema.org","@type":"WebApplication","name":"STET response sheet checker","url":BASE+'/response-sheet',"applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":SITE,"url":BASE}},
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Bihar STET","item":BASE+'/exams/bihar-stet'},{"@type":"ListItem","position":3,"name":"Response sheet checker","item":BASE+'/response-sheet'}]}]}));
+app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{r.set('Cache-Control','no-store');
+ const b=Buffer.isBuffer(q.body)?q.body:null;
+ if(!b||!b.length)return r.status(400).json({error:'Please choose your response sheet PDF first.'});
+ if(b.slice(0,5).toString('latin1')!=='%PDF-')return r.status(400).json({error:'That file is not a PDF. Please upload the response sheet PDF you downloaded from the BSEB portal.'});
+ let res;try{res=await rsRead.parse(b,STETKEY)}catch(e){console.error('response-sheet: parse failed',e&&e.name);return r.status(400).json({error:'We could not read this PDF. Please download the response sheet again from the portal and upload that file.'})}
+ if(res.error)return r.status(400).json({error:res.message});
+ const km=res.keyMatch;
+ r.json({ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared)})}));
 // blog
 app.get('/blog',A(async(q,r)=>r.render('blog',{posts:await db.all('SELECT slug,title,excerpt,created FROM posts ORDER BY id DESC'),title:`Exam Preparation Blog | ${SITE}`,desc:'Preparation guides and tips for competitive exams.'})));
 app.get('/blog/:slug',A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE slug=?',[q.params.slug]);if(!p)return r.status(404).render('msg',{h:'Post not found'});
@@ -157,7 +174,7 @@ app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.g
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 app.get('/about',(q,r)=>r.render('msg',{h:'About '+SITE,p:'Free online mock tests with exam-style interfaces. Independent practice platform, not affiliated with any exam authority.'}));
 app.get('/contact',(q,r)=>r.render('msg',{h:'Contact',p:'Email: '+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));

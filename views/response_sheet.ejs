@@ -1,0 +1,115 @@
+<%- include('head') %>
+<style>
+.rs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.rs-stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.rs-stat b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.rs-stat span{color:var(--mut);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rs-stat.score{background:linear-gradient(135deg,#0ea5e9,#1d4ed8 55%,#312e81);border:0;color:#fff}
+.rs-stat.score span{color:rgba(255,255,255,.85)}
+.rs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.rs-chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rs-chip[aria-pressed="true"]{background:var(--b2);border-color:var(--b2);color:#fff}
+.rs-ok{color:#15803d;font-weight:600}.rs-bad{color:#dc2626;font-weight:600}.rs-skip{color:#64748b;font-weight:600}
+#rsmsg{min-height:22px}
+</style>
+<p><a href="/">Home</a> / <a href="/exams/bihar-stet">Bihar STET</a> / Response sheet checker</p>
+<h1>STET response sheet checker</h1>
+<p>Upload the response sheet PDF you downloaded from the BSEB portal and get your score in a few seconds: how many correct, how many wrong, how many left blank, your percentage, and a question-by-question review.</p>
+
+<form class="card" id="rsform" onsubmit="return false">
+  <label for="rspdf">Your response sheet PDF</label>
+  <input id="rspdf" type="file" accept="application/pdf,.pdf">
+  <p><small>PDF up to 10 MB. The file you get from the portal is usually under 1 MB.</small></p>
+  <p id="rsmsg" role="status"></p>
+  <button class="btn" id="rsgo" type="button">Check my score</button>
+  <p><small>Your PDF is read in memory to count the answers and then discarded. We do not save it, and your name, application number, roll number, centre and photo are never read into the result, stored or shown to anyone.</small></p>
+</form>
+
+<section id="rsout" hidden>
+  <h2>Your result</h2>
+  <p id="rssubject"></p>
+  <div class="rs-stats">
+    <div class="rs-stat score"><span>Score</span><b id="rsscore">-</b></div>
+    <div class="rs-stat"><span>Percentage</span><b id="rspct">-</b></div>
+    <div class="rs-stat"><span>Correct</span><b id="rsok">-</b></div>
+    <div class="rs-stat"><span>Wrong</span><b id="rsbad">-</b></div>
+    <div class="rs-stat"><span>Unattempted</span><b id="rsskip">-</b></div>
+  </div>
+  <p id="rsnote"></p>
+  <h2>Question-wise review</h2>
+  <div class="rs-chips" role="group" aria-label="Filter questions">
+    <button class="rs-chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false">Wrong</button>
+    <button class="rs-chip" type="button" data-f="unattempted" aria-pressed="false">Unattempted</button>
+    <button class="rs-chip" type="button" data-f="correct" aria-pressed="false">Correct</button>
+  </div>
+  <div style="overflow-x:auto"><table id="rstab"><thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="sec">
+  <h2>How this works</h2>
+  <p>The response sheet BSEB releases on the portal prints two things for every question: the option you marked and the option the board has marked correct. This tool reads those two values from your own PDF, compares them, and shows the score. Because the correct answers come from your sheet, it works for every shift and every subject, not only for the paper in our mock tests.</p>
+  <p>STET has no negative marking: one mark for each correct answer, zero for a wrong or blank one. So your score is simply the number of correct answers out of 150.</p>
+  <div class="faq">
+    <h2>Common questions</h2>
+    <h3>Is my response sheet uploaded or saved anywhere?</h3>
+    <p>No. The PDF is held in memory while the answers are counted and is then dropped. It is not written to disk or the database, and the candidate details printed on it are not read into the result or shown.</p>
+    <h3>My PDF shows an error. What then?</h3>
+    <p>The checker understands the "Candidate Response Report" PDF from the BSEB STET portal (stetregistration.cbrt.co.in). A screenshot, a scanned copy or a photo of the sheet has no text to read, so download the original PDF from the portal again and upload that file.</p>
+    <h3>Can I check a different subject or shift?</h3>
+    <p>Yes. Any STET response sheet in the same portal format can be checked, whatever the subject or shift.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var T='<%= csrf %>', go=document.getElementById('rsgo'), msg=document.getElementById('rsmsg'),
+      out=document.getElementById('rsout'), rows=[], filter='all';
+  function el(id){return document.getElementById(id)}
+  function say(t,bad){msg.className=bad?'rs-bad':'';msg.textContent=t}
+  function opt(v){return v?'Option '+v:'—'}
+  function label(st){return st==='correct'?'Correct':st==='wrong'?'Wrong':'Unattempted'}
+  function cls(st){return st==='correct'?'rs-ok':st==='wrong'?'rs-bad':'rs-skip'}
+  function draw(){
+    var tb=el('rstab').tBodies[0], h='';
+    for(var i=0;i<rows.length;i++){var r=rows[i];if(filter!=='all'&&r.st!==filter)continue;
+      h+='<tr><td>'+r.n+'</td><td>'+opt(r.yours)+'</td><td>'+opt(r.correct)+'</td><td class="'+cls(r.st)+'">'+label(r.st)+'</td></tr>'}
+    tb.innerHTML=h||'<tr><td colspan="4">Nothing in this filter.</td></tr>';
+  }
+  var chips=document.querySelectorAll('.rs-chip');
+  for(var i=0;i<chips.length;i++){(function(c){c.onclick=function(){
+    filter=c.getAttribute('data-f');
+    for(var j=0;j<chips.length;j++)chips[j].setAttribute('aria-pressed',chips[j]===c?'true':'false');
+    draw()}})(chips[i])}
+  go.onclick=function(){
+    var f=el('rspdf').files[0];
+    if(!f){say('Please choose your response sheet PDF first.',1);return}
+    if(f.size>10*1024*1024){say('That file is over 10 MB. Please upload the original response sheet PDF from the portal.',1);return}
+    go.disabled=true;say('Reading your response sheet, this takes a few seconds...',0);
+    fetch('/response-sheet/score',{method:'POST',headers:{'x-csrf-token':T,'content-type':'application/pdf'},body:f})
+      .then(function(r){return r.json().catch(function(){return{error:'Could not read the reply from the server. Please try again.'}})})
+      .then(function(j){
+        go.disabled=false;
+        if(!j.ok){say(j.error||'Something went wrong. Please try again.',1);out.hidden=true;return}
+        say('',0);
+        rows=j.rows;
+        el('rsscore').textContent=j.correct+' / '+j.max;
+        el('rspct').textContent=j.percent+'%';
+        el('rsok').textContent=j.correct;
+        el('rsbad').textContent=j.wrong;
+        el('rsskip').textContent=j.unattempted;
+        el('rssubject').textContent=j.subject?('Paper on the sheet: '+j.subject):'';
+        var n='Scored against the correct answers printed on your own response sheet, so this works for any shift.';
+        if(j.samePaper)n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
+        if(j.unattempted===0)n+=' You answered every question.';
+        el('rsnote').innerHTML=n;
+        filter='all';
+        for(var k=0;k<chips.length;k++)chips[k].setAttribute('aria-pressed',chips[k].getAttribute('data-f')==='all'?'true':'false');
+        draw();out.hidden=false;
+        out.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+      .catch(function(){go.disabled=false;say('Network error. Please check your connection and try again.',1)});
+  };
+})();
+</script>
+<%- include('foot') %>
