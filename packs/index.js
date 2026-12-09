@@ -21,7 +21,7 @@ async function gatePapers(db){const e=await db.get("SELECT id FROM exams WHERE s
   for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
   console.log('gate added',m.slug)}}
 
-const SVER='s1';
+const SVER='s2';
 const STLINKS=[{o:0,t:'Bihar STET 2026 exam pattern: 150 MCQs, 150 marks, 150 minutes, no negative marking (Shiksha)',u:'https://www.shiksha.com/exams/bihar-stet-exam-pattern'},{o:0,t:'Bihar STET 2026 notification (Times of India)',u:'https://timesofindia.indiatimes.com/education/news/bihar-stet-2026-notification-released-check-application-dates-eligibility-and-fees/articleshow/133310426.cms'},{o:0,t:'Bihar School Examination Board (official site)',u:'https://biharboardonline.bihar.gov.in/'}];
 async function stetPaper(db){
  let qs;try{qs=require('./stet2026.json')}catch(x){return}
