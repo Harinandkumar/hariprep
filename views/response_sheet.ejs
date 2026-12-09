@@ -46,7 +46,7 @@
   <p class="rs-note">PDF up to 10 MB. The file you get from the portal is usually under 1 MB.</p>
   <p id="rsmsg" role="status"></p>
   <button class="btn" id="rsgo" type="button">Check my score</button>
-  <p class="rs-note">Your PDF is read in memory to count the answers and then discarded. We do not save it, and your name, application number, roll number, centre and photo are never read into the result, stored or shown to anyone.</p>
+  <p class="rs-note">Your PDF is read in memory and then discarded: we do not save the file. Your name, application number, roll number, centre, photo and your own answers are never stored or shown to anyone. What we do keep is the exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift), so the paper can be added to our free mock library for that shift. <a href="/privacy">Privacy policy</a>.</p>
 </form>
 
 <section id="rsout" hidden>
@@ -136,6 +136,8 @@
         el('rsskip').textContent=j.unattempted;
         el('rssubject').textContent=j.subject?('Paper on the sheet: '+j.subject):'';
         var n='Scored against the correct answers printed on your own response sheet, so this works for any shift.';
+        if(j.library==='added'||j.library==='known'){n+=' This shift\'s paper'+(j.paper?' ('+esc(j.paper)+')':'')+' '+(j.library==='added'?'is now':'is already')+' in our mock library'+(j.mockSlug?': <a href="/mock/'+encodeURIComponent(j.mockSlug)+'">practise it here</a>':'')+'.'}
+        else if(j.library==='held'){n+=' We have saved this shift\'s paper for review; it becomes a mock once an admin checks it.'}
         if(j.samePaper)n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
         if(j.unattempted===0)n+=' You answered every question.';
         el('rsnote').innerHTML=n;

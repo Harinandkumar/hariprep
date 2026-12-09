@@ -47,12 +47,13 @@ app.get('/mock/:slug',A(async(q,r)=>{const t=await db.get('SELECT t.*,e.name en,
  ld:[{"@context":"https://schema.org","@type":"Quiz","name":t.title,"educationalLevel":t.en,"provider":{"@type":"Organization","name":SITE}}]})}));
 // ---- STET response sheet checker: scores the candidate's own PDF, stores nothing ----
 const rsRead=require('./lib/responsesheet');
+const papers=require('./lib/papers');
 let STETKEY=null;try{STETKEY=require('./packs/stet2026.json').map(x=>Number(x.answer)+1)}catch(e){}
 const rlj=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();const a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).json({error:'Too many uploads from this connection. Please try again in a few minutes.'});a.push(now);hits.set(k,a);n()};
 const sheetRaw=express.raw({type:['application/pdf','application/octet-stream'],limit:10*1024*1024});
 const sheetBody=(q,r,n)=>sheetRaw(q,r,e=>{if(e)return r.status(e.type==='entity.too.large'?413:400).json({error:e.type==='entity.too.large'?'That file is over 10 MB. Please upload the original response sheet PDF from the portal.':'We could not read the upload. Please try again.'});n()});
 app.get('/tcs-coding',(q,r)=>{let probs=[];try{probs=require('./packs/tcs-coding.json')}catch(e){}r.render('coding',{probs,title:`TCS NQT Advanced Coding Practice (Python, runs in browser) | ${SITE}`,desc:'Practice TCS NQT style coding problems with sample and hidden test cases. Python runs in your browser, nothing is saved.',canon:BASE+'/tcs-coding',ld:null})});
-app.get('/response-sheet',(q,r)=>r.render('response_sheet',{title:`STET Response Sheet Checker: Score Your BSEB Sheet | ${SITE}`,desc:'Upload your Bihar STET response sheet PDF and see how many answers are correct, how many wrong, how many unattempted, your percentage and a question-wise review. Free, and the file is not stored.',canon:BASE+'/response-sheet',
+app.get('/response-sheet',(q,r)=>r.render('response_sheet',{title:`STET Response Sheet Checker: Score Your BSEB Sheet | ${SITE}`,desc:'Upload your Bihar STET response sheet PDF and see how many answers are correct, how many wrong, how many unattempted, your percentage and a question-wise review. Free. The PDF is not stored; the questions on the sheet are kept, without any candidate details, to build a mock for that shift.',canon:BASE+'/response-sheet',
  ld:[{"@context":"https://schema.org","@type":"WebApplication","name":"STET response sheet checker","url":BASE+'/response-sheet',"applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":SITE,"url":BASE}},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Bihar STET","item":BASE+'/exams/bihar-stet'},{"@type":"ListItem","position":3,"name":"Response sheet checker","item":BASE+'/response-sheet'}]}]}));
 app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{r.set('Cache-Control','no-store');
@@ -62,7 +63,8 @@ app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{
  let res;try{res=await rsRead.parse(b,STETKEY)}catch(e){console.error('response-sheet: parse failed',e&&e.name);return r.status(400).json({error:'We could not read this PDF. Please download the response sheet again from the portal and upload that file.'})}
  if(res.error)return r.status(400).json({error:res.message});
  const km=res.keyMatch;
- const payload={ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared)};
+ let lib={state:'none'};try{lib=await papers.save(db,res.rows,res.subject)}catch(e){console.error('papers: save failed',e&&e.message)}
+ const payload={ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared),library:lib.state,paper:lib.label||'',mockSlug:lib.slug||''};
  const body=JSON.stringify(payload);
  if(body.length>20000&&/\bgzip\b/.test(q.get('accept-encoding')||'')){
   const buf=require('zlib').gzipSync(Buffer.from(body));
@@ -164,6 +166,8 @@ app.post('/admin/requests/:id/reply',need,adm,A(async(q,r)=>{const id=N(q.params
 app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const id=N(q.params.id),st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
  if(u&&!/^\/[A-Za-z0-9\/_\-.?=&]*$/.test(u)&&!/^https:\/\/[^\s]+$/.test(u))return r.redirect('/admin/requests/'+id+'?m='+encodeURIComponent('Mock link must start with / or https://'));
  await db.run('UPDATE mock_requests SET status=?,done_at=?,mock_url=? WHERE id=?',[st,st==='done'?Date.now():null,u||null,id]);{if(st==='done'){const o=await db.get('SELECT user_id FROM mock_requests WHERE id=?',[id]);if(o)push(db,o.user_id,'Your mock request is ready',u?'Tap to open your mock.':'Your request was marked done.',u&&u[0]==='/'?u:'/request-mock/'+id).catch(()=>{})}r.redirect('/admin/requests/'+id+'?m=Saved')}}));
+app.get('/admin/papers',need,adm,A(async(q,r)=>r.render('admin_papers',{title:'Paper library | '+SITE,desc:'',canon:BASE+'/admin/papers',flash:q.query.m||null,papers:await db.all('SELECT id,key,subject,exam_date,shift,nq,status,reason,test_id,uploads,created,updated FROM papers ORDER BY id DESC'),tests:await db.all('SELECT t.id,t.slug,t.title FROM tests t JOIN exams e ON e.id=t.exam_id WHERE e.slug=? ORDER BY t.id',['bihar-stet'])})));
+app.post('/admin/papers/:id/publish',need,adm,A(async(q,r)=>{const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.redirect('/admin/papers?m=Paper not found');const out=await papers.publishOne(db,p);const msg=out.state==='held'?'Still cannot publish: '+((out.reasons||[]).join('; ')):'Published.';return r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
 app.get('/admin',need,adm,A(async(q,r)=>r.render('admin',{exams:await db.all('SELECT * FROM exams'),tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})));
 app.post('/admin/exam',need,adm,A(async(q,r)=>{const b=q.body;const faqs=(b.faqs||'').split('\n').map(l=>l.split('|')).filter(x=>x.length>1).map(x=>({q:x[0].trim(),a:x.slice(1).join('|').trim()}));
  await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',[b.slug.trim(),b.name,b.ui_type,b.description,b.pattern,b.syllabus,b.eligibility,JSON.stringify(faqs)]);r.redirect('/admin?m=Exam added')}));
@@ -186,7 +190,7 @@ app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-s
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 app.get('/about',(q,r)=>r.render('msg',{h:'About '+SITE,p:'Free online mock tests with exam-style interfaces. Independent practice platform, not affiliated with any exam authority.'}));
 app.get('/contact',(q,r)=>r.render('msg',{h:'Contact',p:'Email: '+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
-app.get('/privacy',(q,r)=>r.render('msg',{h:'Privacy Policy',p:'We store your name, email and test attempts only to run the service. We do not sell data. Draft text: review before launch.'}));
+app.get('/privacy',(q,r)=>r.render('msg',{h:'Privacy Policy',p:'We store your name, email and test attempts only to run the service. When you upload a Bihar STET response sheet, the PDF is read in memory and not saved: your name, application number, roll number, centre, photo and your own answers are never stored. The exam content printed on the sheet (questions, options, correct answers, subject, exam date and shift) is kept so the same paper can be added to our free mock library for that shift. We do not sell data. Draft text: review before launch.'}));
 app.get('/terms',(q,r)=>r.render('msg',{h:'Terms of Use',p:'Mock tests are for practice and not affiliated with any exam authority. Draft text: review before launch.'}));
 app.get('/healthz',(q,r)=>r.send('ok'));
 app.use((q,r)=>r.status(404).render('msg',{h:'Page not found'}));
