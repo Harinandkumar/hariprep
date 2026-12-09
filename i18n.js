@@ -53,6 +53,12 @@ en: {
   dash_attempted: 'attempts', dash_correct: 'correct', dash_wrong: 'wrong', dash_skip: 'skipped', dash_mins: 'min',
   dash_req_none: 'No requests yet.', dash_req_new: 'Request a mock test', dash_req_exam: 'Exam', dash_req_lang: 'Language', dash_req_date: 'Sent', dash_req_status: 'Status', dash_req_open: 'Open',
   dash_inprog: 'In progress',
+  res_h: 'Result', res_score: 'Score', res_acc: 'Accuracy', res_on_att: 'on {n} attempted', res_correct: 'Correct', res_wrong: 'Wrong', res_skipped: 'Skipped', res_time: 'Time', res_min: 'min', res_sec_s: 's',
+  res_rank: 'Rank among attempts of this test', res_of: 'of', res_avg: 'Average score on this paper', res_from: 'from {n} attempts',
+  res_avgtime: 'Average time on a question you attempted', res_total_time: 'total time recorded', res_retry: 'Retry this paper', res_print: 'Print / Save as PDF', res_share: 'Share score card',
+  res_sec: 'Section-wise', res_sec_p: 'Accuracy in each section, with the score it carried.', res_t_sec: 'Section', res_review: 'Answer review',
+  res_all: 'All', res_notatt: 'Not attempted', res_your: 'Your answer', res_correct_a: 'Correct', res_hidden: 'Hidden tests passed: {p} of {n} (tested in your browser)',
+  res_copied: 'Score card link copied', res_copy: 'Copy this link', res_card: 'HariPrep score card', card_fine: 'This card shows the score only: no name, email or candidate details.', card_cta: 'Try a free mock on HariPrep',
 },
 hi: {
   lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
@@ -106,6 +112,12 @@ hi: {
   dash_attempted: 'प्रयास', dash_correct: 'सही', dash_wrong: 'गलत', dash_skip: 'छोड़े', dash_mins: 'मिनट',
   dash_req_none: 'अभी कोई अनुरोध नहीं।', dash_req_new: 'मॉक टेस्ट का अनुरोध करें', dash_req_exam: 'परीक्षा', dash_req_lang: 'भाषा', dash_req_date: 'भेजा गया', dash_req_status: 'स्थिति', dash_req_open: 'खोलें',
   dash_inprog: 'जारी है',
+  res_h: 'परिणाम', res_score: 'स्कोर', res_acc: 'सटीकता', res_on_att: '{n} किए पर', res_correct: 'सही', res_wrong: 'गलत', res_skipped: 'छोड़े', res_time: 'समय', res_min: 'मिनट', res_sec_s: 'से',
+  res_rank: 'इस टेस्ट के प्रयासों में रैंक', res_of: 'में से', res_avg: 'इस पेपर का औसत स्कोर', res_from: '{n} प्रयासों से',
+  res_avgtime: 'जिन प्रश्नों को किया, उन पर औसत समय', res_total_time: 'कुल दर्ज समय', res_retry: 'यह पेपर फिर करें', res_print: 'प्रिंट / PDF सहेजें', res_share: 'स्कोर कार्ड साझा करें',
+  res_sec: 'सेक्शन-वार', res_sec_p: 'हर सेक्शन की सटीकता, उसके स्कोर के साथ।', res_t_sec: 'सेक्शन', res_review: 'उत्तर समीक्षा',
+  res_all: 'सभी', res_notatt: 'नहीं किया', res_your: 'आपका उत्तर', res_correct_a: 'सही उत्तर', res_hidden: 'छिपे टेस्ट पास: {p} / {n} (आपके ब्राउज़र में जाँचे)',
+  res_copied: 'स्कोर कार्ड लिंक कॉपी हो गया', res_copy: 'यह लिंक कॉपी करें', res_card: 'HariPrep स्कोर कार्ड', card_fine: 'इस कार्ड पर सिर्फ़ स्कोर है: नाम, ईमेल या अभ्यर्थी की कोई जानकारी नहीं।', card_cta: 'HariPrep पर मुफ़्त मॉक आज़माएँ',
 }
 };
 function L(lang){

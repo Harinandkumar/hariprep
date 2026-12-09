@@ -1,30 +1,38 @@
 <%- include('head') %><style>@media print{header,footer,.noprint{display:none!important}.card{break-inside:avoid;page-break-inside:avoid}}</style>
 <% const T={correct:0,wrong:0,skipped:0,unknown:0}; det.forEach(d=>{T[d.st]=(T[d.st]||0)+1}); const att=T.correct+T.wrong; const acc=att?Math.round(T.correct*1000/att)/10:0; %>
-<h1>Result: <%= t.title %></h1>
+<h1><%= L.res_h %>: <%= t.title %></h1>
 <div class="stats">
- <div class="stat"><span>Score</span><b><%= a.score %> / <%= total %></b></div>
- <div class="stat"><span>Accuracy</span><b><%= acc %>%</b><i>on <%= att %> attempted</i></div>
- <div class="stat"><span>Correct</span><b><%= T.correct %></b></div>
- <div class="stat"><span>Wrong</span><b><%= T.wrong %></b></div>
- <div class="stat"><span>Skipped</span><b><%= T.skipped %></b></div>
- <div class="stat"><span>Time</span><b><%= mins %> min</b></div>
+ <div class="stat"><span><%= L.res_score %></span><b><%= a.score %> / <%= total %></b></div>
+ <div class="stat"><span><%= L.res_acc %></span><b><%= acc %>%</b><i><%= L._fmt('res_on_att',{n:att}) %></i></div>
+ <div class="stat"><span><%= L.res_correct %></span><b><%= T.correct %></b></div>
+ <div class="stat"><span><%= L.res_wrong %></span><b><%= T.wrong %></b></div>
+ <div class="stat"><span><%= L.res_skipped %></span><b><%= T.skipped %></b></div>
+ <div class="stat"><span><%= L.res_time %></span><b><%= mins %> <%= L.res_min %></b></div>
 </div>
-<p>Rank among attempts of this test: <b><%= rank %></b> of <%= tot %><% if(nAtt>=3&&avgScore!==null){ %> &nbsp; Average score on this paper: <b><%= avgScore %></b> from <%= nAtt %> attempts<% } %></p>
+<p><%= L.res_rank %>: <b><%= rank %></b> <%= L.res_of %> <%= tot %><% if(nAtt>=3&&avgScore!==null){ %> &nbsp; <%= L.res_avg %>: <b><%= avgScore %></b> <%= L._fmt('res_from',{n:nAtt}) %><% } %></p>
 <% const tkeys=Object.keys(times||{}); const ttot=tkeys.reduce((s2,k)=>s2+Number(times[k]||0),0); %>
-<% if(tkeys.length){ %><p class="avgline">Average time on a question you attempted: <b><%= Math.round(ttot/tkeys.length/1000) %> s</b> &middot; total time recorded: <b><%= ttot<60000?Math.round(ttot/1000)+' s':(Math.round(ttot/6000)/10)+' min' %></b>.</p><% } %>
-<p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start">Retry this paper</a> <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()">Share score card</button><% } %></p><h2>Section-wise</h2><table><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr><% Object.keys(sec).forEach(k=>{ %><tr><td><%= k %></td><td><%= sec[k].correct %></td><td><%= sec[k].wrong %></td><td><%= sec[k].skipped %></td><td><%= Math.round(sec[k].score*100)/100 %></td></tr><% }) %></table>
-<h2>Answer review</h2>
+<% if(tkeys.length){ %><p class="avgline"><%= L.res_avgtime %>: <b><%= Math.round(ttot/tkeys.length/1000) %> <%= L.res_sec_s %></b> &middot; <%= L.res_total_time %>: <b><%= ttot<60000?Math.round(ttot/1000)+' '+L.res_sec_s:(Math.round(ttot/6000)/10)+' '+L.res_min %></b>.</p><% } %>
+<p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start"><%= L.res_retry %></a> <button class="btn" type="button" onclick="window.print()"><%= L.res_print %></button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()"><%= L.res_share %></button><% } %></p>
+<h2><%= L.res_sec %></h2>
+<p style="margin-top:-6px"><%= L.res_sec_p %></p>
+<% Object.keys(sec).forEach(function(k){ var s2=sec[k]; var at2=s2.correct+s2.wrong; var a2=at2?Math.round(s2.correct*1000/at2)/10:0; %>
+<div class="secrow">
+ <div class="secrow-t"><b><%= k %></b><span><%= a2 %>% · <%= s2.correct %> <%= L.res_correct %>, <%= s2.wrong %> <%= L.res_wrong %>, <%= s2.skipped %> <%= L.res_skipped %> · <%= L.res_score %> <%= Math.round(s2.score*100)/100 %></span></div>
+ <div class="bar"><i class="<%= a2>=70?'g':(a2>=40?'a':'r') %>" style="width:<%= a2 %>%"></i></div>
+</div>
+<% }) %>
+<h2><%= L.res_review %></h2>
 <div class="noprint" id="rf" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px">
- <button class="rs-chip" type="button" data-f="all" aria-pressed="true">All <%= det.length %></button>
- <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false">Wrong <%= T.wrong %></button>
- <button class="rs-chip" type="button" data-f="skipped" aria-pressed="false">Skipped <%= T.skipped %></button>
- <button class="rs-chip" type="button" data-f="correct" aria-pressed="false">Correct <%= T.correct %></button>
-</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" style="vertical-align:middle;'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OH=(o,n)=>'('+'ABCDEF'[n]+')'+(o?' '+(IM(o,1)||E(o)):''); %><% qs.forEach((x,i)=>{ const d=det[i]; const opts=JSON.parse(x.options); const key=JSON.parse(x.answer); const g=ans[x.id]; %><div class="card" data-st="<%= d.st %>" style="margin:10px 0"><b>Q<%= i+1 %> (<%= x.type %>, <%= d.section %>)</b><% if(times&&times[x.id]){ %><small style="float:right;color:#888;font-weight:400">&#9201; <%= times[x.id]>=60000?Math.floor(times[x.id]/60000)+'m '+Math.round(times[x.id]%60000/1000)+'s':Math.round(times[x.id]/1000)+' s' %></small><% } %> <span class="<%= d.st=='correct'?'ok':d.st=='wrong'?'bad':'' %>"><%= d.st %> (<%= Math.round(d.m*100)/100 %>)</span><% const im=IM(x.text); %><% if(im){ %><p style="overflow-x:auto;border:1px solid #cfd6df;padding:6px;background:#fff"><%- im %></p><% }else{ %><p><%= x.text %></p><% } %>
-<% if(x.type=='CODE'){ let tn=1;try{tn=opts.tests.length}catch(e){} %><small><% if(d.st=='skipped'){ %>Not attempted<% }else{ %>Hidden tests passed: <%= g&&g.p?Math.min(tn,Math.max(0,Math.floor(Number(g.p)||0))):0 %> of <%= tn %> (tested in your browser)<% } %></small><% }else{ %><small>Your answer: <%- g===undefined||g===null||g===''?'-':(x.type=='NAT'?E(g):[].concat(g).map(n=>OH(opts[n],n)).join(' ')) %><br>Correct: <%- x.type=='NAT'?(Array.isArray(key)?(key[0]===key[1]?key[0]:key[0]+' to '+key[1]):key):[].concat(key).map(n=>OH(opts[n],n)).join(' ') %></small><% } %></div><% }) %><script>(function(){var f='all',cards=[].slice.call(document.querySelectorAll('div.card[data-st]')),btns=[].slice.call(document.querySelectorAll('#rf .rs-chip'));
+ <button class="rs-chip" type="button" data-f="all" aria-pressed="true"><%= L.res_all %> <%= det.length %></button>
+ <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false"><%= L.res_wrong %> <%= T.wrong %></button>
+ <button class="rs-chip" type="button" data-f="skipped" aria-pressed="false"><%= L.res_skipped %> <%= T.skipped %></button>
+ <button class="rs-chip" type="button" data-f="correct" aria-pressed="false"><%= L.res_correct %> <%= T.correct %></button>
+</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" style="vertical-align:middle;'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OH=(o,n)=>'('+'ABCDEF'[n]+')'+(o?' '+(IM(o,1)||E(o)):''); %><% qs.forEach((x,i)=>{ const d=det[i]; const opts=JSON.parse(x.options); const key=JSON.parse(x.answer); const g=ans[x.id]; %><div class="card" data-st="<%= d.st %>" style="margin:10px 0"><b>Q<%= i+1 %> (<%= x.type %>, <%= d.section %>)</b><% if(times&&times[x.id]){ %><small style="float:right;color:#888;font-weight:400">&#9201; <%= times[x.id]>=60000?Math.floor(times[x.id]/60000)+'m '+Math.round(times[x.id]%60000/1000)+'s':Math.round(times[x.id]/1000)+' '+L.res_sec_s %></small><% } %> <span class="<%= d.st=='correct'?'ok':d.st=='wrong'?'bad':'' %>"><%= L['res_'+d.st+'_s']||d.st %> (<%= Math.round(d.m*100)/100 %>)</span><% const im=IM(x.text); %><% if(im){ %><p style="overflow-x:auto;border:1px solid #cfd6df;padding:6px;background:#fff"><%- im %></p><% }else{ %><p><%= x.text %></p><% } %>
+<% if(x.type=='CODE'){ let tn=1;try{tn=opts.tests.length}catch(e){} %><small><% if(d.st=='skipped'){ %><%= L.res_notatt %><% }else{ %><%= L._fmt('res_hidden',{p:(g&&g.p?Math.min(tn,Math.max(0,Math.floor(Number(g.p)||0))):0),n:tn}) %><% } %></small><% }else{ %><small><%= L.res_your %>: <%- g===undefined||g===null||g===''?'-':(x.type=='NAT'?E(g):[].concat(g).map(n=>OH(opts[n],n)).join(' ')) %><br><%= L.res_correct_a %>: <%- x.type=='NAT'?(Array.isArray(key)?(key[0]===key[1]?key[0]:key[0]+' to '+key[1]):key):[].concat(key).map(n=>OH(opts[n],n)).join(' ') %></small><% } %></div><% }) %><script>(function(){var f='all',cards=[].slice.call(document.querySelectorAll('div.card[data-st]')),btns=[].slice.call(document.querySelectorAll('#rf .rs-chip'));
 function draw(){cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-st')===f)?'':'none'})}
 btns.forEach(function(b){b.onclick=function(){f=b.getAttribute('data-f');btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()}});
 var w=cards.filter(function(c){return c.getAttribute('data-st')==='wrong'}).length;if(w)document.querySelector('#rf [data-f="wrong"]').click();
 })();
-function shareCard(){var u=location.origin+'/card/<%= a.share||"" %>';if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Score card link copied:\n'+u)},function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}}
+function shareCard(){var u=location.origin+'/card/<%= a.share||"" %>';if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('<%= L.res_copied %>:\n'+u)},function(){prompt('<%= L.res_copy %>',u)})}else{prompt('<%= L.res_copy %>',u)}}
 </script>
 <%- include('foot') %>

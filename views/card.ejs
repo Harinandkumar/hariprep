@@ -1,11 +1,11 @@
 <%- include('head') %>
 <div class="scorecard">
- <p class="kicker">HariPrep score card</p>
+ <p class="kicker"><%= L.res_card %></p>
  <h1><%= t.title %></h1>
  <div class="big"><%= a.score %> <small>/ <%= total %></small></div>
- <p class="sub"><b><%= acc %>%</b> accuracy on <%= T.correct+T.wrong %> attempted</p>
- <p class="sub"><%= T.correct %> correct &middot; <%= T.wrong %> wrong &middot; <%= T.skipped %> skipped</p>
- <p class="fine">Taken on <%= new Date(Number(a.submitted)).toDateString() %>. This card shows the score only: no name, email or candidate details.</p>
- <a class="btn" href="/exams">Try a free mock on HariPrep</a>
+ <p class="sub"><b><%= acc %>%</b> <%= L.res_acc.toLowerCase() %> · <%= L._fmt('res_on_att',{n:T.correct+T.wrong}) %></p>
+ <p class="sub"><%= T.correct %> <%= L.res_correct %> &middot; <%= T.wrong %> <%= L.res_wrong %> &middot; <%= T.skipped %> <%= L.res_skipped %></p>
+ <p class="fine"><%= new Date(Number(a.submitted)).toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %>. <%= L.card_fine %></p>
+ <a class="btn" href="/exams"><%= L.card_cta %></a>
 </div>
 <%- include('foot') %>
