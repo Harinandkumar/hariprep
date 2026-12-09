@@ -50,7 +50,7 @@ en: {
   dash_reqs: 'Your mock requests', dash_reqs_p: 'Requests you sent from the request form, with the language you asked for.',
   dash_none: 'You have not completed a test yet.', dash_pick: 'Pick a mock test', dash_resume: 'Resume', dash_view: 'View result',
   dash_t_test: 'Test', dash_t_score: 'Score', dash_t_pct: 'Score %', dash_t_date: 'Date', dash_t_action: 'Action', dash_t_sec: 'Section', dash_t_correct: 'Correct', dash_t_wrong: 'Wrong', dash_t_skip: 'Skipped', dash_t_acc: 'Accuracy',
-  dash_attempted: 'attempted', dash_correct: 'correct', dash_wrong: 'wrong', dash_skip: 'skipped', dash_mins: 'min',
+  dash_attempted: 'attempts', dash_correct: 'correct', dash_wrong: 'wrong', dash_skip: 'skipped', dash_mins: 'min',
   dash_req_none: 'No requests yet.', dash_req_new: 'Request a mock test', dash_req_exam: 'Exam', dash_req_lang: 'Language', dash_req_date: 'Sent', dash_req_status: 'Status', dash_req_open: 'Open',
   dash_inprog: 'In progress',
 },
@@ -103,7 +103,7 @@ hi: {
   dash_reqs: 'आपके मॉक अनुरोध', dash_reqs_p: 'अनुरोध फ़ॉर्म से भेजे गए अनुरोध, उस भाषा के साथ जो आपने चुनी थी।',
   dash_none: 'आपने अभी कोई टेस्ट पूरा नहीं किया है।', dash_pick: 'मॉक टेस्ट चुनें', dash_resume: 'जारी रखें', dash_view: 'परिणाम देखें',
   dash_t_test: 'टेस्ट', dash_t_score: 'स्कोर', dash_t_pct: 'स्कोर %', dash_t_date: 'तारीख़', dash_t_action: 'कार्रवाई', dash_t_sec: 'सेक्शन', dash_t_correct: 'सही', dash_t_wrong: 'गलत', dash_t_skip: 'छोड़े', dash_t_acc: 'सटीकता',
-  dash_attempted: 'किए', dash_correct: 'सही', dash_wrong: 'गलत', dash_skip: 'छोड़े', dash_mins: 'मिनट',
+  dash_attempted: 'प्रयास', dash_correct: 'सही', dash_wrong: 'गलत', dash_skip: 'छोड़े', dash_mins: 'मिनट',
   dash_req_none: 'अभी कोई अनुरोध नहीं।', dash_req_new: 'मॉक टेस्ट का अनुरोध करें', dash_req_exam: 'परीक्षा', dash_req_lang: 'भाषा', dash_req_date: 'भेजा गया', dash_req_status: 'स्थिति', dash_req_open: 'खोलें',
   dash_inprog: 'जारी है',
 }

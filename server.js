@@ -114,7 +114,7 @@ app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
   if(best===null||x.pct>best)best=x.pct;timed+=Math.max(0,(N(x.submitted)-N(x.started))/1000)});
  const stats={n:done.length,total:a.length,avg:done.length?Math.round(sumPct/done.length*10)/10:null,best,
   acc:(corr+wrong)?Math.round(corr/(corr+wrong)*1000)/10:null,corr,wrong,skip,mins:Math.round(timed/60)};
- const secs=Object.keys(secAgg).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
+ const secs=Object.keys(secAgg).filter(k=>secAgg[k].correct+secAgg[k].wrong>0).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
  r.render('dashboard',{a,reqs,stats,secs,title:'My Dashboard'})}));
 // attempts
 app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE slug=?',[q.params.slug]);if(!t)return r.sendStatus(404);
