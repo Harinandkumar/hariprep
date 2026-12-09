@@ -200,6 +200,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  .scorecard{margin:18px auto;padding:26px 20px}
  .scorecard .big{font-size:46px}
  .stat b{font-size:23px}
+ .noprint>.btn{display:flex;width:100%;margin:0 0 8px}
+ .avgline b{white-space:nowrap}
  footer a{display:inline-block;margin:0 14px 8px 0}
 }
 @media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
