@@ -153,7 +153,8 @@ SEC.forEach((s,si)=>s.q.forEach((q,i)=>{if(resp[q.id]!==undefined)st[k(si,i)]={v
 document.getElementById('tabs').innerHTML=SEC.map((s,i)=>'<div class="tab" data-s="'+i+'">'+s.n+'</div>').join('');
 function cls(s,i){const x=st[k(s,i)];if(!x||!x.v)return"na";if(x.m&&x.a)return"mans";if(x.m)return"mark";if(x.a)return"ans";return"not"}
 function cur(){return SEC[S].q[I]}
-let draft=null;
+let draft=null;const TQ={};let TQlast=null,TQt0=Date.now();
+function tqAcc(){if(TQlast!==null){TQ[TQlast]=(TQ[TQlast]||0)+(Date.now()-TQt0)}TQt0=Date.now();TQlast=cur().id}
 function readDraft(){const q=cur();if(q.type=='CODE'){const cs=CODE[q.id];if(!cs)return undefined;const e=document.getElementById('cin');if(e)cs.c=e.value;if(cs.c===q.options.starter&&cs.p===undefined)return undefined;return{c:cs.c,p:cs.p||0}}
  if(q.type=='NAT'){const v=document.getElementById('nin').value;return v===''?undefined:v}
  const c=[...document.querySelectorAll('.opt input')].map((e,i)=>e.checked?i:-1).filter(i=>i>=0);if(q.type=='MCQ')return c.length?c[0]:undefined;return c.length?c:undefined}
@@ -184,7 +185,7 @@ async function runTests(sampleOnly){const q=cur(),cs=CODE[q.id],o=document.getEl
   if(!ok&&sampleOnly)h+=' expected '+esc(t[1])+', got '+esc(got)+(r[1]?' | '+esc(r[1]):'');else if(!ok&&r[1])h+=' | '+esc(r[1]);h+='<br>'});
  run.destroy();if(!sampleOnly){cs.p=pass;cs.rc=cs.c}
  const oo=document.getElementById('cout');if(oo&&cur()===q)oo.innerHTML='<b>'+pass+' / '+T.length+' passed</b><br>'+h}
-function render(){const q=cur();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
+function render(){const q=cur();tqAcc();st[k(S,I)]=st[k(S,I)]||{};st[k(S,I)].v=1;
  document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('act',i==S));
  document.getElementById('sn').textContent="Section: "+SEC[S].n;document.getElementById('qt').textContent=(GATE?"Question No. ":"Question ")+(I+1);
  if(GATE){const ng=q.type=='MCQ'&&q.neg?(Math.abs(q.neg*3-1)<.01?'1/3':Math.abs(q.neg*3-2)<.01?'2/3':String(Math.round(q.neg*100)/100)):'0';document.getElementById('mk').innerHTML='<span><b>Question Type: '+q.type+'</b></span><span>Marks for correct answer: <b class="p">'+q.marks+'</b> | Negative Marks: <b class="n">'+ng+'</b></span>'}else document.getElementById('mk').innerHTML='Marks: <span class="p">+'+q.marks+'</span> &nbsp; Negative: <span class="n">'+(q.type=='MCQ'&&q.neg?'-'+(Math.round(q.neg*100)/100):'None')+'</span> &nbsp; ('+q.type+')';
@@ -206,14 +207,14 @@ function gm(k){const e=document.getElementById('gmod');if(!e)return;document.get
 function gmx(){document.getElementById('gmod').style.display='none'}
 function pal(o){document.getElementById('rt').classList.toggle('open',!!o);document.getElementById('pb').classList.toggle('open',!!o)}
 function kp(c){const e=document.getElementById('nin');if(c=='B')e.value=e.value.slice(0,-1);else if(c=='C')e.value='';else e.value+=c}
-function persist(){fetch('/attempt/'+ATT+'/save',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).catch(()=>{})}
+function persist(){fetch('/attempt/'+ATT+'/save',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp,times:TQ})}).catch(()=>{})}
 function commit(mark){const q=cur(),v=readDraft(),x=st[k(S,I)];if(v===undefined){delete resp[q.id];x.a=0}else{resp[q.id]=v;x.a=1}x.m=mark?1:0;persist()}
 async function sn(){if(needRun())await runTests(false);commit(0);mv(1)}async function mr(){if(needRun())await runTests(false);commit(1);mv(1)}
 function clr(){const q=cur();delete CODE[q.id];delete resp[q.id];st[k(S,I)].a=0;persist();render()}
 function mv(d){I+=d;if(I>=SEC[S].q.length){if(S<SEC.length-1){S++;I=0}else I=SEC[S].q.length-1}if(I<0){if(S>0){S--;I=SEC[S].q.length-1}else I=0}render()}
 document.querySelectorAll('.tab').forEach((e,i)=>e.onclick=()=>{if(ST&&i<LOCK)return;S=i;I=0;render()});
 let done=false,fin=false;async function finish(){if(fin)return;fin=true;if(cur().type=='CODE'){try{if(needRun())await Promise.race([runTests(false),new Promise(r=>setTimeout(r,15000))]);if(readDraft()!==undefined)commit(0)}catch(e){}}
- if(done)return;done=true;fetch('/attempt/'+ATT+'/submit',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp})}).then(r=>r.json()).then(j=>location.href=j.url)}
+ if(done)return;done=true;fetch('/attempt/'+ATT+'/submit',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({answers:resp,times:TQ})}).then(r=>r.json()).then(j=>location.href=j.url)}
 function submitAsk(){const c=[0,0,0,0,0],m={na:0,not:1,ans:2,mark:3,mans:4};SEC.forEach((s,si)=>s.q.forEach((_,i)=>c[m[cls(si,i)]]++));if(confirm('Answered: '+(c[2]+c[4])+'\nNot answered: '+c[1]+'\nMarked for review: '+(c[3]+c[4])+'\nNot visited: '+c[0]+'\n\nSubmit the test?'))finish()}
 const ST=<%- JSON.stringify(secTimes).replace(/</g,'\\u003c') %>;let LOCK=0;
 const CUM=[];if(ST){let c=0;SEC.forEach(s=>{c+=(ST[s.n]||0)*60;CUM.push(c)})}

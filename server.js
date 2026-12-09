@@ -110,22 +110,24 @@ app.get('/attempt/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!
  const qs=(await db.all('SELECT id,section,type,text,options,marks,neg FROM questions WHERE test_id=? ORDER BY id',[t.id])).map(x=>({...x,options:JSON.parse(x.options||'[]')}));
  const left=Math.max(0,t.duration*60-Math.floor((Date.now()-N(a.started))/1000));
  r.render('player',{t,qs,a,left,saved:JSON.parse(a.answers||'{}'),TH:THEMES[t.ui_type]||THEMES.gate,secTimes:t.sec_times?JSON.parse(t.sec_times):null})}));
-app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=? WHERE id=?',[JSON.stringify(q.body.answers||{}),a.id]);r.json({ok:1})}));
+app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=?,times=? WHERE id=?',[JSON.stringify(q.body.answers||{}),q.body.times?JSON.stringify(q.body.times):(a.times||null),a.id]);r.json({ok:1})}));
 async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
  if(g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
   if(x.type==='CODE'){let tt=1;try{tt=JSON.parse(x.options).tests.length||1}catch(e){}const p=Math.max(0,Math.min(tt,Math.floor(N(g&&g.p)||0)));st=p===tt?'correct':'wrong';m=fix(N(x.marks)*p/tt);s+=m;return{id:x.id,section:x.section,st,m}}
   if(x.type==='MCQ')ok=+g===+ans;else if(x.type==='MSQ')ok=Array.isArray(g)&&JSON.stringify(g.map(Number).sort())===JSON.stringify(ans.map(Number).sort());else if(Array.isArray(ans)){const v=parseFloat(g);ok=!isNaN(v)&&v>=ans[0]-1e-9&&v<=ans[1]+1e-9}else ok=Math.abs(parseFloat(g)-parseFloat(ans))<1e-6;
   if(ok){st='correct';m=N(x.marks)}else{st='wrong';m=x.type==='MCQ'?-N(x.neg):0}}
  s+=m;return{id:x.id,section:x.section,st,m}});return{score:fix(s),det}}
-async function finish(a,posted){const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const late=(Date.now()-N(a.started))/1000>t.duration*60+30;
- const use=late||!posted?JSON.parse(a.answers||'{}'):posted;const res=await score(a.test_id,use);await db.run('UPDATE attempts SET answers=?,score=?,submitted=?,detail=? WHERE id=?',[JSON.stringify(use),res.score,Date.now(),JSON.stringify(res.det),a.id])}
-app.post('/attempt/:id/submit',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(!a.submitted)await finish(a,q.body.answers);r.json({ok:1,url:'/result/'+a.id})}));
+async function finish(a,posted,times){const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const late=(Date.now()-N(a.started))/1000>t.duration*60+30;
+ const use=late||!posted?JSON.parse(a.answers||'{}'):posted;const res=await score(a.test_id,use);const share=a.share||crypto.randomBytes(9).toString('hex');const tm=times?JSON.stringify(times):(a.times||null);
+ await db.run('UPDATE attempts SET answers=?,score=?,submitted=?,detail=?,times=?,share=? WHERE id=?',[JSON.stringify(use),res.score,Date.now(),JSON.stringify(res.det),tm,share,a.id])}
+app.post('/attempt/:id/submit',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(!a.submitted)await finish(a,q.body.answers,q.body.times);r.json({ok:1,url:'/result/'+a.id})}));
 app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||!a.submitted)return r.redirect('/dashboard');const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);
  const det=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
  const sec={};det.forEach(d=>{sec[d.section]=sec[d.section]||{correct:0,wrong:0,skipped:0,score:0};sec[d.section][d.st]++;sec[d.section].score+=d.m});
  const rank=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND score>?',[t.id,a.score]);const tot=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
  const ag=await db.get('SELECT count(*) c, avg(score) av FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
- r.render('result',{a,t,det,qs,total,sec,ans:JSON.parse(a.answers||'{}'),rank:N(rank.c)+1,tot:N(tot.c),nAtt:N(ag.c),avgScore:ag.av==null?null:Math.round(N(ag.av)*100)/100,mins:Math.round((N(a.submitted)-N(a.started))/6e3)/10,title:'Result - '+t.title})}));
+ let times={};try{times=JSON.parse(a.times||'{}')}catch(e){}
+ r.render('result',{a,t,det,qs,total,sec,times,ans:JSON.parse(a.answers||'{}'),rank:N(rank.c)+1,tot:N(tot.c),nAtt:N(ag.c),avgScore:ag.av==null?null:Math.round(N(ag.av)*100)/100,mins:Math.round((N(a.submitted)-N(a.started))/6e3)/10,title:'Result - '+t.title})}));
 // admin
 function parseCSV(s){const rows=[];let row=[],f='',inq=false;for(let i=0;i<s.length;i++){const c=s[i];if(inq){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else inq=false}else f+=c}else if(c=='"')inq=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
 const LET='ABCDEF';
@@ -168,6 +170,11 @@ app.post('/admin/requests/:id/reply',need,adm,A(async(q,r)=>{const id=N(q.params
 app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const id=N(q.params.id),st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
  if(u&&!/^\/[A-Za-z0-9\/_\-.?=&]*$/.test(u)&&!/^https:\/\/[^\s]+$/.test(u))return r.redirect('/admin/requests/'+id+'?m='+encodeURIComponent('Mock link must start with / or https://'));
  await db.run('UPDATE mock_requests SET status=?,done_at=?,mock_url=? WHERE id=?',[st,st==='done'?Date.now():null,u||null,id]);{if(st==='done'){const o=await db.get('SELECT user_id FROM mock_requests WHERE id=?',[id]);if(o)push(db,o.user_id,'Your mock request is ready',u?'Tap to open your mock.':'Your request was marked done.',u&&u[0]==='/'?u:'/request-mock/'+id).catch(()=>{})}r.redirect('/admin/requests/'+id+'?m=Saved')}}));
+app.get('/card/:token',A(async(q,r)=>{const a=await db.get('SELECT * FROM attempts WHERE share=? AND submitted IS NOT NULL',[String(q.params.token||'')]);
+ if(!a)return r.status(404).render('msg',{h:'Card not found',p:'This score card link is not valid.'});
+ const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const qs=await db.all('SELECT marks FROM questions WHERE test_id=?',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
+ const det=JSON.parse(a.detail||'[]');const T={correct:0,wrong:0,skipped:0};det.forEach(d=>{T[d.st]=(T[d.st]||0)+1});const att=T.correct+T.wrong;
+ r.render('card',{t,total,a,T,acc:att?Math.round(T.correct*1000/att)/10:0,title:t.title+' score card | '+SITE,desc:'A HariPrep score card for '+t.title+'. No personal details.',canon:BASE+'/card/'+a.share})}));
 app.get('/admin/papers',need,adm,A(async(q,r)=>r.render('admin_papers',{title:'Paper library | '+SITE,desc:'',canon:BASE+'/admin/papers',flash:q.query.m||null,papers:await db.all('SELECT id,key,subject,exam_date,shift,nq,status,reason,test_id,uploads,created,updated FROM papers ORDER BY id DESC'),tests:await db.all('SELECT t.id,t.slug,t.title FROM tests t JOIN exams e ON e.id=t.exam_id WHERE e.slug=? ORDER BY t.id',['bihar-stet'])})));
 app.post('/admin/papers/:id/publish',need,adm,A(async(q,r)=>{const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.redirect('/admin/papers?m=Paper not found');const out=await papers.publishOne(db,p);const msg=out.state==='held'?'Still cannot publish: '+((out.reasons||[]).join('; ')):'Published.';return r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
 app.get('/admin',need,adm,A(async(q,r)=>r.render('admin',{exams:await db.all('SELECT * FROM exams'),tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})));
