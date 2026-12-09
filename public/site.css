@@ -196,7 +196,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  table{display:block;overflow-x:auto;max-width:100%;font-size:14px}
  td,th{padding:10px}
  th{white-space:nowrap}
- td:first-child{min-width:110px}
+ td:first-child{min-width:130px}
+ td:nth-child(n+2){white-space:nowrap}
  .scorecard{margin:18px auto;padding:26px 20px}
  .scorecard .big{font-size:46px}
  .stat b{font-size:23px}
