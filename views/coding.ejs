@@ -1,0 +1,51 @@
+<%- include('head') %>
+<style>
+.cd-p{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.cd-p textarea{width:100%;min-height:220px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid #cbd5e1;border-radius:8px;padding:10px;box-sizing:border-box;tab-size:4}
+.cd-p pre{background:#f1f5f9;padding:8px 10px;border-radius:6px;overflow:auto;margin:4px 0}
+.cd-b{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cd-out{white-space:pre-wrap;font-size:14px}
+.cd-ok{color:#15803d;font-weight:700}.cd-no{color:#b91c1c;font-weight:700}
+</style>
+<h1>TCS NQT Advanced Coding Practice</h1>
+<p>Write Python 3. Read input with <code>input()</code> and print the answer. Your code runs in your own browser (Python via Pyodide, loaded on first use, about 10 MB). Nothing is saved or sent to a server. The real NQT allows several languages and has 3 problems in 90 minutes. This is practice only and the problems are new, not real TCS questions.</p>
+<p id="cdst"><b>Loading Python...</b></p>
+<div id="cdlist"></div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const P=<%- JSON.stringify(probs).replace(/</g,'\\u003c') %>;
+const ST={1:'def main():\n    n = int(input())\n    # print the sum of digits of n\n    print(0)\n\nmain()\n',2:'def main():\n    n = int(input())\n    a = list(map(int, input().split()))\n    # print second largest distinct value, or -1\n    print(-1)\n\nmain()\n',3:'def main():\n    s = input().strip()\n    # print length of longest substring without repeating characters\n    print(0)\n\nmain()\n'};
+let py=null;
+const RUN=`
+import sys,io,builtins
+def __run(code,inp):
+    lines=iter(inp.split("\\n"))
+    out=io.StringIO();old=sys.stdout;sys.stdout=out
+    g={"__name__":"__main__","input":lambda *a:next(lines)}
+    try:
+        exec(compile(code,"solution","exec"),g)
+        err=""
+    except BaseException as e:
+        err=type(e).__name__+": "+str(e)
+    finally:
+        sys.stdout=old
+    return out.getvalue(),err
+`;
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+document.getElementById('cdlist').innerHTML=P.map(p=>'<div class="cd-p"><h2>'+p.id+'. '+esc(p.title)+' <small>('+p.level+')</small></h2><p>'+esc(p.statement)+'</p><p><b>Input:</b> '+esc(p.input_fmt)+'<br><b>Output:</b> '+esc(p.output_fmt)+'</p>'+p.sample.map((s,i)=>'<b>Sample '+(i+1)+'</b><pre>'+esc(s[0])+'</pre>Output<pre>'+esc(s[1])+'</pre>').join('')+'<textarea id="c'+p.id+'" spellcheck="false">'+esc(ST[p.id])+'</textarea><div class="cd-b"><button class="b" onclick="go('+p.id+',true)">Run samples</button><button class="b" onclick="go('+p.id+',false)">Submit (all tests)</button></div><div class="cd-out" id="o'+p.id+'"></div></div>').join('');
+loadPyodide().then(async x=>{py=x;await py.runPythonAsync(RUN);document.getElementById('cdst').innerHTML='<b>Python ready.</b>'}).catch(e=>{document.getElementById('cdst').textContent='Could not load Python in this browser. Check your connection and refresh.'});
+async function go(id,sampleOnly){
+ const o=document.getElementById('o'+id);if(!py){o.textContent='Python is still loading, wait a few seconds.';return}
+ const p=P.find(x=>x.id==id),code=document.getElementById('c'+id).value;
+ const tests=sampleOnly?p.sample:p.tests;let pass=0,h='';
+ const run=py.globals.get('__run');
+ tests.forEach((t,i)=>{let res;try{res=run(code,t[0]).toJs()}catch(e){res=['','Error: '+e]}
+  const got=res[0].replace(/\s+$/,''),ok=!res[1]&&got===t[1].trim();if(ok)pass++;
+  h+='Test '+(i+1)+(sampleOnly?'':' (hidden)')+': '+(ok?'<span class="cd-ok">Passed</span>':'<span class="cd-no">Failed</span>');
+  if(!ok&&sampleOnly)h+=' expected <code>'+esc(t[1])+'</code>, got <code>'+esc(got)+'</code>'+(res[1]?' | '+esc(res[1]):'');
+  else if(!ok&&res[1])h+=' | '+esc(res[1]);
+  h+='<br>'});
+ run.destroy();
+ o.innerHTML='<b>'+pass+' / '+tests.length+' passed</b><br>'+h}
+</script>
+<%- include('foot') %>
