@@ -45,6 +45,7 @@ module.exports=async db=>{
  await gatePapers(db);
  await stetPaper(db);
  await require("./bihar.js")(db);
+ await require("./tre.js")(db);
  const e=await db.get("SELECT id,pattern FROM exams WHERE slug='ibps-po'");if(!e)return;
  await db.run('UPDATE exams SET links=? WHERE id=?',[JSON.stringify(LINKS),e.id]);
  if(!/Mains \(full-length/.test(e.pattern||''))await db.run('UPDATE exams SET pattern=? WHERE id=?',[(e.pattern||'')+MAINS,e.id]);
