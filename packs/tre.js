@@ -1,4 +1,4 @@
-const TVER='t1';
+const TVER='t2';
 const LINKS=[{o:0,t:'BPSC official site',u:'https://bpsc.bihar.gov.in/'},{o:0,t:'BPSC TRE 4.0 exam pattern: 150 questions, 150 marks, 2h30m, 1/3 negative marking (SkillUp Bihar)',u:'https://www.skillupbihar.in/syllabus/bpsc-tre-4-teacher-syllabus-exam-pattern-2026'},{o:0,t:'BPSC TRE 4.0 notice, Advertisement 15/2026 (ShikshaSphere)',u:'https://www.shikshasphere.com/exams/notifications/bpsc-tre-important-notice-advertisement-no-15-2026-school-teacher-recruitment-examination'},{o:0,t:'BPSC TRE 3.0 Computer Science final answer key, 22 July 2024 (BPSC, PDF)',u:'https://img.freejobalert.com/uploads/2024/10/Written-Objective-Re-Exam-Final-Answer-Key-Computer-Science-BPSC-School-Teacher-Class-11-12-Posts.pdf'},{o:0,t:'TRE 3.0 Computer Science topic weightage analysis (SarkariManzil)',u:'https://sarkarimanzil.com/bpsc-tre/computer-science-pyq/'}];
 module.exports=async db=>{
  let qs;try{qs=require('./bpsc-tre4-cs.json')}catch(x){return}
@@ -11,6 +11,16 @@ module.exports=async db=>{
  let e=await db.get("SELECT id FROM exams WHERE slug='bpsc-tre-4-computer-science'");
  if(!e){await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',['bpsc-tre-4-computer-science','BPSC TRE 4.0 Computer Science','ssc',desc,pat,syl,elig,faqs]);e=await db.get("SELECT id FROM exams WHERE slug='bpsc-tre-4-computer-science'")}
  await db.run('UPDATE exams SET links=?,faqs=?,pattern=?,syllabus=? WHERE id=?',[JSON.stringify(LINKS),faqs,pat,syl,e.id]);
+
+ let pq;try{pq=require('./bpsc-tre3-cs-pyq.json')}catch(x){pq=null}
+ if(pq&&pq.length===78&&pq.every(q=>q.options.length===5)){
+  const ps='bpsc-tre-3-computer-science-pyq-22-jul-2024-set-e',pt='BPSC TRE 3.0 Computer Science PYQ, 22 Jul 2024, Set E (Part III, 78 Qs)';
+  const x2=await db.get('SELECT id,ver FROM tests WHERE slug=?',[ps]);
+  if(!x2||x2.ver!==TVER){let id2;
+   if(x2){await db.run('DELETE FROM questions WHERE test_id=?',[x2.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[TVER,pt,x2.id]);id2=x2.id}
+   else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,ps,pt,80,null,TVER]);id2=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[ps])).id}
+   for(const q of pq)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[id2,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),1,0,'Official BPSC final answer key (Set E), original question no. '+q.qno+'.']);
+   console.log('tre pyq added')}}
  const slug='bpsc-tre-4-computer-science-part-3-mock-1',title='BPSC TRE 4.0 Computer Science Part III Mock 1 (80 Qs)';
  const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[slug]);if(ex&&ex.ver===TVER)return;
  let tid;
