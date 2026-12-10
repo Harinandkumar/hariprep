@@ -230,6 +230,20 @@ app.get('/admin',need,adm,A(async(q,r)=>{
  const st={users:await one('SELECT count(*) c FROM users'),active7:await one('SELECT count(DISTINCT user_id) c FROM attempts WHERE submitted IS NOT NULL AND submitted>?',[Date.now()-7*864e5]),
   attempts:await one('SELECT count(*) c FROM attempts WHERE submitted IS NOT NULL'),papers:await one('SELECT count(*) c FROM papers'),pending:await one("SELECT count(*) c FROM mock_requests WHERE status='pending'"),reqs:await one('SELECT count(*) c FROM mock_requests')};
  r.render('admin',{exams:await db.all('SELECT * FROM exams'),st,tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT count(*) FROM attempts WHERE test_id=t.id AND submitted IS NOT NULL) att FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})}));
+app.get('/admin/audit/attempts',need,adm,A(async(q,r)=>{
+ const T0=Date.parse('2026-12-10T09:59:16Z'), T1=Date.parse('2026-12-10T10:01:30Z');
+ const tests=await db.all("SELECT t.id,t.slug,t.title FROM tests t JOIN papers p ON p.test_id=t.id AND p.status='published' GROUP BY t.id,t.slug,t.title ORDER BY t.title");
+ const rows=[];let total=0;
+ for(const t of tests){
+  const one=async(sql,args)=>{const x=await db.get(sql,args);return x?N(Object.values(x)[0]):0};
+  const pre=await one('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted<?',[t.id,T0]);
+  const mid=await one('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted>=? AND submitted<?',[t.id,T0,T1]);
+  const post=await one('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted>=?',[t.id,T1]);
+  const preNonAdmin=await one("SELECT count(*) c FROM attempts a JOIN users u ON u.id=a.user_id WHERE a.test_id=? AND a.submitted IS NOT NULL AND a.submitted<? AND u.role<>'admin'",[t.id,T0]);
+  const preUsers=await one('SELECT count(DISTINCT user_id) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted<?',[t.id,T0]);
+  total+=pre+mid+post;
+  rows.push({title:t.title,pre:pre,mid:mid,post:post,preNonAdmin:preNonAdmin,preUsers:preUsers})}
+ r.render('admin_audit',{rows:rows,total:total,fixPush:'10 Dec 2026, 3:29 pm IST',fixLive:'10 Dec 2026, 3:31 pm IST',title:'Answer-key audit',desc:'',canon:BASE+'/admin',noindex:true,flash:null})}));
 app.get('/admin/users',need,adm,A(async(q,r)=>{const rows=await db.all("SELECT u.id,u.name,u.email,u.role,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id) att,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id AND a.submitted IS NOT NULL) done,(SELECT max(CASE WHEN a.submitted IS NOT NULL THEN a.submitted ELSE a.started END) FROM attempts a WHERE a.user_id=u.id) last,(SELECT count(*) FROM mock_requests m WHERE m.user_id=u.id) reqs FROM users u");
  rows.sort((x,y)=>((y.last||0)-(x.last||0))||(x.id-y.id));
  const st={users:rows.length,active7:rows.filter(x=>x.last&&N(x.last)>Date.now()-7*864e5).length,withAttempts:rows.filter(x=>N(x.done)>0).length};
