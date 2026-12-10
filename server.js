@@ -240,9 +240,10 @@ app.get('/admin/audit/attempts',need,adm,A(async(q,r)=>{
   const mid=await one('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted>=? AND submitted<?',[t.id,T0,T1]);
   const post=await one('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted>=?',[t.id,T1]);
   const preNonAdmin=await one("SELECT count(*) c FROM attempts a JOIN users u ON u.id=a.user_id WHERE a.test_id=? AND a.submitted IS NOT NULL AND a.submitted<? AND u.role<>'admin'",[t.id,T0]);
+  const preNonAdminUsers=await one("SELECT count(DISTINCT a.user_id) c FROM attempts a JOIN users u ON u.id=a.user_id WHERE a.test_id=? AND a.submitted IS NOT NULL AND a.submitted<? AND u.role<>'admin'",[t.id,T0]);
   const preUsers=await one('SELECT count(DISTINCT user_id) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND submitted<?',[t.id,T0]);
   total+=pre+mid+post;
-  rows.push({title:t.title,pre:pre,mid:mid,post:post,preNonAdmin:preNonAdmin,preUsers:preUsers})}
+  rows.push({title:t.title,pre:pre,mid:mid,post:post,preNonAdmin:preNonAdmin,preNonAdminUsers:preNonAdminUsers,preUsers:preUsers})}
  r.render('admin_audit',{rows:rows,total:total,fixPush:'10 Dec 2026, 3:29 pm IST',fixLive:'10 Dec 2026, 3:31 pm IST',title:'Answer-key audit',desc:'',canon:BASE+'/admin',noindex:true,flash:null})}));
 app.get('/admin/users',need,adm,A(async(q,r)=>{const rows=await db.all("SELECT u.id,u.name,u.email,u.role,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id) att,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id AND a.submitted IS NOT NULL) done,(SELECT max(CASE WHEN a.submitted IS NOT NULL THEN a.submitted ELSE a.started END) FROM attempts a WHERE a.user_id=u.id) last,(SELECT count(*) FROM mock_requests m WHERE m.user_id=u.id) reqs FROM users u");
  rows.sort((x,y)=>((y.last||0)-(x.last||0))||(x.id-y.id));

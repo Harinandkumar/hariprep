@@ -4,9 +4,9 @@
 <p>Read-only. Attempts on the three mocks imported from answer keys, split at the deploy that realigned the keys (commit 2ef4a07).</p>
 <p>Fix pushed <%= fixPush %>, new code live by <%= fixLive %>. Attempts submitted in between are marked "during deploy" because either build could have scored them.</p>
 <table>
-<tr><th>Mock</th><th>Before fix</th><th>During deploy</th><th>After fix</th><th>Non-admin accounts before fix</th><th>Distinct accounts before fix</th></tr>
+<tr><th>Mock</th><th>Before fix</th><th>During deploy</th><th>After fix</th><th>Before fix: attempts by non-admin accounts</th><th>Before fix: non-admin accounts</th><th>Before fix: all accounts</th></tr>
 <% rows.forEach(function(x){ %>
-<tr><td><%= x.title %></td><td><%= x.pre %></td><td><%= x.mid %></td><td><%= x.post %></td><td><%= x.preNonAdmin %></td><td><%= x.preUsers %></td></tr>
+<tr><td><%= x.title %></td><td><%= x.pre %></td><td><%= x.mid %></td><td><%= x.post %></td><td><%= x.preNonAdmin %></td><td><%= x.preNonAdminUsers %></td><td><%= x.preUsers %></td></tr>
 <% }) %>
 </table>
 <p>Total attempts submitted on these mocks: <b><%= total %></b>.</p>
