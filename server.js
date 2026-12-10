@@ -76,7 +76,7 @@ app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{
  if(res.error)return r.status(400).json({error:res.message});
  const km=res.keyMatch;
  let lib={state:'none'};try{lib=await papers.save(db,res.rows,res.subject)}catch(e){console.error('papers: save failed',e&&e.message)}
- const payload={ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared),library:lib.state,paper:lib.label||'',mockSlug:lib.slug||''};
+ const payload={ok:1,subject:res.subject,max:res.max,correct:res.correct,wrong:res.wrong,unattempted:res.unattempted,percent:res.percent,rows:res.rows,samePaper:!!(km&&km.compared>=100&&km.agree===km.compared),library:lib.state,paper:lib.label||'',mockSlug:lib.slug||'',reasons:lib.reasons||[]};
  const body=JSON.stringify(payload);
  if(body.length>20000&&/\bgzip\b/.test(q.get('accept-encoding')||'')){
   const buf=require('zlib').gzipSync(Buffer.from(body));
@@ -201,6 +201,28 @@ app.get('/card/:token',A(async(q,r)=>{const a=await db.get('SELECT * FROM attemp
  const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const qs=await db.all('SELECT marks FROM questions WHERE test_id=?',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
  const det=JSON.parse(a.detail||'[]');const T={correct:0,wrong:0,skipped:0};det.forEach(d=>{T[d.st]=(T[d.st]||0)+1});const att=T.correct+T.wrong;
  r.render('card',{t,total,a,T,acc:att?Math.round(T.correct*1000/att)/10:0,title:t.title+' score card | '+SITE,desc:'A HariPrep score card for '+t.title+'. No personal details.',canon:BASE+'/card/'+a.share})}));
+app.get('/admin/papers/:id',need,adm,A(async(q,r)=>{
+ const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
+ let list=[];try{list=JSON.parse(p.questions||'[]')}catch(e){}
+ const chk=papers.check(list);const bad=new Set();
+ chk.reasons.forEach(function(x){const m=/^Q(\d+)/.exec(x);if(m)bad.add(Number(m[1]))});
+ const qs=list.filter(function(x){return bad.has(x.n)});
+ r.render('admin_paper',{p,qs,chk,total:list.length,title:'Paper #'+p.id+' | '+SITE,desc:'',canon:BASE+'/admin/papers',noindex:true,flash:q.query.m||null})}));
+app.post('/admin/papers/:id/fix',need,adm,A(async(q,r)=>{
+ const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.redirect('/admin/papers?m=Paper not found');
+ let list=[];try{list=JSON.parse(p.questions||'[]')}catch(e){}
+ const n=N(q.body.qn);const item=list.filter(function(x){return x.n===n})[0];
+ if(item){
+  const o=[q.body.o1,q.body.o2,q.body.o3,q.body.o4].map(function(x){return String(x||'').replace(/\s+/g,' ').trim()});
+  const c=N(q.body.correct);
+  item.o=o;if(c>=1&&c<=4)item.correct=c;
+  if(q.body.qtext)item.q=String(q.body.qtext).replace(/\s+/g,' ').trim();
+  await db.run('UPDATE papers SET questions=?,nq=?,updated=? WHERE id=?',[JSON.stringify(list),list.length,Date.now(),p.id])}
+ const chk=papers.check(list);
+ if(!chk.ok)return r.redirect('/admin/papers/'+p.id+'?m='+encodeURIComponent('Still not publishable: '+chk.reasons.slice(0,4).join('; ')));
+ const out=await papers.publishOne(db,Object.assign({},p,{questions:JSON.stringify(list)}));
+ const msg=out.state==='held'?'Still cannot publish: '+((out.reasons||[]).join('; ')):'Published as a mock.';
+ r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
 app.get('/admin/papers',need,adm,A(async(q,r)=>r.render('admin_papers',{title:'Paper library | '+SITE,desc:'',canon:BASE+'/admin/papers',flash:q.query.m||null,papers:await db.all('SELECT id,key,subject,exam_date,shift,nq,status,reason,test_id,uploads,created,updated FROM papers ORDER BY id DESC'),tests:await db.all('SELECT t.id,t.slug,t.title FROM tests t JOIN exams e ON e.id=t.exam_id WHERE e.slug=? ORDER BY t.id',['bihar-stet'])})));
 app.post('/admin/papers/:id/publish',need,adm,A(async(q,r)=>{const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.redirect('/admin/papers?m=Paper not found');const out=await papers.publishOne(db,p);const msg=out.state==='held'?'Still cannot publish: '+((out.reasons||[]).join('; ')):'Published.';return r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
 app.get('/admin',need,adm,A(async(q,r)=>{

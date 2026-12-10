@@ -1,0 +1,35 @@
+<%- include('head') %><h1>Paper #<%= p.id %></h1><p><a href="/admin/papers">Back to paper library</a></p>
+<% if(flash){ %><p class="flash"><%= flash %></p><% } %>
+<div class="stats">
+ <div class="stat"><span>Questions read</span><b><%= total %></b></div>
+ <div class="stat"><span>Status</span><b><%= p.status %></b></div>
+ <div class="stat"><span>Uploads</span><b><%= p.uploads %></b></div>
+</div>
+<p><b><%= p.subject %></b> · date <%= p.exam_date||'-' %> · shift <%= p.shift||'-' %></p>
+<% if(chk.ok){ %>
+ <p>Every question passes the checks. <a class="btn" href="/admin/papers">Publish from the library</a></p>
+<% }else{ %>
+ <p>This paper is not published yet. Fix the questions below, then save; it becomes a mock as soon as every question passes.</p>
+ <ul><% chk.reasons.forEach(function(x){ %><li><%= x %></li><% }) %></ul>
+ <% qs.forEach(function(x){ %>
+ <div class="panel">
+  <h3>Q<%= x.n %></h3>
+  <form method="post" action="/admin/papers/<%= p.id %>/fix">
+   <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="qn" value="<%= x.n %>">
+   <label>Question text<textarea name="qtext" rows="2"><%= x.q %></textarea></label>
+   <div class="two">
+    <label>(A)<input name="o1" value="<%= (x.o&&x.o[0])||'' %>"></label>
+    <label>(B)<input name="o2" value="<%= (x.o&&x.o[1])||'' %>"></label>
+    <label>(C)<input name="o3" value="<%= (x.o&&x.o[2])||'' %>"></label>
+    <label>(D)<input name="o4" value="<%= (x.o&&x.o[3])||'' %>"></label>
+   </div>
+   <label>Correct option on the sheet
+    <select name="correct"><option value="1"<%= x.correct==1?' selected':'' %>>A</option><option value="2"<%= x.correct==2?' selected':'' %>>B</option><option value="3"<%= x.correct==3?' selected':'' %>>C</option><option value="4"<%= x.correct==4?' selected':'' %>>D</option></select>
+   </label>
+   <p><small>Copy the text from the sheet exactly. Nothing is published until every question has four options and a correct answer.</small></p>
+   <button class="btn" type="submit">Save and publish</button>
+  </form>
+ </div>
+ <% }) %>
+<% } %>
+<%- include('foot') %>

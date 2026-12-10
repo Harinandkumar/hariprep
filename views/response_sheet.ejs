@@ -184,7 +184,7 @@
         el('rssubject').textContent=j.subject?('Paper on the sheet: '+j.subject):'';
         var n='Scored against the correct answers printed on your own response sheet, so this works for any shift.';
         if(j.library==='added'||j.library==='known'){n+=' This shift\'s paper'+(j.paper?' ('+esc(j.paper)+')':'')+' '+(j.library==='added'?'is now':'is already')+' in our mock library'+(j.mockSlug?': <a href="/mock/'+encodeURIComponent(j.mockSlug)+'">practise it here</a>':'')+'.'}
-        else if(j.library==='held'){n+=' We have saved this shift\'s paper for review; it becomes a mock once an admin checks it.'}
+        else if(j.library==='held'){n+=' We have saved this shift\'s paper for review; it becomes a mock once an admin checks it.'+(j.reasons&&j.reasons.length?' Reason: '+esc(j.reasons[0])+'.':'')}
         if(j.samePaper&&j.library!=='added'&&j.library!=='known')n+=' This sheet is the same paper as our <a href="/mock/bihar-stet-2026-cs-paper-2-7-nov-2026">Bihar STET 2026 CS Paper 2 mock</a>, so you can practise it here.';
         if(j.unattempted===0)n+=' You answered every question.';
         el('rsnote').innerHTML=n;
