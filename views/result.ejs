@@ -1,4 +1,34 @@
-<%- include('head') %><style>@media print{header,footer,.noprint{display:none!important}.card{break-inside:avoid;page-break-inside:avoid}}</style>
+<%- include('head') %><style>
+/* answer review cards (result page only) */
+.rv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 16px;margin:12px 0;box-shadow:var(--sh1)}
+.rv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rv-n{font-weight:800;font-size:12.5px;letter-spacing:.03em;color:var(--brand);background:var(--brand-50);border:1px solid var(--brand-100);padding:3px 10px;border-radius:var(--pill)}
+.rv-meta{color:var(--mut);font-size:13px}
+.rv-time{margin-left:auto;color:var(--mut2);font-size:12.5px;white-space:nowrap}
+.rv-chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:var(--pill);border:1px solid var(--line);background:#f8fafc;color:var(--mut);white-space:nowrap}
+.rv-chip.c{background:var(--ok-50);border-color:#bbf7d0;color:#15803d}
+.rv-chip.w{background:var(--bad-50);border-color:#fecaca;color:#b91c1c}
+.rv-q{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 12px;line-height:1.5;letter-spacing:-.005em}
+.rv-opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fcfdff;font-size:15px;color:var(--ink2);line-height:1.45}
+.rv-l{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#eef2f7;color:var(--mut);font-size:12px;font-weight:800}
+.rv-t{flex:1;min-width:0}
+.rv-tag{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:var(--pill);white-space:nowrap}
+.rv-opt.ok{background:var(--ok-50);border-color:#bbf7d0}
+.rv-opt.ok .rv-l{background:var(--ok);color:#fff}
+.rv-opt.ok .rv-tag{background:var(--ok);color:#fff}
+.rv-opt.no{background:var(--bad-50);border-color:#fecaca}
+.rv-opt.no .rv-l{background:var(--bad);color:#fff}
+.rv-opt.no .rv-tag{background:var(--bad);color:#fff}
+.rv-tag.mine{background:var(--brand-50);color:var(--brand);border:1px solid var(--brand-100)}
+.rv-ans{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rv-line{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:14.5px;color:var(--ink2)}
+.rv-line b{color:var(--mut);font-weight:700;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase}
+.rv-line .v{font-weight:600;color:var(--ink)}
+.rv-img{overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;margin:0 0 12px}
+@media(max-width:640px){.rv{padding:14px;border-radius:14px}.rv-q{font-size:15px}.rv-time{display:none}.rv-opt{font-size:14.5px;padding:9px 10px}.rv-meta{font-size:12.5px}}
+@media print{header,footer,.noprint{display:none!important}.rv,.card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}.rv-tag{background:none!important;color:#000!important;border:1px solid #999!important}.rv-opt.ok{background:#f2fbf4!important}.rv-opt.no{background:#fdf3f3!important}}
+</style>
 <% const T={correct:0,wrong:0,skipped:0,unknown:0}; det.forEach(d=>{T[d.st]=(T[d.st]||0)+1}); const att=T.correct+T.wrong; const acc=att?Math.round(T.correct*1000/att)/10:0; %>
 <h1><%= L.res_h %>: <%= t.title %></h1>
 <div class="stats">
@@ -27,8 +57,30 @@
  <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false"><%= L.res_wrong %> <%= T.wrong %></button>
  <button class="rs-chip" type="button" data-f="skipped" aria-pressed="false"><%= L.res_skipped %> <%= T.skipped %></button>
  <button class="rs-chip" type="button" data-f="correct" aria-pressed="false"><%= L.res_correct %> <%= T.correct %></button>
-</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" style="vertical-align:middle;'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OH=(o,n)=>'('+'ABCDEF'[n]+')'+(o?' '+(IM(o,1)||E(o)):''); %><% qs.forEach((x,i)=>{ const d=det[i]; const opts=JSON.parse(x.options); const key=JSON.parse(x.answer); const g=ans[x.id]; %><div class="card" data-st="<%= d.st %>" style="margin:10px 0"><b>Q<%= i+1 %> (<%= x.type %>, <%= d.section %>)</b><% if(times&&times[x.id]){ %><small style="float:right;color:#888;font-weight:400">&#9201; <%= times[x.id]>=60000?Math.floor(times[x.id]/60000)+'m '+Math.round(times[x.id]%60000/1000)+'s':Math.round(times[x.id]/1000)+' '+L.res_sec_s %></small><% } %> <span class="<%= d.st=='correct'?'ok':d.st=='wrong'?'bad':'' %>"><%= L['res_'+d.st+'_s']||d.st %> (<%= Math.round(d.m*100)/100 %>)</span><% const im=IM(x.text); %><% if(im){ %><p style="overflow-x:auto;border:1px solid #cfd6df;padding:6px;background:#fff"><%- im %></p><% }else{ %><p><%= x.text %></p><% } %>
-<% if(x.type=='CODE'){ let tn=1;try{tn=opts.tests.length}catch(e){} %><small><% if(d.st=='skipped'){ %><%= L.res_notatt %><% }else{ %><%= L._fmt('res_hidden',{p:(g&&g.p?Math.min(tn,Math.max(0,Math.floor(Number(g.p)||0))):0),n:tn}) %><% } %></small><% }else{ %><small><%= L.res_your %>: <%- g===undefined||g===null||g===''?'-':(x.type=='NAT'?E(g):[].concat(g).map(n=>OH(opts[n],n)).join(' ')) %><br><%= L.res_correct_a %>: <%- x.type=='NAT'?(Array.isArray(key)?(key[0]===key[1]?key[0]:key[0]+' to '+key[1]):key):[].concat(key).map(n=>OH(opts[n],n)).join(' ') %></small><% } %></div><% }) %><script>(function(){var f='all',cards=[].slice.call(document.querySelectorAll('div.card[data-st]')),btns=[].slice.call(document.querySelectorAll('#rf .rs-chip'));
+</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" style="'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OT=o=>IM(o,1)||E(o||''); const CH={correct:'c',wrong:'w'}; %>
+<% qs.forEach(function(x,i){ const d=det[i]; const opts=JSON.parse(x.options); const key=JSON.parse(x.answer); const g=ans[x.id];
+ const picked=(g===undefined||g===null||g===''||(Array.isArray(g)&&!g.length))?[]:[].concat(g).map(Number);
+ const keyArr=[].concat(key).map(Number); const tim=times&&times[x.id]; %>
+<div class="rv" data-st="<%= d.st %>">
+ <div class="rv-head">
+  <span class="rv-n">Q<%= i+1 %></span>
+  <span class="rv-meta"><%= x.type %> &middot; <%= E(d.section) %></span>
+  <span class="rv-chip <%= CH[d.st]||'' %>"><%= L['res_'+d.st]||d.st %> &middot; <%= Math.round(d.m*100)/100 %></span>
+  <% if(tim){ %><span class="rv-time">&#9201; <%= tim>=60000?Math.floor(tim/60000)+'m '+Math.round(tim%60000/1000)+'s':Math.round(tim/1000)+' '+L.res_sec_s %></span><% } %>
+ </div>
+ <% const im=IM(x.text); %><% if(im){ %><p class="rv-img"><%- im %></p><% }else{ %><p class="rv-q"><%= x.text %></p><% } %>
+ <% if(x.type=='CODE'){ let tn=1;try{tn=opts.tests.length}catch(e){} %>
+  <div class="rv-ans"><div class="rv-line"><b><%= L.res_your %></b><span class="v"><% if(d.st=='skipped'){ %><%= L.res_notatt %><% }else{ %><%= L._fmt('res_hidden',{p:(g&&g.p?Math.min(tn,Math.max(0,Math.floor(Number(g.p)||0))):0),n:tn}) %><% } %></span></div></div>
+ <% } else if(x.type=='NAT'){ %>
+  <div class="rv-ans">
+   <div class="rv-line"><b><%= L.res_your %></b><span class="v"><%= picked.length?E(String(g)):L.res_notatt %></span></div>
+   <div class="rv-line"><b><%= L.res_correct_a %></b><span class="v"><%= Array.isArray(key)?(key[0]===key[1]?key[0]:key[0]+' to '+key[1]):key %></span></div>
+  </div>
+ <% } else { %>
+  <ul class="rv-opts"><% opts.forEach(function(o,n){ const isKey=keyArr.indexOf(n)>=0, isPick=picked.indexOf(n)>=0; %><li class="rv-opt<%= isKey?' ok':(isPick?' no':'') %>"><span class="rv-l"><%= 'ABCDEF'[n] %></span><span class="rv-t"><%- OT(o) %></span><% if(isKey){ %><span class="rv-tag"><%= L.res_correct_a %></span><% } %><% if(isPick&&!isKey){ %><span class="rv-tag"><%= L.res_your %></span><% } %><% if(isKey&&isPick){ %><span class="rv-tag mine"><%= L.res_your %></span><% } %></li><% }) %></ul>
+ <% } %>
+</div><% }) %>
+<script>(function(){var f='all',cards=[].slice.call(document.querySelectorAll('.rv[data-st]')),btns=[].slice.call(document.querySelectorAll('#rf .rs-chip'));
 function draw(){cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-st')===f)?'':'none'})}
 btns.forEach(function(b){b.onclick=function(){f=b.getAttribute('data-f');btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()}});
 var w=cards.filter(function(c){return c.getAttribute('data-st')==='wrong'}).length;if(w)document.querySelector('#rf [data-f="wrong"]').click();
