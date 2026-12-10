@@ -263,4 +263,4 @@ app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:tr(q,'pg_500_
 async function ensureAdmin(){const e=(process.env.ADMIN_EMAIL||'').toLowerCase().trim(),p=process.env.ADMIN_PASSWORD;if(!e||!p)return console.log('No ADMIN_EMAIL/ADMIN_PASSWORD set: no admin account provisioned');
  if(p.length<8)throw new Error('ADMIN_PASSWORD must be at least 8 characters');const u=await db.get('SELECT id FROM users WHERE email=?',[e]);
  if(u)await db.run("UPDATE users SET role='admin',hash=? WHERE id=?",[bcrypt.hashSync(p,10),u.id]);else await db.run("INSERT INTO users(name,email,hash,role) VALUES(?,?,?,'admin')",['Admin',e,bcrypt.hashSync(p,10)])}
-(async()=>{await db.init();await seed();await require('./packs')(db);await ensureAdmin();app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')))})();
+(async()=>{await db.init();await seed();await require('./packs')(db);await ensureAdmin();try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')))})();
