@@ -154,6 +154,15 @@ app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
   acc:(corr+wrong)?Math.round(corr/(corr+wrong)*1000)/10:null,corr,wrong,skip,mins:Math.round(timed/60)};
  const secs=Object.keys(secAgg).filter(k=>secAgg[k].correct+secAgg[k].wrong>0).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
  r.render('dashboard',{a,reqs,stats,secs,title:'My Dashboard'})}));
+// leaderboard for one mock
+app.get('/mock/:slug/leaderboard',A(async(q,r)=>{
+ const t=await db.get('SELECT t.*,e.name en FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);
+ if(!t)return r.sendStatus(404);
+ const mx=(await db.get('SELECT COALESCE(SUM(marks),0) m FROM questions WHERE test_id=?',[t.id])).m||0;
+ const board=await db.all("SELECT user_id,score,ms,name,rn FROM (SELECT a.user_id,a.score,(a.submitted-a.started) ms,u.name,ROW_NUMBER() OVER (PARTITION BY a.user_id ORDER BY a.score DESC,(a.submitted-a.started) ASC) rn FROM attempts a JOIN users u ON u.id=a.user_id WHERE a.test_id=? AND a.submitted IS NOT NULL AND COALESCE(u.role,'student')<>'admin' AND u.email NOT LIKE '%@test.local' AND u.email NOT LIKE '%@example.com' AND u.email NOT LIKE '%@test.invalid') z WHERE rn=1 ORDER BY score DESC,ms ASC LIMIT 100",[t.id]);
+ const me=q.session.user?q.session.user.id:null;
+ const myRow=me?board.find(x=>x.user_id===me):null;
+ r.render('leaderboard',{t,mx,board,me,myRow,title:'Leaderboard: '+t.title,desc:'Top scores on '+t.title+' on HariPrep, best attempt per candidate, score first then time.',canon:BASE+'/mock/'+t.slug+'/leaderboard'})}));
 // attempts
 app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE slug=?',[q.params.slug]);if(!t)return r.sendStatus(404);
  let a=await db.get('SELECT * FROM attempts WHERE user_id=? AND test_id=? AND submitted IS NULL',[q.session.user.id,t.id]);

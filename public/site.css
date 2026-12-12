@@ -55,7 +55,7 @@ button.lnk{background:none;border:0;font:inherit;cursor:pointer}
 .btn.ghost:hover{background:#fafbfd;border-color:#cfd6e2}
 .btn.quiet{background:var(--brand-50);color:var(--brand)!important;border-color:var(--brand-100);box-shadow:none}
 .btn.quiet:hover{background:var(--brand-100)}
-.btn.sm{padding:9px 14px;font-size:14px}
+.btn.sm{padding:9px 14px;font-size:14px;white-space:nowrap}
 
 /* hero */
 .hero{position:relative;overflow:hidden;margin:22px 0 8px;padding:44px 40px;border-radius:20px;background:var(--navy);color:#fff;box-shadow:var(--sh3)}

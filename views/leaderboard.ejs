@@ -1,0 +1,25 @@
+<%- include('head') %>
+<div class="w">
+<h1>Leaderboard</h1>
+<p class="lead"><a href="/mock/<%= t.slug %>"><%= t.title %></a> &middot; <%= t.en %></p>
+<p>Best attempt per candidate. Score first, then the faster attempt. Practice accounts are left out.</p>
+<% if(myRow){ %><p><b>Your best: <%= myRow.score %>/<%= mx %>, rank <%= board.indexOf(myRow)+1 %>.</b> <a href="/mock/<%= t.slug %>/start">Try again</a></p><% } %>
+<% if(!board.length){ %>
+ <p>No scored attempts on this mock yet. <a href="/mock/<%= t.slug %>/start">Be the first to attempt it</a>.</p>
+<% }else{ %>
+<table class="lb">
+ <tr><th>#</th><th>Candidate</th><th>Score</th><th>Time</th></tr>
+ <% board.forEach(function(x,i){ var mm=Math.floor(x.ms/60000), ss=Math.floor(x.ms/1000)%60; %>
+ <tr class="<%= me&&x.user_id===me?'me':'' %>">
+  <td><%= i+1 %></td>
+  <td><%= (x.name||'Candidate').split(' ')[0] %><%= me&&x.user_id===me?' (you)':'' %></td>
+  <td><b><%= x.score %></b> / <%= mx %></td>
+  <td><%= mm %>m <%= ss %>s</td>
+ </tr>
+ <% }) %>
+</table>
+<p class="muted">Only the first name is shown. Up to the top 100.</p>
+<% } %>
+<p><a class="btn" href="/mock/<%= t.slug %>/start">Attempt this mock</a></p>
+</div>
+<%- include('foot') %>

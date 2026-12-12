@@ -8,6 +8,8 @@
 .calc{margin-left:auto;margin-bottom:4px;padding:4px 10px}.keys{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:10px}.keys .b{padding:8px 0;text-align:center}.sum{padding:6px 10px;font-size:12px;background:#fff;border-bottom:1px solid #b8c4d6}.tab.act{background:var(--accent);color:#fff}
 .main{flex:1;display:flex;min-height:0}
 .left{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid #b8c4d6}
+.rqf{background:none;border:1px solid currentColor;border-radius:999px;font:inherit;font-size:11px;font-weight:700;padding:3px 10px;cursor:pointer;opacity:.75;line-height:1.2}
+.rqf:hover{opacity:1}
 .qhead{padding:8px 14px;border-bottom:1px solid #ccc;display:flex;justify-content:space-between;font-weight:bold}
 .marks{font-weight:normal;font-size:13px}.marks .p{color:#0a7a2f}.marks .n{color:#c0392b}
 .qbody{flex:1;overflow:auto;padding:16px 20px;line-height:1.55}
@@ -126,7 +128,7 @@ body{height:100vh;height:100dvh}
   </div>
   <div class="sum" id="sum"></div><div class="sect" id="sn">Section: General Aptitude</div>
   <div class="pal" id="pal"></div>
-  <div class="rb"><button class="b hq" onclick="reportQ()">Report question</button><button class="b hq" onclick="gm('q')">Question Paper</button><button class="b hq" onclick="gm('i')">Instructions</button><button class="b sub" onclick="submitAsk()">Submit</button></div>
+  <div class="rb"><button class="b hq" onclick="gm('q')">Question Paper</button><button class="b hq" onclick="gm('i')">Instructions</button><button class="b sub" onclick="submitAsk()">Submit</button></div>
  </div>
 </div>
 <% if(t.ui_type=='gate'){ %><div class="gfoot">HariPrep mock test &nbsp;|&nbsp; Based on the GATE CBT layout</div><div id="gmod"><div class="gmb"><div class="gmh"><b id="gmt"></b><span onclick="gmx()" style="cursor:pointer">&#10005;</span></div><div id="gmc"></div></div></div><% } %>
