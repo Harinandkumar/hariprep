@@ -350,7 +350,7 @@ app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-s
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 // ---- current affairs ----
 const ca=require('./lib/current-affairs');
-const caPretty=(d,lang)=>new Date(d+'T00:00:00+05:30').toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const caPretty=(d,lang)=>{const [y,m,dd]=String(d).split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,dd));return dt.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
 function caPage(q,r,day){
  const lang=(r.locals&&r.locals.L&&r.locals.L._lang)||'en';
  const d=ca.load(day);
