@@ -18,7 +18,7 @@
 .related .card p{margin-bottom:8px}
 @media(max-width:640px){.ex-hero .meta span{font-size:12.5px;padding:5px 11px}}
 </style>
-<% const uniq=a=>[...new Set(a)].sort((x,y)=>x-y); const span=(a,suf)=>{const u=uniq(a);if(!u.length)return '-';return u.length===1?(u[0]+' '+suf):(u[0]+' to '+u[u.length-1]+' '+suf)};
+<% const uniq=a=>[...new Set(a)].sort((x,y)=>x-y); const span=(a,suf)=>{const u=uniq(a);if(!u.length)return '-';return u.length===1?(u[0]+' '+suf):(u[0]+'\u2013'+u[u.length-1]+' '+suf)};
  const nqs=tests.map(t=>Number(t.nq)||0), durs=tests.map(t=>Number(t.duration)||0).filter(Boolean), tms=tests.map(t=>Number(t.tm)||0).filter(Boolean);
  const totalQ=nqs.reduce((a,b)=>a+b,0), qrange=span(nqs,L.ex_f_q.toLowerCase()), qtime=span(durs,L.res_min), mrange=span(tms,L.ex_f_marks.toLowerCase()), hasPyq=tests.some(t=>t.pv==='pyq'); %>
 <p class="crumbs"><a href="/">Home</a> / <a href="/exams"><%= L.nav_exams %></a> / <%= e.name %></p>
