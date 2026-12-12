@@ -110,6 +110,12 @@ en: {
     {h:'Liability', p:'Use the site for practice. We are not responsible for exam outcomes, or for decisions taken from a practice score.'},
     {h:'Contact', p:'Questions about these terms go through the contact page.'}
   ],
+  ct_lead: 'Questions, a paper to add, or a request to delete your account: write to us.', ct_write: 'Email us at',
+  ct_note: 'We read every message. There is no phone line and no office visit.', ct_what_h: 'What to write about',
+  ct_what_1: 'A mock you want added, with the exam name and, if you have it, the paper PDF.',
+  ct_what_2: 'A mistake in a question, an option or an answer key, with the mock name and question number.',
+  ct_what_3: 'Deleting your account: write from the email you signed up with and ask us to delete it.',
+  prv_mail_note: 'To have your account and its attempts deleted, email', pg_contact_or: 'or use the contact page',
   pg_404_h: 'Page not found', pg_500_h: 'Something went wrong', pg_500_p: 'Please try again.',
 },
 hi: {
@@ -221,6 +227,12 @@ hi: {
     {h:'ज़िम्मेदारी', p:'साइट का इस्तेमाल अभ्यास के लिए करें। परीक्षा के नतीजे, या प्रैक्टिस स्कोर के आधार पर लिए गए फ़ैसलों की ज़िम्मेदारी हमारी नहीं है।'},
     {h:'संपर्क', p:'इन नियमों से जुड़े सवाल संपर्क पेज से भेजें।'}
   ],
+  ct_lead: 'सवाल, कोई पेपर जोड़ने का अनुरोध, या खाता हटाने की बात: हमें लिखें।', ct_write: 'हमें ईमेल करें',
+  ct_note: 'हर संदेश हम पढ़ते हैं। कोई फ़ोन लाइन या दफ़्तर जाने की ज़रूरत नहीं।', ct_what_h: 'किस बारे में लिखें',
+  ct_what_1: 'जो मॉक चाहिए, उसका नाम और हो तो पेपर की PDF के साथ।',
+  ct_what_2: 'किसी प्रश्न, विकल्प या उत्तर कुंजी में गलती, मॉक का नाम और प्रश्न संख्या के साथ।',
+  ct_what_3: 'खाता हटाना: उसी ईमेल से लिखें जिससे साइन अप किया था और हटाने को कहें।',
+  prv_mail_note: 'अपना खाता और उसके प्रयास हटवाने के लिए ईमेल करें', pg_contact_or: 'या संपर्क पेज इस्तेमाल करें',
   pg_404_h: 'पेज नहीं मिला', pg_500_h: 'कुछ गड़बड़ हो गई', pg_500_p: 'कृपया फिर कोशिश करें।',
 }
 };

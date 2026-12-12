@@ -1,0 +1,18 @@
+<%- include('head') %>
+<style>.contact .mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:700}</style>
+<p class="crumbs"><a href="/">Home</a> / <%= L.pg_contact_h %></p>
+<div class="pagehead"><h1><%= L.pg_contact_h %></h1><p class="lead"><%= L.ct_lead %></p></div>
+<div class="panel contact">
+ <p><%= L.ct_write %></p>
+ <p><a class="mail" href="mailto:<%= contact %>"><%= contact %></a></p>
+ <p class="muted" style="color:var(--mut);font-size:14px"><%= L.ct_note %></p>
+</div>
+<div class="panel">
+ <h2><%= L.ct_what_h %></h2>
+ <ul>
+  <li><%= L.ct_what_1 %></li>
+  <li><%= L.ct_what_2 %></li>
+  <li><%= L.ct_what_3 %></li>
+ </ul>
+</div>
+<%- include('foot') %>

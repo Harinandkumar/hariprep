@@ -4,6 +4,7 @@ const {L:langPack}=require('./i18n');
 const PROD=process.env.NODE_ENV==='production';
 const BASE=process.env.BASE_URL||(PROD?'https://hariprep.onrender.com':'http://localhost:'+(process.env.PORT||3000));
 const SITE=process.env.SITE_NAME||'HariPrep';
+const CONTACT=process.env.CONTACT_EMAIL||'harinandsingh57@gmail.com';
 const app=express();app.set('view engine','ejs');app.set('trust proxy',1);app.disable('x-powered-by');
 app.use((q,r,n)=>{r.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});if(PROD)r.set('Strict-Transport-Security','max-age=31536000');n()});
 app.use(express.urlencoded({extended:true,limit:'1mb'}));app.use(express.json({limit:'1mb'}));
@@ -13,6 +14,22 @@ class Store extends session.Store{constructor(){super()}
  destroy(sid,cb){db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}}
 const SECRET=process.env.SESSION_SECRET||(PROD?crypto.randomBytes(32).toString('hex'):'dev-secret');
 app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:false,cookie:{maxAge:7*864e5,httpOnly:true,sameSite:'lax',secure:PROD}}));
+const zlib=require('zlib');
+// Text responses over ~1 KB go out gzipped: an exam page drops from ~13 KB to ~4 KB on the
+// wire. Only res.send is wrapped, so express-session still saves the session on end.
+app.use((q,r,n)=>{if(!/\bgzip\b/.test(q.get('accept-encoding')||''))return n();
+ const send=r.send.bind(r);
+ r.send=function(body){
+  try{
+   if(!r.get('Content-Encoding')&&typeof body==='string'&&body.length>1024){
+    if(!r.get('Content-Type'))r.type('html');
+    const buf=zlib.gzipSync(Buffer.from(body));
+    r.set('Content-Encoding','gzip');r.set('Vary','Accept-Encoding');r.removeHeader('Content-Length');
+    return send(buf);
+   }
+  }catch(e){}
+  return send(body)};
+ n()});
 app.locals.ver=(process.env.RENDER_GIT_COMMIT||String(Date.now())).slice(0,10);app.use(express.static('public',{maxAge:PROD?'1d':0,setHeaders:(r,p)=>{if(/\.(css|js|html)$/.test(p)&&!p.includes('/gate/'))r.setHeader('Cache-Control','no-cache')}}));
 const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
 // CSRF
@@ -292,9 +309,9 @@ app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisal
 app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 app.get('/about',(q,r)=>r.render('msg',{h:tr(q,'pg_about_h'),p:tr(q,'pg_about_p')}));
-app.get('/contact',(q,r)=>r.render('msg',{h:tr(q,'pg_contact_h'),p:tr(q,'pg_contact_p')+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
-app.get('/privacy',(q,r)=>r.render('privacy',{title:tr(q,'pg_privacy_h')+' | '+SITE,desc:tr(q,'prv_lead'),canon:BASE+'/privacy',ld:null}));
-app.get('/terms',(q,r)=>r.render('terms',{title:tr(q,'pg_terms_h')+' | '+SITE,desc:tr(q,'trm_lead'),canon:BASE+'/terms',ld:null}));
+app.get('/contact',(q,r)=>r.render('contact',{contact:CONTACT,title:tr(q,'pg_contact_h')+' | '+SITE,desc:tr(q,'ct_lead'),canon:BASE+'/contact',ld:null}));
+app.get('/privacy',(q,r)=>r.render('privacy',{contact:CONTACT,title:tr(q,'pg_privacy_h')+' | '+SITE,desc:tr(q,'prv_lead'),canon:BASE+'/privacy',ld:null}));
+app.get('/terms',(q,r)=>r.render('terms',{contact:CONTACT,title:tr(q,'pg_terms_h')+' | '+SITE,desc:tr(q,'trm_lead'),canon:BASE+'/terms',ld:null}));
 app.get('/healthz',(q,r)=>r.send('ok'));
 app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
 app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:tr(q,'pg_500_h'),p:tr(q,'pg_500_p')})});

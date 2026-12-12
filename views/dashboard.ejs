@@ -23,11 +23,11 @@
     <tr><th><%= L.dash_t_test %></th><th><%= L.dash_t_score %></th><th><%= L.dash_t_pct %></th><th><%= L.dash_t_date %></th><th></th></tr>
     <% a.slice(0,12).forEach(function(x){ var d=new Date(num(x.submitted||x.started)); %>
     <tr>
-      <td><a href="/mock/<%= x.slug %>"><%= x.title %></a></td>
-      <td><%= x.submitted ? x.score : '-' %></td>
-      <td><%= x.submitted ? (x.pct + '%') : '-' %></td>
-      <td><%= d.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
-      <td><a href="<%= x.submitted?('/result/'+x.id):('/attempt/'+x.id) %>"><%= x.submitted?L.dash_view:L.dash_resume %></a></td>
+      <td class="t-main"><a href="/mock/<%= x.slug %>"><%= x.title %></a></td>
+      <td data-l="<%= L.dash_t_score %>"><%= x.submitted ? x.score : '-' %></td>
+      <td data-l="<%= L.dash_t_pct %>"><%= x.submitted ? (x.pct + '%') : '-' %></td>
+      <td data-l="<%= L.dash_t_date %>"><%= d.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
+      <td class="t-act"><a href="<%= x.submitted?('/result/'+x.id):('/attempt/'+x.id) %>"><%= x.submitted?L.dash_view:L.dash_resume %></a></td>
     </tr>
     <% }) %>
   </table>

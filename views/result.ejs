@@ -57,7 +57,7 @@
  <button class="rs-chip" type="button" data-f="wrong" aria-pressed="false"><%= L.res_wrong %> <%= T.wrong %></button>
  <button class="rs-chip" type="button" data-f="skipped" aria-pressed="false"><%= L.res_skipped %> <%= T.skipped %></button>
  <button class="rs-chip" type="button" data-f="correct" aria-pressed="false"><%= L.res_correct %> <%= T.correct %></button>
-</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" style="'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OT=o=>IM(o,1)||E(o||''); const CH={correct:'c',wrong:'w'}; %>
+</div><% const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" loading="lazy" decoding="async" style="'+(m[2]?'width:'+(b?Math.round(m[2]*0.8):m[2])+'px;':'')+'max-width:100%;height:auto;background:#fff">':null}; const OT=o=>IM(o,1)||E(o||''); const CH={correct:'c',wrong:'w'}; %>
 <% qs.forEach(function(x,i){ const d=det[i]; const opts=JSON.parse(x.options); const key=JSON.parse(x.answer); const g=ans[x.id];
  const picked=(g===undefined||g===null||g===''||(Array.isArray(g)&&!g.length))?[]:[].concat(g).map(Number);
  const keyArr=[].concat(key).map(Number); const tim=times&&times[x.id]; %>

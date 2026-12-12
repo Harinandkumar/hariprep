@@ -4,7 +4,7 @@
 <div class="pagehead"><h1><%= L.pg_terms_h %></h1><p class="lead"><%= L.trm_lead %></p></div>
 <div class="panel legal">
 <% L.trm_s.forEach(function(s){ %><h2><%= s.h %></h2><p><%= s.p %></p><% }) %>
-<h2><%= L.pg_contact_h %></h2><p><a href="/contact"><%= L.pg_contact_h %></a></p>
+<h2><%= L.pg_contact_h %></h2><p><%= L.prv_mail_note %> <a href="mailto:<%= contact %>"><%= contact %></a> <%= L.pg_contact_or %> <a href="/contact"><%= L.pg_contact_h.toLowerCase() %></a>.</p>
 <p class="muted"><%= L.trm_updated %></p>
 </div>
 <%- include('foot') %>
