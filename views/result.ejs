@@ -44,7 +44,7 @@
 <p><%= L.res_rank %>: <b><%= rank %></b> <%= L.res_of %> <%= tot %><% if(nAtt>=3&&avgScore!==null){ %> &nbsp; <%= L.res_avg %>: <b><%= avgScore %></b> <%= L._fmt('res_from',{n:nAtt}) %><% } %></p>
 <% const tkeys=Object.keys(times||{}); const ttot=tkeys.reduce((s2,k)=>s2+Number(times[k]||0),0); %>
 <% if(tkeys.length){ %><p class="avgline"><%= L.res_avgtime %>: <b><%= Math.round(ttot/tkeys.length/1000) %> <%= L.res_sec_s %></b> &middot; <%= L.res_total_time %>: <b><%= ttot<60000?Math.round(ttot/1000)+' '+L.res_sec_s:(Math.round(ttot/6000)/10)+' '+L.res_min %></b>.</p><% } %>
-<p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start"><%= L.res_retry %></a> <button class="btn" type="button" onclick="window.print()"><%= L.res_print %></button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()"><%= L.res_share %></button><% } %></p>
+<p class="noprint"><a class="btn" href="/mock/<%= t.slug %>/start"><%= L.res_retry %></a> <button class="btn" type="button" onclick="window.print()"><%= L.res_print %></button><% if(a.share){ %> <button class="btn" type="button" onclick="shareCard()"><%= L.res_share %></button> <button class="btn" type="button" onclick="waShare()">Share on WhatsApp</button><% } %></p>
 <h2><%= L.res_sec %></h2>
 <p style="margin-top:-6px"><%= L.res_sec_p %></p>
 <% Object.keys(sec).forEach(function(k){ var s2=sec[k]; var at2=s2.correct+s2.wrong; var a2=at2?Math.round(s2.correct*1000/at2)/10:0; %>
@@ -110,6 +110,7 @@ function reportQ(qid,n){if(document.getElementById('rqdlg'))return;
    .then(function(x){return x.json()}).then(function(j){if(j&&j.ok){msg.textContent='Thanks, the report is with the admin.';setTimeout(close,900)}else{msg.textContent=(j&&j.error)||'Could not send the report.'}})
    .catch(function(){msg.textContent='Could not send the report.'})};
 }
+function waShare(){var u=location.origin+'/card/<%= a.share||"" %>';location.href='https://wa.me/?text='+encodeURIComponent('I scored <%= a.score %> on <%= String(t.title).replace(/[\'"\\\n]/g,"") %> on HariPrep. Try it: '+u)}
 function shareCard(){var u=location.origin+'/card/<%= a.share||"" %>';if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('<%= L.res_copied %>:\n'+u)},function(){prompt('<%= L.res_copy %>',u)})}else{prompt('<%= L.res_copy %>',u)}}
 </script>
 <%- include('foot') %>

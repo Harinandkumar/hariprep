@@ -261,11 +261,34 @@ app.post('/admin/requests/:id/reply',need,adm,A(async(q,r)=>{const id=N(q.params
 app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const id=N(q.params.id),st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
  if(u&&!/^\/[A-Za-z0-9\/_\-.?=&]*$/.test(u)&&!/^https:\/\/[^\s]+$/.test(u))return r.redirect('/admin/requests/'+id+'?m='+encodeURIComponent('Mock link must start with / or https://'));
  await db.run('UPDATE mock_requests SET status=?,done_at=?,mock_url=? WHERE id=?',[st,st==='done'?Date.now():null,u||null,id]);{if(st==='done'){const o=await db.get('SELECT user_id FROM mock_requests WHERE id=?',[id]);if(o)push(db,o.user_id,'Your mock request is ready',u?'Tap to open your mock.':'Your request was marked done.',u&&u[0]==='/'?u:'/request-mock/'+id).catch(()=>{})}r.redirect('/admin/requests/'+id+'?m=Saved')}}));
+async function cardData(token){const a=await db.get('SELECT * FROM attempts WHERE share=? AND submitted IS NOT NULL',[String(token||'')]);if(!a)return null;
+ const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const qs=await db.all('SELECT marks FROM questions WHERE test_id=?',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
+ const det=JSON.parse(a.detail||'[]');const T={correct:0,wrong:0,skipped:0};det.forEach(d=>{T[d.st]=(T[d.st]||0)+1});const att=T.correct+T.wrong;
+ return{a,t,total,T,acc:att?Math.round(T.correct*1000/att)/10:0}}
+const xe=(x)=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let _resvg=null;try{_resvg=require('@resvg/resvg-js')}catch(e){console.error('resvg missing',e&&e.message)}
+app.get('/card/:token.png',A(async(q,r)=>{const c=await cardData(q.params.token);if(!c||!_resvg)return r.sendStatus(404);
+ const path=require('path');const {a,t,total,T,acc}=c;
+ let title=String(t.title);if(title.length>46){const cut=title.slice(0,46);title=cut.slice(0,cut.lastIndexOf(' ')>20?cut.lastIndexOf(' '):46)+'...'}
+ const sc=String(Math.round(N(a.score)*100)/100);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f1010"/><stop offset="1" stop-color="#7a2a22"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/><rect width="14" height="630" fill="#f0ae06"/>
+<text x="70" y="96" font-family="Rajdhani" font-weight="700" font-size="40" fill="#f0ae06" letter-spacing="4">HARIPREP SCORE CARD</text>
+<text x="70" y="170" font-family="Rajdhani" font-weight="700" font-size="52" fill="#ffffff">${xe(title)}</text>
+<text x="70" y="370" font-family="Rajdhani" font-weight="700" font-size="190" fill="#ffffff">${xe(sc)}</text>
+<text x="${70+Math.max(1,sc.length)*98+20}" y="370" font-family="Rajdhani" font-weight="700" font-size="64" fill="#f0ae06">/ ${xe(Math.round(total*100)/100)}</text>
+<text x="70" y="450" font-family="Inter" font-size="38" fill="#ecd9d5">${xe(acc)}% accuracy  |  ${T.correct} correct  |  ${T.wrong} wrong  |  ${T.skipped} skipped</text>
+<rect x="70" y="520" width="1060" height="2" fill="#f0ae06" opacity=".6"/>
+<text x="70" y="580" font-family="Inter" font-size="30" fill="#ecd9d5">Free mock tests at hariprep.onrender.com</text>
+</svg>`;
+ const png=new _resvg.Resvg(svg,{font:{fontFiles:[path.join(__dirname,'fonts','Rajdhani-Bold.ttf'),path.join(__dirname,'fonts','Inter.ttf')],loadSystemFonts:false,defaultFontFamily:'Inter'}}).render().asPng();
+ r.set('Cache-Control','public, max-age=86400').type('png').send(Buffer.from(png))}));
 app.get('/card/:token',A(async(q,r)=>{const a=await db.get('SELECT * FROM attempts WHERE share=? AND submitted IS NOT NULL',[String(q.params.token||'')]);
  if(!a)return r.status(404).render('msg',{h:'Card not found',p:'This score card link is not valid.'});
  const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);const qs=await db.all('SELECT marks FROM questions WHERE test_id=?',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
  const det=JSON.parse(a.detail||'[]');const T={correct:0,wrong:0,skipped:0};det.forEach(d=>{T[d.st]=(T[d.st]||0)+1});const att=T.correct+T.wrong;
- r.render('card',{t,total,a,T,acc:att?Math.round(T.correct*1000/att)/10:0,title:t.title+' score card | '+SITE,desc:'A HariPrep score card for '+t.title+'. No personal details.',canon:BASE+'/card/'+a.share})}));
+ r.render('card',{ogimg:BASE+'/card/'+a.share+'.png',t,total,a,T,acc:att?Math.round(T.correct*1000/att)/10:0,title:t.title+' score card | '+SITE,desc:'A HariPrep score card for '+t.title+'. No personal details.',canon:BASE+'/card/'+a.share})}));
 app.get('/admin/papers/:id',need,adm,A(async(q,r)=>{
  const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
  let list=[];try{list=JSON.parse(p.questions||'[]')}catch(e){}
