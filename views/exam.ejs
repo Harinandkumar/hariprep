@@ -1,12 +1,69 @@
-<%- include('head') %><p class="crumbs"><a href="/">Home</a> / <a href="/exams">Exams</a> / <%= e.name %></p>
-<div class="pagehead">
+<%- include('head') %>
+<style>
+.ex-hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.ex-hero .meta span{background:#fff;border:1px solid var(--line);border-radius:var(--pill);padding:6px 13px;font-size:13.5px;color:var(--mut)}
+.ex-hero .meta b{color:var(--ink);font-weight:800}
+.ex-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.ex-facts{margin:26px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.facts>div{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts span{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+.facts b{font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.pv{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:var(--pill);margin-bottom:8px}
+.pv-pyq{background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0}
+.pv-sheet{background:var(--brand-50);color:var(--brand);border:1px solid var(--brand-100)}
+.pv-practice{background:#fff7ed;color:#b45309;border:1px solid #fed7aa}
+.pv-sample{background:#f8fafc;color:var(--mut);border:1px solid var(--line)}
+.card .src{font-size:13px;color:var(--mut);margin:0 0 12px}
+.related .card p{margin-bottom:8px}
+@media(max-width:640px){.ex-hero .meta span{font-size:12.5px;padding:5px 11px}}
+</style>
+<% const uniq=a=>[...new Set(a)].sort((x,y)=>x-y); const span=(a,suf)=>{const u=uniq(a);if(!u.length)return '-';return u.length===1?(u[0]+' '+suf):(u[0]+' to '+u[u.length-1]+' '+suf)};
+ const nqs=tests.map(t=>Number(t.nq)||0), durs=tests.map(t=>Number(t.duration)||0).filter(Boolean), tms=tests.map(t=>Number(t.tm)||0).filter(Boolean);
+ const totalQ=nqs.reduce((a,b)=>a+b,0), qrange=span(nqs,L.ex_f_q.toLowerCase()), qtime=span(durs,L.res_min), mrange=span(tms,L.ex_f_marks.toLowerCase()), hasPyq=tests.some(t=>t.pv==='pyq'); %>
+<p class="crumbs"><a href="/">Home</a> / <a href="/exams"><%= L.nav_exams %></a> / <%= e.name %></p>
+<div class="pagehead ex-hero">
  <h1><%= e.name %></h1>
  <p class="lead"><%= e.description %></p>
- <div class="meta"><span><b><%= tests.length %></b> <%= tests.length==1?L.mock_suffix:L.mocks_suffix %></span><% if(papers.length){ %><span><b><%= papers.length %></b> <%= papers.length==1?L.ex_papers_meta:L.ex_papers_meta_pl %></span><% } %></div>
+ <div class="meta">
+  <span><b><%= tests.length %></b> <%= tests.length==1?L.mock_suffix:L.mocks_suffix %></span>
+  <% if(totalQ){ %><span><b><%= totalQ %></b> <%= L.ex_f_q.toLowerCase() %></span><% } %>
+  <% if(tests.length){ %><span><%= L.ex_f_time %>: <b><%= qtime %></b></span><% } %>
+  <span><%= L.ex_interface %>: <b><%= ui %></b></span>
+ </div>
+ <% if(tests.length){ %><p class="ex-cta"><a class="btn" href="/mock/<%= tests[0].slug %>"><%= L.ex_start %></a><a class="btn ghost" href="#mocks"><%= L._fmt('ex_see_all',{n:tests.length}) %></a></p><% } %>
 </div>
-<section class="sec"><h2><%= L.ex_mocks_h %></h2><% if(!tests.length){ %><p><%= L.ex_soon %></p><% } %><div class="grid"><% tests.forEach(t=>{ %><div class="card"><h3><a href="/mock/<%= t.slug %>"><%= t.title %></a></h3><p><%= t.nq %> questions, <%= t.duration %> min</p><a class="btn sm" href="/mock/<%= t.slug %>"><%= L.ex_view %></a></div><% }) %></div>
+
+<% if(tests.length){ %>
+<h2 id="mocks"><%= L.ex_mocks_h %></h2>
+<% if(!hasPyq){ %><p class="src"><%= L.ex_nopyq %></p><% } %>
+<div class="grid"><% tests.forEach(t=>{ %><div class="card">
+ <span class="pv pv-<%= t.pv %>"><%= L['pv_'+t.pv] %></span>
+ <h3><a href="/mock/<%= t.slug %>"><%= t.title %></a></h3>
+ <p><%= t.nq %> <%= L.ex_f_q.toLowerCase() %><% if(t.duration){ %> &middot; <%= t.duration %> <%= L.res_min %><% } %><% if(t.tm){ %> &middot; <%= t.tm %> <%= L.ex_f_marks.toLowerCase() %><% } %></p>
+ <p class="src"><%= t.pv==='pyq'?L._fmt('pv_pyq_n',{body:t.srcBody,paper:t.srcPaper}):L['pv_'+t.pv+'_n'] %></p>
+ <a class="btn sm" href="/mock/<%= t.slug %>"><%= L.ex_start %></a>
+</div><% }) %></div>
+<% }else{ %><h2 id="mocks"><%= L.ex_mocks_h %></h2><p><%= L.ex_soon %></p><% } %>
+
+<div class="panel ex-facts">
+ <h2><%= L.ex_glance %></h2>
+ <div class="facts">
+  <div><span><%= L.ex_f_q %></span><b><%= tests.length?qrange:'-' %></b></div>
+  <div><span><%= L.ex_f_time %></span><b><%= tests.length?qtime:'-' %></b></div>
+  <div><span><%= L.ex_f_marks %></span><b><%= tests.length?mrange:'-' %></b></div>
+  <div><span><%= L.ex_interface %></span><b><%= ui %></b></div>
+ </div>
+</div>
+
 <% if(papers.length){ %><div class="strip"><div><h3><%= L.ex_new_h %></h3><p>When a candidate uploads a Bihar STET response sheet, the questions on it are kept (without any candidate details) and the paper becomes a free mock for that shift. <% const p0=papers[0]; %><%= p0.subject %><% if(p0.exam_date){ %>, <%= p0.exam_date %><% } %><% if(p0.shift){ %>, <%= p0.shift %><% } %> was added most recently.</p></div><a class="btn quiet" href="/mock/<%= p0.slug %>"><%= L.ex_new_open %></a></div><% } %>
 <% if(e.slug==='bihar-stet'){ %><div class="strip"><div><h3><%= L.ex_key_h %></h3><p><%= L.ex_key_p %></p></div><a class="btn quiet" href="/answer-key"><%= L.ex_key_btn %></a></div><% } %>
-<%  const LK=JSON.parse(e.links||'[]'); if(LK.length&&LK[0].o){ %><h2><%= L.ex_official_h %></h2><div class="panel"><p>The GATE papers and answer keys on HariPrep are taken from the official papers published by the GATE organising institutes. Check them against the originals here.</p><ul><% LK.forEach(l=>{ %><li><a href="<%= l.u %>" target="_blank" rel="noopener"><%= l.t %></a> (official site)</li><% }) %></ul></div><% }else if(LK.length){ %><h2><%= L.ex_external_h %></h2><div class="panel"><p>These are third-party, memory-based reconstructions of past papers, not official IBPS papers. IBPS does not publish its question papers. HariPrep does not host or verify them, so treat answers with care.</p><ul><% LK.forEach(l=>{ %><li><a href="<%= l.u %>" target="_blank" rel="nofollow noopener"><%= l.t %></a> (external site)</li><% }) %></ul></div><% } %>
+
 <div class="panel"><h2><%= e.name %>: <%= L.ex_pattern_h %></h2><p><%= e.pattern %></p><% if(e.syllabus){ %><h3><%= L.ex_syllabus_h %></h3><p><%= e.syllabus %></p><% } %><% if(e.eligibility){ %><h3><%= L.ex_elig_h %></h3><p><%= e.eligibility %></p><% } %></div>
-<% if(faqs.length){ %><div class="faq"><h2><%= L.ex_faq_h %></h2><% faqs.forEach(f=>{ %><h3><%= f.q %></h3><p><%= f.a %></p><% }) %></div><% } %></section><%- include('foot') %>
+
+<%  const LK=JSON.parse(e.links||'[]'); if(LK.length&&LK[0].o){ %><h2><%= L.ex_official_h %></h2><div class="panel"><p>The papers and answer keys on HariPrep are taken from what the conducting body publishes. Check them against the originals here.</p><ul><% LK.forEach(l=>{ %><li><a href="<%= l.u %>" target="_blank" rel="noopener"><%= l.t %></a> (official site)</li><% }) %></ul></div><% }else if(LK.length){ %><h2><%= L.ex_external_h %></h2><div class="panel"><p>These are third-party, memory-based reconstructions of past papers, not official papers. HariPrep does not host or verify them, so treat answers with care.</p><ul><% LK.forEach(l=>{ %><li><a href="<%= l.u %>" target="_blank" rel="nofollow noopener"><%= l.t %></a> (external site)</li><% }) %></ul></div><% } %>
+
+<% if(faqs.length){ %><div class="faq"><h2><%= L.ex_faq_h %></h2><% faqs.forEach(f=>{ %><h3><%= f.q %></h3><p><%= f.a %></p><% }) %></div><% } %>
+
+<% if(related.length){ %><h2><%= L.ex_related %></h2><div class="grid related"><% related.forEach(x=>{ %><div class="card"><h3><a href="/exams/<%= x.slug %>"><%= x.name %></a></h3><p><%= x.description %></p><small><%= x.n %> <%= x.n==1?L.mock_suffix:L.mocks_suffix %></small></div><% }) %></div><p><a class="btn ghost sm" href="/exams"><%= L.ex_all %></a></p><% } %>
+<%- include('foot') %>

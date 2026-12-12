@@ -8,7 +8,7 @@
 </div>
 <p><small>Last active is the most recent attempt start or submission on the account. Accounts with no attempt yet show a dash.</small></p>
 <table>
- <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Attempts</th><th>Completed</th><th style="white-space:nowrap">Last active</th><th>Requests</th></tr>
+ <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Attempts</th><th>Completed</th><th style="white-space:nowrap">Last active</th><th>Requests</th><th></th></tr>
  <% rows.forEach(function(u){ %>
  <tr>
   <td><%= u.id %></td>
@@ -19,6 +19,7 @@
   <td><%= u.done %></td>
   <td><%= u.last?new Date(num(u.last)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'-' %></td>
   <td><%= u.reqs %></td>
+  <td><% if(u.id!==num(user&&user.id)){ %><form method="post" action="/admin/user/<%= u.id %>/delete" onsubmit="return confirm('Delete this account and all its attempts? This cannot be undone.')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm" style="background:#b91c1c">Delete</button></form><% }else{ %><small>you</small><% } %></td>
  </tr>
  <% }) %>
 </table>

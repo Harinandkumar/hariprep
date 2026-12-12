@@ -47,19 +47,27 @@ const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n F
 app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all('SELECT slug,title,excerpt FROM posts ORDER BY id DESC LIMIT 3');r.render('home',{exams,posts,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
 app.get('/exams',A(async(q,r)=>r.render('exams',{exams:await db.all(examsQ),title:`All Exams - Free Mock Tests | ${SITE}`,desc:'Browse all exams and free mock tests.'})));
 app.get('/exams/:slug',A(async(q,r)=>{const e=await db.get('SELECT * FROM exams WHERE slug=?',[q.params.slug]);if(!e)return r.status(404).render('msg',{h:'Exam not found'});
- const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);const faqs=JSON.parse(e.faqs||'[]');
+ const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT COALESCE(SUM(marks),0) FROM questions WHERE test_id=t.id) tm FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);
+ const faqs=JSON.parse(e.faqs||'[]');
  const papersRows=await db.all("SELECT p.subject,p.exam_date,p.shift,p.test_id,t.slug FROM papers p JOIN tests t ON t.id=p.test_id WHERE t.exam_id=? AND p.status='published' ORDER BY p.id DESC",[e.id]);
- r.render('exam',{papers:papersRows,e,tests,faqs,title:`${e.name} Free Mock Tests, Pattern & Syllabus | ${SITE}`,desc:`${e.name}: ${e.description}`.slice(0,155),
- ld:[{"@context":"https://schema.org","@type":"Course","name":e.name+' Mock Tests',"description":e.description,"provider":{"@type":"Organization","name":SITE,"url":BASE}},
- {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Exams","item":BASE+'/exams'},{"@type":"ListItem","position":3,"name":e.name,"item":BASE+'/exams/'+e.slug}]},
- ...(faqs.length?[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}]:[])]})}));
+ const rows=tests.map(t=>{const pv=examMeta.kind(t,e.slug),src=examMeta.source(t);return Object.assign({},t,{pv:pv,srcBody:src?src.body:'',srcPaper:src?src.paper:''})});
+ const related=await db.all('SELECT e.slug,e.name,e.description,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e WHERE e.id<>? ORDER BY e.id LIMIT 8',[e.id]);
+ const s2=examMeta.seo(e);
+ const quizzes=rows.map(t=>({"@type":"Quiz",name:t.title,url:BASE+'/mock/'+t.slug,educationalLevel:e.name,provider:{"@type":"Organization",name:SITE,url:BASE}}));
+ r.render('exam',{papers:papersRows,e,tests:rows,faqs,related,ui:(THEMES[e.ui_type]||THEMES.gate).label,
+  title:s2.title,desc:s2.desc,canon:BASE+'/exams/'+e.slug,
+  ld:[{"@context":"https://schema.org","@type":"Course","name":e.name+' mock tests',"description":e.description,"url":BASE+'/exams/'+e.slug,"provider":{"@type":"Organization","name":SITE,"url":BASE},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT3H"}},
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+'/'},{"@type":"ListItem","position":2,"name":"Exams","item":BASE+'/exams'},{"@type":"ListItem","position":3,"name":e.name,"item":BASE+'/exams/'+e.slug}]},
+  ...(quizzes.length?[{"@context":"https://schema.org","@type":"ItemList","name":e.name+' mock tests',itemListElement:quizzes.map((z,ix)=>({"@type":"ListItem",position:ix+1,item:z}))}]:[]),
+  ...(faqs.length?[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]:[])]})}));
+
 app.get('/mock/:slug',A(async(q,r)=>{const t=await db.get('SELECT t.*,e.name en,e.slug es,e.ui_type FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);if(!t)return r.status(404).render('msg',{h:'Test not found'});
  const qs=await db.all('SELECT section,count(*) n,sum(marks) m FROM questions WHERE test_id=? GROUP BY section',[t.id]);
  r.render('mock',{t,qs,TH:THEMES[t.ui_type]||THEMES.gate,title:`${t.title} - ${t.en} Online Mock Test | ${SITE}`,desc:`Attempt ${t.title} free online with an exam-style ${t.en} interface and get instant results.`,
  ld:[{"@context":"https://schema.org","@type":"Quiz","name":t.title,"educationalLevel":t.en,"provider":{"@type":"Organization","name":SITE}}]})}));
 // ---- STET response sheet checker: scores the candidate's own PDF, stores nothing ----
 const rsRead=require('./lib/responsesheet');
-const papers=require('./lib/papers');
+const papers=require('./lib/papers');const examMeta=require('./lib/exam-meta');
 let STETKEY=null;try{STETKEY=require('./packs/stet2026.json').map(x=>Number(x.answer)+1)}catch(e){}
 const rlj=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();const a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).json({error:'Too many uploads from this connection. Please try again in a few minutes.'});a.push(now);hits.set(k,a);n()};
 const sheetRaw=express.raw({type:['application/pdf','application/octet-stream'],limit:10*1024*1024});
@@ -245,6 +253,21 @@ app.get('/admin/audit/attempts',need,adm,A(async(q,r)=>{
   total+=pre+mid+post;
   rows.push({title:t.title,pre:pre,mid:mid,post:post,preNonAdmin:preNonAdmin,preNonAdminUsers:preNonAdminUsers,preUsers:preUsers})}
  r.render('admin_audit',{rows:rows,total:total,fixPush:'10 Dec 2026, 3:29 pm IST',fixLive:'10 Dec 2026, 3:31 pm IST',title:'Answer-key audit',desc:'',canon:BASE+'/admin',noindex:true,flash:null})}));
+app.post('/admin/user/:id/delete',need,adm,A(async(q,r)=>{
+ const id=N(q.params.id);if(!id)return r.redirect('/admin/users?m=No such account');
+ const u=await db.get('SELECT id,email,role FROM users WHERE id=?',[id]);if(!u)return r.redirect('/admin/users?m=No such account');
+ if(q.session.user&&N(q.session.user.id)===id)return r.redirect('/admin/users?m=You cannot delete the account you are signed in with');
+ if(u.role==='admin'){const a=await db.get("SELECT count(*) c FROM users WHERE role='admin'");if(N(a.c)<=1)return r.redirect('/admin/users?m=That is the last admin account')}
+ const reqs=await db.all('SELECT id FROM mock_requests WHERE user_id=?',[id]);
+ for(const m of reqs)await db.run('DELETE FROM mock_messages WHERE request_id=?',[m.id]);
+ await db.run('DELETE FROM mock_requests WHERE user_id=?',[id]);
+ await db.run('DELETE FROM attempts WHERE user_id=?',[id]);
+ await db.run('DELETE FROM push_tokens WHERE user_id=?',[id]);
+ await db.run('DELETE FROM resets WHERE user_id=?',[id]);
+ await db.run('DELETE FROM sessions WHERE data LIKE ?',['%"id":'+id+',%']);
+ await db.run('DELETE FROM users WHERE id=?',[id]);
+ console.log('admin: deleted account',id);
+ r.redirect('/admin/users?m=Account deleted with its attempts and requests')}));
 app.get('/admin/users',need,adm,A(async(q,r)=>{const rows=await db.all("SELECT u.id,u.name,u.email,u.role,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id) att,(SELECT count(*) FROM attempts a WHERE a.user_id=u.id AND a.submitted IS NOT NULL) done,(SELECT max(CASE WHEN a.submitted IS NOT NULL THEN a.submitted ELSE a.started END) FROM attempts a WHERE a.user_id=u.id) last,(SELECT count(*) FROM mock_requests m WHERE m.user_id=u.id) reqs FROM users u");
  rows.sort((x,y)=>((y.last||0)-(x.last||0))||(x.id-y.id));
  const st={users:rows.length,active7:rows.filter(x=>x.last&&N(x.last)>Date.now()-7*864e5).length,withAttempts:rows.filter(x=>N(x.done)>0).length};
@@ -270,8 +293,8 @@ app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-s
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 app.get('/about',(q,r)=>r.render('msg',{h:tr(q,'pg_about_h'),p:tr(q,'pg_about_p')}));
 app.get('/contact',(q,r)=>r.render('msg',{h:tr(q,'pg_contact_h'),p:tr(q,'pg_contact_p')+(process.env.CONTACT_EMAIL||'set CONTACT_EMAIL')}));
-app.get('/privacy',(q,r)=>r.render('msg',{h:tr(q,'pg_privacy_h'),p:tr(q,'pg_privacy_p')}));
-app.get('/terms',(q,r)=>r.render('msg',{h:tr(q,'pg_terms_h'),p:tr(q,'pg_terms_p')}));
+app.get('/privacy',(q,r)=>r.render('privacy',{title:tr(q,'pg_privacy_h')+' | '+SITE,desc:tr(q,'prv_lead'),canon:BASE+'/privacy',ld:null}));
+app.get('/terms',(q,r)=>r.render('terms',{title:tr(q,'pg_terms_h')+' | '+SITE,desc:tr(q,'trm_lead'),canon:BASE+'/terms',ld:null}));
 app.get('/healthz',(q,r)=>r.send('ok'));
 app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
 app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:tr(q,'pg_500_h'),p:tr(q,'pg_500_p')})});
