@@ -4,6 +4,16 @@
   <p><%= L.dash_sub %></p>
 </div>
 
+<% if(stats.n){ %>
+<div class="card streak">
+ <div>
+  <span class="lbl">Study streak</span>
+  <b><%= streak.cur %> day<%= streak.cur===1?'':'s' %></b>
+  <i><%= streak.doneToday?'Today done. Keep it going tomorrow.':(streak.cur?'One test today keeps the streak alive.':'No streak yet. Attempt a mock today to start one.') %></i>
+ </div>
+ <div class="side"><span>Longest</span><b><%= streak.longest %> day<%= streak.longest===1?'':'s' %></b></div>
+</div>
+<% } %>
 <div class="stats">
   <div class="stat"><span><%= L.dash_stat_tests %></span><b><%= stats.n %></b><i><%= stats.total %> <%= L.dash_attempted %></i></div>
   <div class="stat"><span><%= L.dash_stat_avg %></span><b><%= stats.avg==null?'-':stats.avg+'%' %></b><i><%= L.dash_stat_best %>: <%= stats.best==null?'-':stats.best+'%' %></i></div>

@@ -150,10 +150,21 @@ app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
    if(o.st==='correct')corr++;else if(o.st==='wrong')wrong++;else skip++});
   const mm=(mx[x.test_id]||{}).max||0;x.pct=mm?Math.round(N(x.score)/mm*1000)/10:0;sumPct+=x.pct;
   if(best===null||x.pct>best)best=x.pct;timed+=Math.max(0,(N(x.submitted)-N(x.started))/1000)});
+ // study streak: distinct IST days with a submitted attempt
+ const dayKey=(ms)=>{try{return new Date(N(ms)).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})}catch(e){return new Date(N(ms)).toISOString().slice(0,10)}};
+ const daySet=new Set(done.map(x=>dayKey(x.submitted)));
+ const todayKey=dayKey(Date.now());
+ const shift=(k,n)=>{const d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ let cur=0,anchor=todayKey;
+ if(!daySet.has(anchor))anchor=shift(todayKey,-1);
+ while(daySet.has(anchor)){cur++;anchor=shift(anchor,-1)}
+ const sorted=[...daySet].sort();let longest=0,run=0,prev=null;
+ sorted.forEach(k=>{run=(prev&&shift(prev,1)===k)?run+1:1;if(run>longest)longest=run;prev=k});
+ const streak={cur,longest,doneToday:daySet.has(todayKey)};
  const stats={n:done.length,total:a.length,avg:done.length?Math.round(sumPct/done.length*10)/10:null,best,
   acc:(corr+wrong)?Math.round(corr/(corr+wrong)*1000)/10:null,corr,wrong,skip,mins:Math.round(timed/60)};
  const secs=Object.keys(secAgg).filter(k=>secAgg[k].correct+secAgg[k].wrong>0).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
- r.render('dashboard',{a,reqs,stats,secs,title:'My Dashboard'})}));
+ r.render('dashboard',{a,reqs,stats,secs,streak,title:'My Dashboard'})}));
 // leaderboard for one mock
 app.get('/mock/:slug/leaderboard',A(async(q,r)=>{
  const t=await db.get('SELECT t.*,e.name en FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);
