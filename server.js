@@ -390,8 +390,10 @@ app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-s
 const EM=require('./lib/exam-meta');
 async function pyqList(){const out=[];for(const slug of Object.keys(EM.OFFICIAL)){const t=await db.get('SELECT t.id,t.slug,t.title,t.duration,e.name en,e.slug es FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[slug]);if(!t)continue;
  const st=await db.get('SELECT count(*) n,COALESCE(SUM(marks),0) m FROM questions WHERE test_id=?',[t.id]);out.push({...t,n:N(st.n),m:N(st.m),o:EM.OFFICIAL[slug]})}return out}
-app.get('/previous-year-papers',A(async(q,r)=>{const list=await pyqList();
- r.render('pyq-index',{list,title:'Previous Year Question Papers with Answer Keys | '+SITE,desc:'Official previous year papers you can attempt free, each with its conducting body, official answer key and instant scoring. Only papers published by the authority are listed.',canon:BASE+'/previous-year-papers',ld:null})}));
+app.get('/previous-year-papers',A(async(q,r)=>{const list=await pyqList();const exams=await db.all('SELECT slug,name FROM exams ORDER BY name');
+ const groups=exams.map(e=>({slug:e.slug,name:e.name,papers:list.filter(x=>x.es===e.slug)}));
+ groups.sort((x,y)=>(y.papers.length>0)-(x.papers.length>0)||x.name.localeCompare(y.name));
+ r.render('pyq-index',{groups,count:list.length,title:'Previous Year Question Papers with Answer Keys, Exam-wise | '+SITE,desc:'Exam-wise list of previous year papers you can attempt free, each with its conducting body and official answer key. Only papers published by the authority are listed.',canon:BASE+'/previous-year-papers',ld:null})}));
 app.get('/previous-year-papers/:slug',A(async(q,r)=>{const o=EM.OFFICIAL[q.params.slug];if(!o)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
  const t=await db.get('SELECT t.*,e.name en,e.slug es FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);if(!t)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
  const qs=await db.all('SELECT id,section,type,marks,neg,answer FROM questions WHERE test_id=? ORDER BY id',[t.id]);
