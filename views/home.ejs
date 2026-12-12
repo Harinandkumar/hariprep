@@ -13,6 +13,19 @@
  </div>
  <a class="btn quiet" href="/answer-key"><%= L.strip_btn %></a>
 </div>
+<% if(dq){ const O=(function(){try{return JSON.parse(dq.options)}catch(e){return[]}})(); const A=(function(){try{return JSON.parse(dq.answer)}catch(e){return null}})(); const ai=[].concat(A).map(Number); %>
+<section class="panel dq" id="daily">
+ <h2><%= L.dq_title %></h2>
+ <p class="dq-sub"><%= L.dq_sub %></p>
+ <p class="dq-q"><%= dq.text %></p>
+ <ul class="dq-opts"><% O.forEach(function(o,i){ %><li><span class="dq-l"><%= 'ABCDEF'[i] %></span><span><%= o %></span></li><% }) %></ul>
+ <details class="dq-rev"><summary><%= L.dq_show %></summary>
+  <p class="dq-a"><b><%= L.dq_answer %>:</b> <% if(ai.length){ %><%= ai.map(function(i){return '('+'ABCDEF'[i]+') '+O[i]}).join(', ') %><% }else{ %><%= JSON.stringify(A) %><% } %></p>
+  <% if(dq.explanation){ %><p class="dq-x"><b><%= L.dq_expl %>:</b> <%= dq.explanation %></p><% } %>
+  <p class="dq-from"><%= L.dq_from %>: <a href="/mock/<%= dq.ts %>"><%= dq.tt %></a> &middot; <a class="btn sm" href="/mock/<%= dq.ts %>"><%= L.dq_try %></a></p>
+ </details>
+</section>
+<% } %>
 <h2><%= L.h_popular %></h2>
 <div class="grid"><% exams.forEach(e=>{ %><div class="card"><h3><a href="/exams/<%= e.slug %>"><%= e.name %></a></h3><p><%= e.description.slice(0,110) %>...</p><small><%= e.n %> <%= e.n==1?L.mock_suffix:L.mocks_suffix %></small></div><% }) %></div>
 

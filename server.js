@@ -61,7 +61,12 @@ const THEMES={
 const N=Number,fix=x=>Math.round(x*100)/100;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e ORDER BY e.id';
-app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all('SELECT slug,title,excerpt FROM posts ORDER BY id DESC LIMIT 3');r.render('home',{exams,posts,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
+app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all('SELECT slug,title,excerpt FROM posts ORDER BY id DESC LIMIT 3');
+ // one question a day: the day number picks the row, so it changes at midnight UTC with no deploy
+ let dq=null;try{const tot=N((await db.get("SELECT count(*) c FROM questions WHERE type='MCQ' AND options IS NOT NULL")).c);
+  if(tot>0){const day=Math.floor(Date.now()/864e5);const idx=(day*7919)%tot;
+   dq=await db.get("SELECT q.id,q.text,q.options,q.answer,q.explanation,t.slug ts,t.title tt FROM questions q JOIN tests t ON t.id=q.test_id WHERE q.type='MCQ' AND q.options IS NOT NULL ORDER BY q.id LIMIT 1 OFFSET ?",[idx])}}catch(e){}
+ r.render('home',{dq,dqDay:Math.floor(Date.now()/864e5),exams,posts,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
 app.get('/exams',A(async(q,r)=>r.render('exams',{exams:await db.all(examsQ),title:`All Exams - Free Mock Tests | ${SITE}`,desc:'Browse all exams and free mock tests.'})));
 app.get('/exams/:slug',A(async(q,r)=>{const e=await db.get('SELECT * FROM exams WHERE slug=?',[q.params.slug]);if(!e)return r.status(404).render('msg',{h:'Exam not found'});
  const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT COALESCE(SUM(marks),0) FROM questions WHERE test_id=t.id) tm FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);

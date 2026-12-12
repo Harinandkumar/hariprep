@@ -116,6 +116,7 @@ en: {
   ct_what_2: 'A mistake in a question, an option or an answer key, with the mock name and question number.',
   ct_what_3: 'Deleting your account: write from the email you signed up with and ask us to delete it.',
   prv_mail_note: 'To have your account and its attempts deleted, email', pg_contact_or: 'or use the contact page',
+  dq_title: 'Question of the day', dq_sub: 'One question from the library, the same for everyone, new every day.', dq_show: 'Show the answer', dq_answer: 'Correct answer', dq_from: 'From', dq_try: 'Attempt this mock', dq_expl: 'Why',
   pg_404_h: 'Page not found', pg_500_h: 'Something went wrong', pg_500_p: 'Please try again.',
 },
 hi: {
@@ -233,6 +234,7 @@ hi: {
   ct_what_2: 'किसी प्रश्न, विकल्प या उत्तर कुंजी में गलती, मॉक का नाम और प्रश्न संख्या के साथ।',
   ct_what_3: 'खाता हटाना: उसी ईमेल से लिखें जिससे साइन अप किया था और हटाने को कहें।',
   prv_mail_note: 'अपना खाता और उसके प्रयास हटवाने के लिए ईमेल करें', pg_contact_or: 'या संपर्क पेज इस्तेमाल करें',
+  dq_title: 'आज का प्रश्न', dq_sub: 'लाइब्रेरी से एक प्रश्न, सबके लिए वही, हर दिन नया।', dq_show: 'उत्तर देखें', dq_answer: 'सही उत्तर', dq_from: 'इस मॉक से', dq_try: 'यह मॉक दें', dq_expl: 'कारण',
   pg_404_h: 'पेज नहीं मिला', pg_500_h: 'कुछ गड़बड़ हो गई', pg_500_p: 'कृपया फिर कोशिश करें।',
 }
 };
