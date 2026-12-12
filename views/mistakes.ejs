@@ -1,0 +1,40 @@
+<%- include('head') %>
+<% const E=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); const IM=(s,b)=>{const m=String(s).match(/^\[\[img:([^|\]]+)(?:\|(\d+))?\]\]$/);return m?'<img src="'+E(m[1])+'" alt="" loading="lazy" decoding="async" style="max-width:100%;height:auto;background:#fff">':null}; const OT=o=>IM(o,1)||E(o||''); %>
+<style>
+.mk-q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:8px;padding:16px;margin:14px 0}
+.mk-q .src{font-size:12.5px;color:var(--mut)}
+.mk-q p.t{font-size:16px;margin:6px 0 10px;font-weight:600}
+.mk-o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.mk-o:hover{border-color:var(--brand)}
+.mk-o b{flex:0 0 22px;color:var(--brand)}
+.mk-o.ok{background:#f0fdf4;border-color:#16a34a}
+.mk-o.no{background:#fef2f2;border-color:#dc2626}
+.mk-fb{margin:8px 0 0;font-size:14.5px;display:none}
+.mk-fb.on{display:block}
+</style>
+<h1>Practice my mistakes</h1>
+<% if(!qs.length){ %>
+<p>Nothing to practise yet. Attempt a mock and the questions you get wrong or skip show up here.</p>
+<p><a class="btn" href="/exams">Browse exams</a></p>
+<% }else{ %>
+<p style="color:var(--mut)">Questions you got wrong or skipped in your latest attempt of each mock. Tap an option to check it. Showing <%= qs.length %> of <%= total %>.</p>
+<% qs.forEach(function(x,i){ var im=IM(x.text); %>
+<div class="mk-q" data-a="<%= x.answer %>">
+ <div class="src">Q<%= i+1 %> &middot; <%= x.tt %></div>
+ <% if(im){ %><p class="t"><%- im %></p><% }else{ %><p class="t"><%= x.text %></p><% } %>
+ <% x.options.forEach(function(o,n){ %><button type="button" class="mk-o" data-n="<%= n %>"><b><%= 'ABCDEF'[n] %></b><span><%- OT(o) %></span></button><% }) %>
+ <p class="mk-fb"></p>
+ <% if(x.explanation){ %><p class="mk-ex" style="display:none;font-size:14px;color:var(--mut)"><%= x.explanation %></p><% } %>
+</div>
+<% }) %>
+<script>
+document.querySelectorAll('.mk-q').forEach(function(c){var a=+c.getAttribute('data-a'),done=false;
+ c.querySelectorAll('.mk-o').forEach(function(b){b.onclick=function(){if(done)return;done=true;var n=+b.getAttribute('data-n');
+  c.querySelectorAll('.mk-o').forEach(function(x){if(+x.getAttribute('data-n')===a)x.classList.add('ok')});
+  if(n!==a)b.classList.add('no');
+  var f=c.querySelector('.mk-fb');f.className='mk-fb on';f.textContent=n===a?'Correct.':'Not quite. The correct answer is ('+'ABCDEF'[a]+').';
+  var e=c.querySelector('.mk-ex');if(e)e.style.display='block'}})});
+</script>
+<p><a class="btn" href="/practice/mistakes">Refresh list</a> <a class="btn" style="background:#fff;border:1px solid var(--line)" href="/dashboard">Back to dashboard</a></p>
+<% } %>
+<%- include('foot') %>

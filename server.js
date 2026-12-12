@@ -167,6 +167,19 @@ app.get('/dashboard',need,A(async(q,r)=>{const uid=q.session.user.id;
   acc:(corr+wrong)?Math.round(corr/(corr+wrong)*1000)/10:null,corr,wrong,skip,mins:Math.round(timed/60)};
  const secs=Object.keys(secAgg).filter(k=>secAgg[k].correct+secAgg[k].wrong>0).map(k=>({name:k,...secAgg[k],acc:(secAgg[k].correct+secAgg[k].wrong)?Math.round(secAgg[k].correct/(secAgg[k].correct+secAgg[k].wrong)*100):null})).sort((x,y)=>(x.acc==null?101:x.acc)-(y.acc==null?101:y.acc));
  r.render('dashboard',{a,reqs,stats,secs,streak,title:'My Dashboard'})}));
+// ---- practice my mistakes: wrong or skipped MCQs from the latest attempt of each mock ----
+app.get('/practice/mistakes',need,A(async(q,r)=>{
+ const atts=await db.all('SELECT id,test_id,detail,submitted FROM attempts WHERE user_id=? AND submitted IS NOT NULL ORDER BY submitted DESC',[q.session.user.id]);
+ const seen=new Set(),ids=[];
+ for(const a of atts){if(seen.has(a.test_id))continue;seen.add(a.test_id);let det=[];try{det=JSON.parse(a.detail||'[]')}catch(e){}
+  det.forEach(d=>{if(d&&(d.st==='wrong'||d.st==='skipped'))ids.push(d.id)})}
+ let qs=[];
+ if(ids.length){const pick=ids.slice(0,400);const ph=pick.map(()=>'?').join(',');
+  qs=(await db.all(`SELECT q.id,q.text,q.options,q.answer,q.explanation,q.type,t.title tt,t.slug ts FROM questions q JOIN tests t ON t.id=q.test_id WHERE q.id IN (${ph}) AND q.type='MCQ'`,pick)).map(x=>({...x,options:JSON.parse(x.options||'[]'),answer:JSON.parse(x.answer)}));
+  qs.sort((a,b)=>pick.indexOf(a.id)-pick.indexOf(b.id))}
+ const total=qs.length;qs=qs.slice(0,10);
+ r.set('Cache-Control','no-store');
+ r.render('mistakes',{qs,total,title:'Practice my mistakes | '+SITE,desc:'',canon:BASE+'/practice/mistakes',noindex:true})}));
 // leaderboard for one mock
 app.get('/mock/:slug/leaderboard',A(async(q,r)=>{
  const t=await db.get('SELECT t.*,e.name en FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);
