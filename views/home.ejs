@@ -1,4 +1,5 @@
 <%- include('head') %>
+<% if(ticker&&ticker.length){ %><div class="ticker" aria-label="Latest"><span class="tk-l">Latest</span><div class="tk-w"><div class="tk-m"><% [0,1].forEach(function(k){ ticker.forEach(function(x){ %><a href="<%= x.u %>" <%= k?'aria-hidden=true tabindex=-1':'' %>><%= x.t %></a><% }) }) %></div></div></div><% } %>
 <section class="hero">
  <div class="hero-top"><span class="eyebrow"><%= L.hero_eyebrow %></span><a class="hero-lang" href="/lang/<%= L._lang==='hi'?'en':'hi' %>" hreflang="<%= L._lang==='hi'?'en':'hi' %>" title="<%= L.lang_switch_title %>"><%= L.lang_switch %></a></div>
  <h1><%= L.hero_h1 %></h1>
