@@ -1,0 +1,28 @@
+<%- include('head') %>
+<div class="pagehead">
+ <p class="crumbs"><a href="/">Home</a> / <a href="/previous-year-papers">Previous year papers</a> / <%= t.title %></p>
+ <h1><%= t.title %></h1>
+ <p><%= t.en %> &middot; <%= o.paper %>. Source: <%= o.body %>.</p>
+</div>
+<div class="two">
+ <div class="panel"><h2 style="margin-top:0">Paper at a glance</h2>
+  <div class="stats" style="margin-top:0">
+   <div class="stat"><span>Duration</span><b><%= t.duration %></b><i>minutes</i></div>
+   <div class="stat"><span>Questions</span><b><%= key.length %></b><i>total marks <%= Math.round(tot*100)/100 %></i></div>
+  </div>
+  <table><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>
+  <% Object.keys(secs).forEach(function(k){ %><tr><td><%= k %></td><td><%= secs[k].n %></td><td><%= Math.round(secs[k].m*100)/100 %></td></tr><% }) %></table>
+ </div>
+ <div class="panel"><h2 style="margin-top:0">Attempt this paper</h2>
+  <p>Take it in the exam interface, then see your score checked against the official key, with a question-by-question review.</p>
+  <p><a class="btn" href="/mock/<%= t.slug %>/start">Start the paper</a></p>
+  <p><small>Leaderboard: <a href="/mock/<%= t.slug %>/leaderboard">see top scores</a></small></p>
+ </div>
+</div>
+<h2>Answer key</h2>
+<p style="color:var(--mut)">As published in the official key by <%= o.body %>. Report any mismatch from the review page.</p>
+<table>
+ <tr><th>Q</th><th>Section</th><th>Type</th><th>Answer</th></tr>
+ <% key.forEach(function(k){ %><tr><td><%= k.n %></td><td><%= k.sec %></td><td><%= k.type %></td><td><b><%= k.ans %></b></td></tr><% }) %>
+</table>
+<%- include('foot') %>

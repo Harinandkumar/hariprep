@@ -1,0 +1,13 @@
+<%- include('head') %>
+<h1>Previous year papers</h1>
+<p style="color:var(--mut)">Papers published by the conducting body, each scored against its official answer key. Practice mocks written by HariPrep are not listed here.</p>
+<% if(!list.length){ %><p>No papers yet.</p><% }else{ %>
+<div class="grid">
+<% list.forEach(function(x){ %>
+ <div class="card"><h3><a href="/previous-year-papers/<%= x.slug %>"><%= x.title %></a></h3>
+  <p><%= x.o.paper %>. Source: <%= x.o.body %>.</p>
+  <small><%= x.n %> questions</small> <small><%= Math.round(x.m*100)/100 %> marks</small> <small><%= x.duration %> min</small></div>
+<% }) %>
+</div>
+<% } %>
+<%- include('foot') %>

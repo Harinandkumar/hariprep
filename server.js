@@ -384,8 +384,24 @@ app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.g
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive',...ca.days().map(d=>'/current-affairs/'+d),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
+// ---- previous year papers: only papers listed as official in lib/exam-meta.js ----
+const EM=require('./lib/exam-meta');
+async function pyqList(){const out=[];for(const slug of Object.keys(EM.OFFICIAL)){const t=await db.get('SELECT t.id,t.slug,t.title,t.duration,e.name en,e.slug es FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[slug]);if(!t)continue;
+ const st=await db.get('SELECT count(*) n,COALESCE(SUM(marks),0) m FROM questions WHERE test_id=?',[t.id]);out.push({...t,n:N(st.n),m:N(st.m),o:EM.OFFICIAL[slug]})}return out}
+app.get('/previous-year-papers',A(async(q,r)=>{const list=await pyqList();
+ r.render('pyq-index',{list,title:'Previous Year Question Papers with Answer Keys | '+SITE,desc:'Official previous year papers you can attempt free, each with its conducting body, official answer key and instant scoring. Only papers published by the authority are listed.',canon:BASE+'/previous-year-papers',ld:null})}));
+app.get('/previous-year-papers/:slug',A(async(q,r)=>{const o=EM.OFFICIAL[q.params.slug];if(!o)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
+ const t=await db.get('SELECT t.*,e.name en,e.slug es FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);if(!t)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
+ const qs=await db.all('SELECT id,section,type,marks,neg,answer FROM questions WHERE test_id=? ORDER BY id',[t.id]);
+ const L2='ABCDEF';const key=qs.map((x,i)=>{let a;try{a=JSON.parse(x.answer)}catch(e){a=null}let txt='';
+  if(x.type==='MCQ')txt=L2[+a]||'';else if(x.type==='MSQ')txt=[].concat(a||[]).map(n=>L2[+n]).join(', ');else if(Array.isArray(a))txt=a[0]===a[1]?String(a[0]):a[0]+' to '+a[1];else txt=String(a==null?'':a);
+  return{n:i+1,sec:x.section,type:x.type,ans:txt}});
+ const secs={};qs.forEach(x=>{const k=x.section||'General';secs[k]=secs[k]||{n:0,m:0};secs[k].n++;secs[k].m+=N(x.marks)});
+ const tot=qs.reduce((a,x)=>a+N(x.marks),0);
+ r.render('pyq',{t,o,key,secs,tot,title:t.title+' with official answer key | '+SITE,desc:t.title+': '+qs.length+' questions, '+Math.round(tot*100)/100+' marks, '+t.duration+' minutes. Source: '+o.body+'. Attempt it free with the official answer key and see the full key here.',canon:BASE+'/previous-year-papers/'+t.slug,
+  ld:[{'@context':'https://schema.org','@type':'WebPage','name':t.title,'url':BASE+'/previous-year-papers/'+t.slug,'isPartOf':{'@type':'WebSite','name':SITE,'url':BASE}}]})}));
 // ---- current affairs ----
 const ca=require('./lib/current-affairs');
 const caPretty=(d,lang)=>{const [y,m,dd]=String(d).split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,dd));return dt.toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
