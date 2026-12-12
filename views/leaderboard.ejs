@@ -1,4 +1,10 @@
 <%- include('head') %>
+<style>
+.lb{width:100%;table-layout:auto}
+.lb th,.lb td{padding:10px 12px}
+.lb tr.me td{background:var(--brand-50,#eff6ff);font-weight:600}
+@media(max-width:520px){.lb th,.lb td{padding:8px 6px;font-size:13px}.lb th:nth-child(1),.lb td:nth-child(1){width:34px}}
+</style>
 <div class="w">
 <h1>Leaderboard</h1>
 <p class="lead"><a href="/mock/<%= t.slug %>"><%= t.title %></a> &middot; <%= t.en %></p>
