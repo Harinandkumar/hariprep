@@ -31,7 +31,7 @@
   <% if(tests.length){ %><span><%= L.ex_f_time %>: <b><%= qtime %></b></span><% } %>
   <span><%= L.ex_interface %>: <b><%= ui %></b></span>
  </div>
- <% if(tests.length){ %><p class="ex-cta"><a class="btn" href="/mock/<%= tests[0].slug %>"><%= L.ex_start %></a><a class="btn ghost" href="#mocks"><%= L._fmt('ex_see_all',{n:tests.length}) %></a></p><% } %>
+ <% if(tests.length){ %><p class="ex-cta"><a class="btn" href="/mock/<%= tests[0].slug %>"><%= L.ex_start %></a><a class="btn ghost" href="#mocks"><%= tests.length==1?L.ex_see_one:L._fmt('ex_see_all',{n:tests.length}) %></a></p><% } %>
 </div>
 
 <% if(tests.length){ %>
