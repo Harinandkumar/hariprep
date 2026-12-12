@@ -3,7 +3,7 @@
 const D = {
 en: {
   lang_name: 'English', lang_switch: 'हिंदी', lang_switch_title: 'Switch to Hindi',
-  nav_home: 'Home', nav_exams: 'Explore Exams', nav_blog: 'Blog', nav_request: 'Request a mock', nav_dashboard: 'Dashboard',
+  nav_home: 'Home', nav_ca: 'Current Affairs', nav_exams: 'Explore Exams', nav_blog: 'Blog', nav_request: 'Request a mock', nav_dashboard: 'Dashboard',
   nav_admin: 'Admin', nav_login: 'Login', nav_register: 'Register', nav_logout: 'Logout',
   hero_eyebrow: 'Free mock tests',
   hero_h1: 'Prepare Smarter. Practice Better. Succeed Faster.',
@@ -121,7 +121,7 @@ en: {
 },
 hi: {
   lang_name: 'हिंदी', lang_switch: 'English', lang_switch_title: 'अंग्रेज़ी में देखें',
-  nav_home: 'होम', nav_exams: 'परीक्षाएँ देखें', nav_blog: 'ब्लॉग', nav_request: 'मॉक का अनुरोध', nav_dashboard: 'डैशबोर्ड',
+  nav_home: 'होम', nav_ca: 'करेंट अफेयर्स', nav_exams: 'परीक्षाएँ देखें', nav_blog: 'ब्लॉग', nav_request: 'मॉक का अनुरोध', nav_dashboard: 'डैशबोर्ड',
   nav_admin: 'एडमिन', nav_login: 'लॉगिन', nav_register: 'रजिस्टर', nav_logout: 'लॉगआउट',
   hero_eyebrow: 'मुफ़्त मॉक टेस्ट',
   hero_h1: 'समझदारी से तैयारी करें। बेहतर अभ्यास करें। तेज़ी से सफल हों।',

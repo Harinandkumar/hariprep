@@ -1,0 +1,17 @@
+<%- include('head') %>
+<h1>Current affairs archive</h1>
+<p style="color:var(--mut)">Every daily page, newest first. Each page keeps its items, its sources and its quiz.</p>
+<% if(!list.length){ %><p>No pages yet.</p><% }else{ %>
+<table>
+<tr><th>Date</th><th>Items</th><th>First item</th></tr>
+<% list.forEach(function(x){ %>
+<tr>
+ <td><a href="/current-affairs/<%= x.date %>"><%= x.date %></a></td>
+ <td><%= x.count %></td>
+ <td><%= x.lead ? (x.lead.en||'').slice(0,110) : '' %></td>
+</tr>
+<% }) %>
+</table>
+<% } %>
+<p><a class="btn" href="/current-affairs">Today's page</a></p>
+<%- include('foot') %>

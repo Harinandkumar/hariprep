@@ -1,0 +1,58 @@
+<%- include('head') %>
+<style>
+.ca-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.ca-head .d{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ca-head h1{margin:6px 0 8px}
+.ca-head p{margin:0;color:var(--mut);font-size:14.5px}
+.ca-list{display:grid;gap:12px;margin:18px 0}
+.ca-item{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh1)}
+.ca-item .cat{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--brand);background:var(--brand-50,#eff6ff);border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.ca-item p{margin:0 0 8px;font-size:15.5px;line-height:1.6}
+.ca-src{font-size:12.5px;color:var(--mut)}
+.ca-src a{color:var(--brand);text-decoration:none;font-weight:600}
+.ca-quiz{margin:26px 0 8px}
+.ca-q{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.ca-q b{font-size:15.5px}
+.ca-q ol{margin:8px 0 0;padding-left:22px}
+.ca-q li{margin:4px 0;font-size:15px}
+.ca-q details{margin-top:10px}
+.ca-q summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:14px}
+.ca-q .ans{margin:8px 0 0;font-size:14.5px;color:var(--ink)}
+.ca-q .ans em{font-style:normal;color:#15803d;font-weight:700}
+.ca-nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.ca-nav a{font-size:14px;color:var(--brand);text-decoration:none;font-weight:600}
+@media(max-width:520px){.ca-item p{font-size:15px}}
+</style>
+<div class="ca-head">
+  <span class="d"><%= lang==='hi'?'करेंट अफेयर्स':'Current affairs' %></span>
+  <h1><%= pretty %></h1>
+  <p><%= d.items.length %> <%= lang==='hi'?'खबरें, हर एक के साथ स्रोत और उसकी तारीख।':'items, each with its source and the date the source published it.' %> <%= lang==='hi'?'नीचे पांच सवालों की क्विज़।':'A five-question quiz follows.' %></p>
+</div>
+<div class="ca-list">
+<% d.items.forEach(function(x,i){ %>
+  <div class="ca-item">
+    <span class="cat"><%= lang==='hi'?x.cat.hi:x.cat.en %></span>
+    <p><%= lang==='hi'?x.hi:x.en %></p>
+    <div class="ca-src"><%= lang==='hi'?'स्रोत':'Source' %>: <a href="<%= x.src.url %>" rel="nofollow noopener" target="_blank"><%= x.src.name %></a> &middot; <%= x.src.date %></div>
+  </div>
+<% }) %>
+</div>
+<div class="ca-quiz">
+  <h2><%= lang==='hi'?'आज की क्विज़':'Quiz on today\'s items' %></h2>
+  <p style="color:var(--mut);font-size:14.5px;margin-top:0"><%= lang==='hi'?'पहले खुद जवाब दें, फिर जांचें।':'Answer in your head first, then open the answer.' %></p>
+  <% d.quiz.forEach(function(q,i){ var o=lang==='hi'?q.opts.hi:q.opts.en; var w=lang==='hi'?q.why.hi:q.why.en; %>
+  <div class="ca-q">
+    <b><%= i+1 %>. <%= lang==='hi'?q.q.hi:q.q.en %></b>
+    <ol type="A"><% o.forEach(function(t){ %><li><%= t %></li><% }) %></ol>
+    <details><summary><%= lang==='hi'?'जवाब देखें':'Show the answer' %></summary>
+      <p class="ans"><%= lang==='hi'?'सही जवाब':'Correct answer' %>: <em>(<%= "ABCD"[q.ans] %>) <%= o[q.ans] %></em>. <%= w %></p>
+    </details>
+  </div>
+  <% }) %>
+</div>
+<div class="ca-nav">
+  <span><% if(older){ %><a href="/current-affairs/<%= older %>">&larr; <%= pretty && older %></a><% } %></span>
+  <a href="/current-affairs/archive"><%= lang==='hi'?'सभी दिन':'All days' %></a>
+  <span><% if(newer){ %><a href="/current-affairs/<%= newer %>"><%= newer %> &rarr;</a><% } %></span>
+</div>
+<%- include('foot') %>

@@ -346,8 +346,28 @@ app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.g
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding',...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive',...ca.days().map(d=>'/current-affairs/'+d),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
+// ---- current affairs ----
+const ca=require('./lib/current-affairs');
+const caPretty=(d,lang)=>new Date(d+'T00:00:00+05:30').toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function caPage(q,r,day){
+ const lang=(r.locals&&r.locals.L&&r.locals.L._lang)||'en';
+ const d=ca.load(day);
+ if(!d)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
+ const all=ca.days(),i=all.indexOf(day);
+ const newer=i>0?all[i-1]:null, older=i>=0&&i<all.length-1?all[i+1]:null;
+ r.render('current-affairs',{d,day,lang,pretty:caPretty(day,lang),newer,older,archive:ca.index().slice(0,8),
+  title:'Current Affairs: '+caPretty(day,'en')+' | '+SITE,
+  desc:'Daily current affairs for '+caPretty(day,'en')+': '+d.items.length+' short, sourced items with the source and its date, plus a five-question quiz. Updated every day.',
+  canon:BASE+'/current-affairs/'+day,
+  ld:[{'@context':'https://schema.org','@type':'CollectionPage','name':'Current Affairs: '+caPretty(day,'en'),'datePublished':day,'dateModified':day,'url':BASE+'/current-affairs/'+day,'isPartOf':{'@type':'WebSite','name':SITE,'url':BASE}}]})}
+app.get('/current-affairs',A(async(q,r)=>{const d=ca.latest();if(!d)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});caPage(q,r,d.date)}));
+app.get('/current-affairs/archive',A(async(q,r)=>{const list=ca.index();
+ r.render('ca-archive',{list,pretty:(x)=>caPretty(x,'en'),title:'Current Affairs archive | '+SITE,
+  desc:'Every daily current affairs page on HariPrep, newest first, with the source and date of each item.',
+  canon:BASE+'/current-affairs/archive',ld:null})}));
+app.get('/current-affairs/:date',A(async(q,r)=>{const day=String(q.params.date||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return r.sendStatus(404);caPage(q,r,day)}));
 app.get('/about',(q,r)=>r.render('msg',{h:tr(q,'pg_about_h'),p:tr(q,'pg_about_p')}));
 app.get('/contact',(q,r)=>r.render('contact',{contact:CONTACT,title:tr(q,'pg_contact_h')+' | '+SITE,desc:tr(q,'ct_lead'),canon:BASE+'/contact',ld:null}));
 app.get('/privacy',(q,r)=>r.render('privacy',{contact:CONTACT,title:tr(q,'pg_privacy_h')+' | '+SITE,desc:tr(q,'prv_lead'),canon:BASE+'/privacy',ld:null}));
