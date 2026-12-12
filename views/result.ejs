@@ -5,6 +5,8 @@
 .rv-n{font-weight:800;font-size:12.5px;letter-spacing:.03em;color:var(--brand);background:var(--brand-50);border:1px solid var(--brand-100);padding:3px 10px;border-radius:var(--pill)}
 .rv-meta{color:var(--mut);font-size:13px}
 .rv-time{margin-left:auto;color:var(--mut2);font-size:12.5px;white-space:nowrap}
+.rv-rep{margin-left:auto;background:none;border:1px solid var(--line);border-radius:var(--pill);color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;min-height:32px}
+.rv-rep:hover{color:var(--brand);border-color:var(--brand-100);background:var(--brand-50)}
 .rv-chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:var(--pill);border:1px solid var(--line);background:#f8fafc;color:var(--mut);white-space:nowrap}
 .rv-chip.c{background:var(--ok-50);border-color:#bbf7d0;color:#15803d}
 .rv-chip.w{background:var(--bad-50);border-color:#fecaca;color:#b91c1c}
@@ -66,6 +68,7 @@
   <span class="rv-n">Q<%= i+1 %></span>
   <span class="rv-meta"><%= x.type %> &middot; <%= E(d.section) %></span>
   <span class="rv-chip <%= CH[d.st]||'' %>"><%= L['res_'+d.st]||d.st %> &middot; <%= Math.round(d.m*100)/100 %></span>
+  <button class="rv-rep noprint" type="button" onclick="reportQ(<%= x.id %>,<%= i+1 %>)"><%= L.rq_btn %></button>
   <% if(tim){ %><span class="rv-time">&#9201; <%= tim>=60000?Math.floor(tim/60000)+'m '+Math.round(tim%60000/1000)+'s':Math.round(tim/1000)+' '+L.res_sec_s %></span><% } %>
  </div>
  <% const im=IM(x.text); %><% if(im){ %><p class="rv-img"><%- im %></p><% }else{ %><p class="rv-q"><%= x.text %></p><% } %>
@@ -85,6 +88,28 @@ function draw(){cards.forEach(function(c){c.style.display=(f==='all'||c.getAttri
 btns.forEach(function(b){b.onclick=function(){f=b.getAttribute('data-f');btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()}});
 var w=cards.filter(function(c){return c.getAttribute('data-st')==='wrong'}).length;if(w)document.querySelector('#rf [data-f="wrong"]').click();
 })();
+
+function reportQ(qid,n){if(document.getElementById('rqdlg'))return;
+ var d=document.createElement('div');d.id='rqdlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;font-family:Inter,Poppins,system-ui,sans-serif';
+ var opts=['Wrong answer marked','Question text has a typo','An option has a typo','Something else'];
+ d.innerHTML='<div style="background:#fff;border-radius:16px;max-width:430px;width:100%;padding:22px;box-shadow:0 22px 48px rgba(15,23,42,.3)">'
+  +'<h3 style="margin:0 0 6px;font-size:18px;color:#0f172a">Report this question</h3>'
+  +'<p style="margin:0 0 12px;color:#64748b;font-size:13.5px">Question '+n+'. The report goes to the admin with the question number.</p>'
+  +'<div style="display:grid;gap:8px;margin-bottom:12px">'+opts.map(function(o,i){return '<label style="display:flex;gap:8px;align-items:center;font-size:14.5px;color:#0f172a"><input type="radio" name="rq" value="'+o+'"'+(i===0?' checked':'')+'>'+o+'</label>'}).join('')+'</div>'
+  +'<textarea id="rqnote" maxlength="500" placeholder="Anything else (optional)" style="width:100%;min-height:70px;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font:inherit;font-size:14px"></textarea>'
+  +'<p id="rqmsg" style="margin:8px 0 0;font-size:13.5px;color:#64748b"></p>'
+  +'<div style="display:flex;gap:8px;margin-top:12px"><button id="rqno" style="flex:1;padding:12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;font:inherit;font-weight:600;cursor:pointer">Cancel</button>'
+  +'<button id="rqyes" style="flex:1;padding:12px;border-radius:10px;border:0;background:#2563eb;color:#fff;font:inherit;font-weight:700;cursor:pointer">Send report</button></div></div>';
+ document.body.appendChild(d);
+ function close(){d.remove()}
+ d.querySelector('#rqno').onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
+ d.querySelector('#rqyes').onclick=function(){
+  var r=document.querySelector('#rqdlg input[name=rq]:checked');var note=document.getElementById('rqnote').value;var msg=document.getElementById('rqmsg');msg.textContent='Sending...';
+  fetch('/report-question',{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':'<%= csrf %>'},body:JSON.stringify({question_id:qid,reason:r?r.value:'',note:note})})
+   .then(function(x){return x.json()}).then(function(j){if(j&&j.ok){msg.textContent='Thanks, the report is with the admin.';setTimeout(close,900)}else{msg.textContent=(j&&j.error)||'Could not send the report.'}})
+   .catch(function(){msg.textContent='Could not send the report.'})};
+}
 function shareCard(){var u=location.origin+'/card/<%= a.share||"" %>';if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('<%= L.res_copied %>:\n'+u)},function(){prompt('<%= L.res_copy %>',u)})}else{prompt('<%= L.res_copy %>',u)}}
 </script>
 <%- include('foot') %>

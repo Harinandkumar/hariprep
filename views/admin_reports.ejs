@@ -1,0 +1,24 @@
+<%- include('head') %>
+<h1>Question reports</h1>
+<p><a class="btn" href="/admin">Back to admin</a></p>
+<% if(flash){ %><p><b><%= flash %></b></p><% } %>
+<% const open=rows.filter(r=>r.status==='open').length; %>
+<p><%= open %> open, <%= rows.length-open %> closed. Newest first.</p>
+<% if(!rows.length){ %><p>No reports yet.</p><% }else{ %>
+<table>
+ <tr><th>#</th><th>Reason</th><th>Question</th><th>Mock</th><th>By</th><th>When</th><th>Status</th><th></th></tr>
+ <% rows.forEach(function(x){ %>
+ <tr>
+  <td><%= x.id %></td>
+  <td><%= x.reason %><% if(x.note){ %><br><small><%= x.note %></small><% } %></td>
+  <td><% if(x.ts){ %><a href="/mock/<%= x.ts %>">Q<%= x.question_id %></a> <% }else{ %>Q<%= x.question_id %> (deleted)<% } %><br><small><%= (x.qt||'').slice(0,90) %></small></td>
+  <td><%= x.tt||'-' %></td>
+  <td><%= x.ue||'deleted account' %></td>
+  <td><%= new Date(num(x.created)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) %></td>
+  <td><%= x.status %></td>
+  <td><% if(x.status==='open'){ %><form method="post" action="/admin/report/<%= x.id %>/close"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm">Close</button></form><% } %></td>
+ </tr>
+ <% }) %>
+</table>
+<% } %>
+<%- include('foot') %>

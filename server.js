@@ -260,6 +260,21 @@ app.get('/admin',need,adm,A(async(q,r)=>{
  const st={users:await one('SELECT count(*) c FROM users'),active7:await one('SELECT count(DISTINCT user_id) c FROM attempts WHERE submitted IS NOT NULL AND submitted>?',[Date.now()-7*864e5]),
   attempts:await one('SELECT count(*) c FROM attempts WHERE submitted IS NOT NULL'),papers:await one('SELECT count(*) c FROM papers'),pending:await one("SELECT count(*) c FROM mock_requests WHERE status='pending'"),reqs:await one('SELECT count(*) c FROM mock_requests')};
  r.render('admin',{exams:await db.all('SELECT * FROM exams'),st,tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT count(*) FROM attempts WHERE test_id=t.id AND submitted IS NOT NULL) att FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})}));
+// ---- report a question ----
+app.post('/report-question',need,rl('qrep',12,36e5),A(async(q,r)=>{r.set('Cache-Control','no-store');
+ const qid=N(q.body&&q.body.question_id);const reason=String((q.body&&q.body.reason)||'').trim().slice(0,60);
+ const note=String((q.body&&q.body.note)||'').trim().slice(0,500);
+ if(!qid)return r.status(400).json({error:'No question'});
+ if(!reason)return r.status(400).json({error:'Pick a reason'});
+ const qq=await db.get('SELECT id FROM questions WHERE id=?',[qid]);if(!qq)return r.status(404).json({error:'Question not found'});
+ const dup=await db.get("SELECT id FROM qreports WHERE question_id=? AND user_id=? AND status='open'",[qid,q.session.user.id]);
+ if(dup)return r.json({ok:1,already:1});
+ await db.run('INSERT INTO qreports(question_id,user_id,reason,note,status,created) VALUES(?,?,?,?,?,?)',[qid,q.session.user.id,reason,note,'open',Date.now()]);
+ r.json({ok:1})}));
+app.get('/admin/reports',need,adm,A(async(q,r)=>{
+ const rows=await db.all("SELECT rep.id,rep.reason,rep.note,rep.status,rep.created,rep.question_id,u.email ue,q.text qt,t.title tt,t.slug ts FROM qreports rep LEFT JOIN users u ON u.id=rep.user_id LEFT JOIN questions q ON q.id=rep.question_id LEFT JOIN tests t ON t.id=q.test_id ORDER BY rep.status='open' DESC, rep.id DESC LIMIT 300");
+ r.render('admin_reports',{rows,title:'Question reports | Admin',desc:'',canon:BASE+'/admin/reports',noindex:true,flash:q.query.m||null})}));
+app.post('/admin/report/:id/close',need,adm,A(async(q,r)=>{await db.run("UPDATE qreports SET status='closed' WHERE id=?",[N(q.params.id)]);r.redirect('/admin/reports?m=Report closed')}));
 app.get('/admin/audit/attempts',need,adm,A(async(q,r)=>{
  const T0=Date.parse('2026-12-10T09:59:16Z'), T1=Date.parse('2026-12-10T10:01:30Z');
  const tests=await db.all("SELECT t.id,t.slug,t.title FROM tests t JOIN papers p ON p.test_id=t.id AND p.status='published' GROUP BY t.id,t.slug,t.title ORDER BY t.title");
