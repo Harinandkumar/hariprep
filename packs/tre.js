@@ -12,7 +12,7 @@ module.exports=async db=>{
  const elig='Postgraduate or equivalent in Computer Science with B.Ed. for Class 11-12, as per BPSC Advertisement 15/2026. Check the official notification.';
  let e=await db.get("SELECT id FROM exams WHERE slug='bpsc-tre-4-computer-science'");
  if(!e){await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',['bpsc-tre-4-computer-science','BPSC TRE 4.0 Computer Science','ssc',desc,pat,syl,elig,faqs]);e=await db.get("SELECT id FROM exams WHERE slug='bpsc-tre-4-computer-science'")}
- await db.run('UPDATE exams SET links=?,faqs=?,pattern=?,syllabus=? WHERE id=?',[JSON.stringify(LINKS),faqs,pat,syl,e.id]);
+ await db.run('UPDATE exams SET name=?,links=?,faqs=?,pattern=?,syllabus=? WHERE id=?',['BPSC TRE',JSON.stringify(LINKS),faqs,pat,syl,e.id]);
 
  let pq;try{pq=require('./bpsc-tre3-cs-pyq.json')}catch(x){pq=null}
  if(pq&&pq.length===78&&pq.every(q=>q.options.length===5)){
