@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-15",
+ "updated": "2026-12-15T06:56:00+05:30",
+ "items": [
+  {
+   "id": "ca-20261215-1",
+   "cat": {
+    "en": "Economy / Inflation",
+    "hi": "अर्थव्यवस्था / महंगाई"
+   },
+   "en": "Retail inflation rose to a 25-month high of 6.2% in November 2026, the second consecutive month above the Reserve Bank of India's 6% upper tolerance limit, according to Consumer Price Index data released by the Ministry of Statistics and Programme Implementation. Retail inflation was 6.1% in October. Wholesale inflation stayed in double digits at 11.9%.",
+   "hi": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय के उपभोक्ता मूल्य सूचकांक (सीपीआई) आंकड़ों के अनुसार नवंबर 2026 में खुदरा महंगाई बढ़कर 6.2 प्रतिशत हो गई, जो 25 महीनों का उच्चतम स्तर है और लगातार दूसरा महीना है जब यह भारतीय रिजर्व बैंक की 6 प्रतिशत की ऊपरी सहनशीलता सीमा से ऊपर रही। अक्टूबर में खुदरा महंगाई 6.1 प्रतिशत थी। थोक महंगाई 11.9 प्रतिशत के साथ दोहरे अंकों में बनी रही।",
+   "src": {
+    "name": "The Hindu",
+    "url": "https://www.thehindu.com/news/the-hindu-morning-digest-december-15-2026/article71815697.ece",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "ca-20261215-2",
+   "cat": {
+    "en": "Economy / Trade",
+    "hi": "अर्थव्यवस्था / व्यापार"
+   },
+   "en": "India and the United States signed a trade deal on 14 December 2026, which U.S. President Donald Trump described as a \"trade deal\", hours after Commerce Secretary Rajesh Agrawal had said no deal would be signed on the sidelines of the G20. \"We are very close on the deal, but not signing now,\" Mr. Agrawal had said earlier.",
+   "hi": "14 दिसंबर 2026 को भारत और अमेरिका ने एक व्यापार समझौते पर हस्ताक्षर किए, जिसे अमेरिकी राष्ट्रपति डोनाल्ड ट्रंप ने \"व्यापार समझौता\" कहा। इससे कुछ घंटे पहले वाणिज्य सचिव राजेश अग्रवाल ने कहा था कि जी20 के दौरान कोई समझौता नहीं होगा। अग्रवाल ने पहले कहा था, \"हम समझौते के बहुत करीब हैं, लेकिन अभी हस्ताक्षर नहीं हो रहे।\"",
+   "src": {
+    "name": "The Hindu",
+    "url": "https://www.thehindu.com/news/the-hindu-morning-digest-december-15-2026/article71815697.ece",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "ca-20261215-3",
+   "cat": {
+    "en": "West Bengal / Disaster",
+    "hi": "पश्चिम बंगाल / आपदा"
+   },
+   "en": "At least 57 miners were feared trapped underground for more than 24 hours after an explosion at the Chinakuri No. 3 colliery near Asansol in West Bengal's Paschim Bardhaman district on 13 December 2026. NDRF and SDRF teams were struggling to reach the affected zone because of toxic and explosive gases, and authorities said it could take another 10 to 14 hours to reach the blast site.",
+   "hi": "13 दिसंबर 2026 को पश्चिम बंगाल के पश्चिम बर्धमान जिले में असनसोल के पास चिनाकुड़ी नंबर 3 कोलियरी में विस्फोट के बाद कम से कम 57 खनिकों के 24 घंटे से अधिक समय तक भूमिगत फंसे होने की आशंका है। जहरीली और विस्फोटक गैसों के कारण एनडीआरएफ और एसडीआरएफ की टीमें प्रभावित क्षेत्र तक पहुंचने में जूझ रही हैं, और अधिकारियों ने कहा कि विस्फोट स्थल तक पहुंचने में 10 से 14 घंटे और लग सकते हैं।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-4",
+   "cat": {
+    "en": "International / Disaster",
+    "hi": "अंतरराष्ट्रीय / आपदा"
+   },
+   "en": "A 5.8-magnitude earthquake struck northwestern China early on 14 December 2026, killing at least 62 people and injuring 124 others, according to official media.",
+   "hi": "14 दिसंबर 2026 की सुबह उत्तर-पश्चिमी चीन में 5.8 तीव्रता का भूकंप आया, जिसमें कम से कम 62 लोगों की मौत हुई और 124 अन्य घायल हुए, ऐसा सरकारी मीडिया के अनुसार।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-5",
+   "cat": {
+    "en": "Technology / Aviation",
+    "hi": "प्रौद्योगिकी / विमानन"
+   },
+   "en": "IndiGo cancelled 287 flights on 14 December 2026, disrupting travel for more than 51,000 passengers, after a global outage of Microsoft's Azure cloud services crippled the airline's reservation and check-in systems.",
+   "hi": "14 दिसंबर 2026 को माइक्रोसॉफ्ट की अजूर क्लाउड सेवाओं में वैश्विक बाधा से एयरलाइन की आरक्षण और चेक-इन प्रणालियाँ ठप होने के बाद इंडिगो ने 287 उड़ानें रद्द कर दीं, जिससे 51,000 से अधिक यात्रियों की यात्रा प्रभावित हुई।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-6",
+   "cat": {
+    "en": "International / Security",
+    "hi": "अंतरराष्ट्रीय / सुरक्षा"
+   },
+   "en": "Two Indian seafarers went missing and three others were injured after an attack on a UAE-flagged commercial vessel near Oman's Khasab, and India condemned the strike.",
+   "hi": "ओमान के खसब के पास संयुक्त अरब अमीरात के झंडे वाले एक वाणिज्यिक जहाज पर हमले में दो भारतीय नाविक लापता हो गए और तीन अन्य घायल हुए। भारत ने इस हमले की निंदा की।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-7",
+   "cat": {
+    "en": "Uttar Pradesh / Schemes",
+    "hi": "उत्तर प्रदेश / योजनाएं"
+   },
+   "en": "Uttar Pradesh Chief Minister Yogi Adityanath launched the portal of the Karmashil Atmanirbhar Mahila Labh Yojana (CM Kamal Yojana) on 14 December 2026, under which eligible women in the State will receive financial assistance totalling ₹20,000. Applications open on 15 December.",
+   "hi": "उत्तर प्रदेश के मुख्यमंत्री योगी आदित्यनाथ ने 14 दिसंबर 2026 को कर्मशील आत्मनिर्भर महिला लाभ योजना (सीएम कमल योजना) का पोर्टल शुरू किया, जिसके तहत राज्य की पात्र महिलाओं को कुल 20,000 रुपये की आर्थिक सहायता मिलेगी। आवेदन 15 दिसंबर से शुरू होंगे।",
+   "src": {
+    "name": "The Hindu",
+    "url": "https://www.thehindu.com/news/the-hindu-morning-digest-december-15-2026/article71815697.ece",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "ca-20261215-8",
+   "cat": {
+    "en": "Judiciary / Education",
+    "hi": "न्यायपालिका / शिक्षा"
+   },
+   "en": "The Supreme Court said on 14 December 2026 that it would ensure the National Testing Agency reforms recommended after the NEET-UG 2026 paper leak do not remain on paper, confined to reports and affidavits.",
+   "hi": "सुप्रीम कोर्ट ने 14 दिसंबर 2026 को कहा कि वह यह सुनिश्चित करेगा कि नीट-यूजी 2026 पेपर लीक के बाद सुझाए गए राष्ट्रीय परीक्षण एजेंसी (एनटीए) के सुधार केवल रिपोर्ट और हलफनामों तक सीमित न रह जाएं।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-9",
+   "cat": {
+    "en": "Judiciary / Environment",
+    "hi": "न्यायपालिका / पर्यावरण"
+   },
+   "en": "The Supreme Court ordered the immediate closure of 198 tanneries contaminating the Palar river in Tamil Nadu on 14 December 2026, calling State pollution control boards \"thoroughly useless\" and saying they were hand in glove with polluting industries.",
+   "hi": "सुप्रीम कोर्ट ने 14 दिसंबर 2026 को तमिलनाडु में पालार नदी को प्रदूषित करने वाली 198 चर्म शोधन इकाइयों (टैनरी) को तुरंत बंद करने का आदेश दिया। कोर्ट ने राज्य प्रदूषण नियंत्रण बोर्डों को \"पूरी तरह बेकार\" कहा और कहा कि वे प्रदूषण फैलाने वाले उद्योगों से मिलीभगत कर रहे हैं।",
+   "src": {
+    "name": "PTI (via The Samaja)",
+    "url": "https://thesamaja.com/en/national-news/pti-highlights-top-stories-at-9-pm-14-dec",
+    "date": "2026-12-14"
+   }
+  },
+  {
+   "id": "ca-20261215-10",
+   "cat": {
+    "en": "International / G20",
+    "hi": "अंतरराष्ट्रीय / जी20"
+   },
+   "en": "Prime Minister Narendra Modi proposed three initiatives for the G20 on 14 December 2026: deregulation to promote enterprise, transparency in credit ratings, and faster cross-border remittances, aimed at the development of the Global South.",
+   "hi": "प्रधानमंत्री नरेंद्र मोदी ने 14 दिसंबर 2026 को जी20 के लिए तीन पहलों का प्रस्ताव रखा: उद्यम को बढ़ावा देने के लिए नियमों में ढील, क्रेडिट रेटिंग में पारदर्शिता और सीमा पार धन प्रेषण को तेज करना। इनका उद्देश्य ग्लोबल साउथ का विकास है।",
+   "src": {
+    "name": "The Hindu",
+    "url": "https://www.thehindu.com/news/the-hindu-morning-digest-december-15-2026/article71815697.ece",
+    "date": "2026-12-15"
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": {
+    "en": "What was India's retail inflation rate in November 2026?",
+    "hi": "नवंबर 2026 में भारत की खुदरा महंगाई दर क्या थी?"
+   },
+   "opts": {
+    "en": [
+     "6.2%",
+     "6.1%",
+     "5.8%",
+     "7.1%"
+    ],
+    "hi": [
+     "6.2 प्रतिशत",
+     "6.1 प्रतिशत",
+     "5.8 प्रतिशत",
+     "7.1 प्रतिशत"
+    ]
+   },
+   "ans": 0,
+   "why": {
+    "en": "Retail inflation hit a 25-month high of 6.2% in November, up from 6.1% in October.",
+    "hi": "नवंबर में खुदरा महंगाई 6.2 प्रतिशत के 25 महीने के उच्चतम स्तर पर पहुंची, जो अक्टूबर के 6.1 प्रतिशत से अधिक है।"
+   }
+  },
+  {
+   "q": {
+    "en": "How many flights did IndiGo cancel after the Microsoft Azure outage?",
+    "hi": "माइक्रोसॉफ्ट अजूर बाधा के बाद इंडिगो ने कितनी उड़ानें रद्द कीं?"
+   },
+   "opts": {
+    "en": [
+     "287",
+     "178",
+     "412",
+     "96"
+    ],
+    "hi": [
+     "287",
+     "178",
+     "412",
+     "96"
+    ]
+   },
+   "ans": 0,
+   "why": {
+    "en": "IndiGo cancelled 287 flights, affecting more than 51,000 passengers, after the outage crippled its reservation and check-in systems.",
+    "hi": "बाधा से आरक्षण और चेक-इन प्रणालियाँ ठप होने के बाद इंडिगो ने 287 उड़ानें रद्द कीं, जिससे 51,000 से अधिक यात्री प्रभावित हुए।"
+   }
+  },
+  {
+   "q": {
+    "en": "What was the magnitude of the earthquake that struck northwestern China on 14 December 2026?",
+    "hi": "14 दिसंबर 2026 को उत्तर-पश्चिमी चीन में आए भूकंप की तीव्रता कितनी थी?"
+   },
+   "opts": {
+    "en": [
+     "5.8",
+     "6.4",
+     "5.2",
+     "7.0"
+    ],
+    "hi": [
+     "5.8",
+     "6.4",
+     "5.2",
+     "7.0"
+    ]
+   },
+   "ans": 0,
+   "why": {
+    "en": "The 5.8-magnitude quake killed at least 62 people and injured 124, according to official media.",
+    "hi": "सरकारी मीडिया के अनुसार 5.8 तीव्रता के भूकंप में कम से कम 62 लोगों की मौत हुई और 124 घायल हुए।"
+   }
+  },
+  {
+   "q": {
+    "en": "The Supreme Court ordered the closure of how many tanneries polluting the Palar river in Tamil Nadu?",
+    "hi": "सुप्रीम कोर्ट ने तमिलनाडु में पालार नदी को प्रदूषित करने वाली कितनी टैनरियों को बंद करने का आदेश दिया?"
+   },
+   "opts": {
+    "en": [
+     "198",
+     "98",
+     "264",
+     "150"
+    ],
+    "hi": [
+     "198",
+     "98",
+     "264",
+     "150"
+    ]
+   },
+   "ans": 0,
+   "why": {
+    "en": "The Court ordered the immediate closure of 198 tanneries and called the State pollution control boards thoroughly useless.",
+    "hi": "कोर्ट ने 198 टैनरियों को तुरंत बंद करने का आदेश दिया और राज्य प्रदूषण नियंत्रण बोर्डों को पूरी तरह बेकार कहा।"
+   }
+  },
+  {
+   "q": {
+    "en": "Under Uttar Pradesh's CM Kamal Yojana, how much financial assistance will eligible women receive in total?",
+    "hi": "उत्तर प्रदेश की सीएम कमल योजना के तहत पात्र महिलाओं को कुल कितनी आर्थिक सहायता मिलेगी?"
+   },
+   "opts": {
+    "en": [
+     "₹20,000",
+     "₹12,000",
+     "₹25,000",
+     "₹18,000"
+    ],
+    "hi": [
+     "20,000 रुपये",
+     "12,000 रुपये",
+     "25,000 रुपये",
+     "18,000 रुपये"
+    ]
+   },
+   "ans": 0,
+   "why": {
+    "en": "The Karmashil Atmanirbhar Mahila Labh Yojana gives eligible women assistance totalling ₹20,000, with applications from 15 December.",
+    "hi": "कर्मशील आत्मनिर्भर महिला लाभ योजना के तहत पात्र महिलाओं को कुल 20,000 रुपये मिलते हैं, और आवेदन 15 दिसंबर से शुरू हैं।"
+   }
+  }
+ ]
+}
