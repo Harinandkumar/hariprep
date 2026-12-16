@@ -385,8 +385,8 @@ footer p{color:#cdb3ae}
 .art-pre{background:#1f1414;color:#f7ecec;border-radius:var(--r);padding:14px 16px;overflow:auto;margin:0 0 18px;-webkit-overflow-scrolling:touch}
 .art-pre code{background:none;color:inherit;padding:0;font-size:14px;line-height:1.6;white-space:pre}
 .art-table{overflow-x:auto;margin:0 0 18px;-webkit-overflow-scrolling:touch}
-.art-table table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
-.art-table th,.art-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.art-table table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px;display:table}
+.art-table th,.art-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .art-table th{background:var(--brand-50);color:var(--ink);font-weight:700}
 .art-table code{font-size:.92em}
 .art-fig{margin:0 0 18px}
@@ -403,4 +403,4 @@ footer p{color:#cdb3ae}
 .art-form-actions{display:flex;gap:14px;align-items:center}
 .art-actions form{display:inline}
 .art-actions .lnk{background:none;border:0;color:var(--brand);cursor:pointer;font:inherit;padding:0;text-decoration:underline}
-@media(max-width:640px){.art-body{font-size:16px}.art-pre{font-size:13px;padding:12px}.art-pre code{white-space:pre-wrap;word-break:break-word}.art-table table{min-width:0;width:100%;table-layout:fixed;font-size:14px}.art-table th,.art-table td{padding:6px 8px;word-break:break-word}.art-table code{word-break:break-all}}
+@media(max-width:640px){.art-body{font-size:16px}.art-pre{font-size:13px;padding:12px}.art-pre code{white-space:pre-wrap;word-break:break-word}.art-table{overflow:visible}.art-table table,.art-table thead,.art-table tbody,.art-table tr,.art-table th,.art-table td{display:block;width:auto;max-width:100%}.art-table thead{display:none}.art-table table{border:0;background:none;border-radius:0;font-size:14.5px;min-width:0}.art-table tbody tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--surface);overflow:hidden}.art-table td{border:0;border-top:1px solid var(--line);padding:8px 12px;word-break:break-word}.art-table td:first-child{border-top:0;font-weight:600;background:var(--brand-50)}.art-table code{word-break:break-word}}

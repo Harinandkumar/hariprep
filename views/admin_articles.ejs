@@ -3,6 +3,11 @@
 <p><a href="/admin">Back to admin</a> · <a href="/admin/articles/new">New article</a> · <a href="/articles">View public section</a></p>
 <% if(flash){ %><p class="flash"><%= flash %></p><% } %>
 <p>Articles live at <b>/articles</b>, one page each at <b>/articles/&lt;slug&gt;</b>. A new article is saved as a draft and only appears on the site, in the nav and in the sitemap once you publish it. Body text is Markdown: <code>## heading</code>, <code>```</code> fences for code, <code>![alt text](/path.png)</code> for images, <code>**bold**</code>, <code>[link](https://…)</code>, and <code>- item</code> for lists.</p>
+<form method="post" action="/admin/articles/import?csrf=<%= csrf %>" enctype="multipart/form-data" class="art-form" style="max-width:560px;margin:14px 0 22px">
+  <label>Import a Markdown file as a draft<input type="file" name="file" accept=".md,.markdown,text/markdown" required><small>The first heading becomes the title and the file is saved as a draft, exactly like the editor.</small></label>
+  <label>Topic<input name="topic" placeholder="Coding" maxlength="60"></label>
+  <div class="art-form-actions"><button class="btn sm" type="submit">Import as draft</button></div>
+</form>
 <% if(!list.length){ %><p>No articles yet. <a href="/admin/articles/new">Write the first one</a>.</p><% }else{ %>
 <table><tr><th>#</th><th>Title</th><th>Topic</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr>
 <% list.forEach(a=>{ %>

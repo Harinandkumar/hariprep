@@ -43,7 +43,7 @@ function linkify(s){return escHtml(s).replace(/(^|[\s(])((?:https?:\/\/|\/(?!\/)
 const tr=(q,k)=>langPack(((q.session&&q.session.lang)==='hi')?'hi':'en')[k];
 function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session.csrf}
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
- if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token');if(t!==q.session.csrf)return r.status(403).render('msg',{h:tr(q,'err_sess_h'),p:tr(q,'err_sess_p'),title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
+ if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token')||q.query._csrf;if(t!==q.session.csrf)return r.status(403).render('msg',{h:tr(q,'err_sess_h'),p:tr(q,'err_sess_p'),title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
 const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:tr(q,'err_rate_h'),p:tr(q,'err_rate_p')});a.push(now);hits.set(k,a);n()};
 setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
@@ -423,6 +423,28 @@ app.post('/admin/articles',need,adm,A(async(q,r)=>{const b=q.body;
  const slug=await artSlug(b.slug||b.title,null);const now=Date.now();
  await db.run('INSERT INTO articles(slug,title,topic,summary,body,cover,cover_alt,status,published,updated,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)',[slug,b.title.trim(),(b.topic||'').trim(),(b.summary||'').trim(),b.body,b.cover||'',b.cover_alt||'','draft',null,now,now]);
  artCache.t=0;r.redirect('/admin/articles?m=Draft saved')}));
+// Import a Markdown file as a draft: a file upload instead of the body text field.
+function multipartFields(buf,boundary){const out={};const str=buf.toString('utf8');
+ for(const p of str.split('--'+boundary)){const i=p.indexOf('\r\n\r\n');if(i<0)continue;
+  const head=p.slice(0,i);const nm=/name="([^"]+)"/.exec(head);if(!nm)continue;
+  let body=p.slice(i+4);body=body.replace(/\r\n$/,'').replace(/--$/,'').replace(/\r\n$/,'');
+  const fn=/filename="([^"]*)"/.exec(head);out[nm[1]]={value:body,filename:fn?fn[1]:null};}
+ return out;}
+app.post('/admin/articles/import',need,adm,express.raw({type:'multipart/form-data',limit:'8mb'}),A(async(q,r)=>{
+ const ct=q.headers['content-type']||'';const m=/boundary=(?:"([^"]+)"|([^;]+))/i.exec(ct);
+ if(!m||!Buffer.isBuffer(q.body))return r.redirect('/admin/articles?m=Upload%20failed');
+ const f=multipartFields(q.body,(m[1]||m[2]).trim());
+ const up=f.file;if(!up||!up.value||!up.value.trim())return r.redirect('/admin/articles?m=No%20file%20read');
+ let md=up.value.replace(/\r\n/g,'\n');
+ let title=(f.title&&f.title.value||'').trim();
+ const h=/^#\s+(.+)$/m.exec(md);
+ if(!title&&h)title=h[1].trim();
+ if(!title&&up.filename)title=up.filename.replace(/\.(md|markdown)$/i,'').replace(/[-_]+/g,' ').trim();
+ if(h&&h[1].trim()===title)md=md.replace(/^#\s+.+\n+/,'');
+ const topic=(f.topic&&f.topic.value||'').trim(),summary=(f.summary&&f.summary.value||'').trim();
+ const slug=await artSlug((f.slug&&f.slug.value||'')||title,null);const now=Date.now();
+ await db.run('INSERT INTO articles(slug,title,topic,summary,body,cover,cover_alt,status,published,updated,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)',[slug,title,topic,summary,md,'','','draft',null,now,now]);
+ artCache.t=0;r.redirect('/admin/articles?m=Draft%20imported')}));
 app.get('/admin/articles/:id/edit',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');r.render('admin_article',{a,err:null,title:'Edit article · admin',desc:'',ld:null})}));
 app.post('/admin/articles/:id',need,adm,A(async(q,r)=>{const b=q.body;const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');
  if(!b.title||!b.title.trim()||!b.body||!b.body.trim())return r.render('admin_article',{a:Object.assign({},a,b),err:'Title and body are required.',title:'Edit article · admin',desc:'',ld:null});
