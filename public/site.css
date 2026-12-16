@@ -34,9 +34,9 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0}
 
 /* header */
 header{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-.nav{display:flex;justify-content:space-between;align-items:center;height:66px}
-.nav nav{display:flex;align-items:center;gap:2px}
-.nav nav a,.nav nav button.lnk{margin:0;padding:9px 12px;border-radius:var(--r-sm);color:var(--mut);font-size:15px;font-weight:500;transition:background .14s,color .14s}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:10px;flex-wrap:wrap}
+.nav nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end;row-gap:2px;min-width:0}
+.nav nav a,.nav nav button.lnk{margin:0;padding:9px 12px;border-radius:var(--r-sm);color:var(--mut);font-size:15px;font-weight:500;white-space:nowrap;flex:0 0 auto;transition:background .14s,color .14s}
 .nav nav a:hover,.nav nav button.lnk:hover{background:var(--line2);color:var(--ink);text-decoration:none}
 .logo{display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none!important}
 .logo:before{content:"H";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;-webkit-text-fill-color:#fff;font-size:16px;font-weight:800;box-shadow:0 2px 8px rgba(31,75,216,.28)}
@@ -220,6 +220,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  footer a{display:inline-block;margin:0 14px 8px 0}
 }
 @media(max-width:700px){.qimg{width:calc(100vw - 24px);max-width:none}}
+@media (min-width:641px) and (max-width:1180px){.nav nav a,.nav nav button.lnk{padding:8px 9px;font-size:14px}.nav .logo{font-size:20px}}
 @media print{header,footer,.noprint{display:none!important}.card,.panel,.stat{box-shadow:none}}
 
 /* dashboard: section accuracy bars (CSS only, no chart library) */
