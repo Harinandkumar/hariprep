@@ -1,0 +1,730 @@
+{
+ "title": "Django tutorial",
+ "intro": "Short topic-by-topic lessons. Each page explains one idea in plain words, shows the command or code, explains every line of it, and shows what you should see.",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Getting started",
+   "topics": [
+    {
+     "slug": "what-is-django",
+     "title": "What is Django?",
+     "summary": "What a web framework is, what Django gives you, and what you need on your computer before the first command.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Django is a free framework for building websites with Python. A framework is a collection of ready-made parts that almost every website needs. Instead of writing them yourself, you use Django's."
+      },
+      {
+       "t": "p",
+       "x": "The parts Django gives you are: a way to decide which page a visitor gets for a given web address, a way to store and read data in a database, a way to build HTML pages, and an admin panel where you can add and edit data in a browser without writing extra code."
+      },
+      {
+       "t": "h2",
+       "x": "The three words you will keep meeting"
+      },
+      {
+       "t": "p",
+       "x": "Django code is organised in three layers, together called **MVT**:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Model** - a Python class that describes one table in the database. Each attribute is a column.",
+        "**View** - a Python function that receives a request and returns a response. It decides what the visitor gets.",
+        "**Template** - an HTML file with small placeholders in it. The view fills them in and the browser shows the result."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "When a visitor opens a page, Django finds the view for that address, the view asks the models for data, and the view passes that data to a template. The template becomes HTML, and the HTML goes back to the browser."
+      },
+      {
+       "t": "h2",
+       "x": "What a view looks like"
+      },
+      {
+       "t": "p",
+       "x": "This is a complete, working view. It does not touch a database and it does not use a template; it just returns text."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.http import HttpResponse\n\ndef hello(request):\n    return HttpResponse(\"Hello from Django\")"
+      },
+      {
+       "t": "p",
+       "x": "What each line does:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`from django.http import HttpResponse` brings one tool from Django into this file: the class that turns text into a web response.",
+        "`def hello(request):` defines a Python function named `hello`. Django will call it and pass in `request`, an object holding everything the browser sent.",
+        "`return HttpResponse(\"Hello from Django\")` creates the response with that text inside, and returns it. Django sends it to the browser."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The browser would show exactly this:"
+      },
+      {
+       "t": "out",
+       "x": "Hello from Django"
+      },
+      {
+       "t": "note",
+       "x": "You do not need to type this yet. In the section after this one you will create a project and write a view like this for real. The point right now is the shape: a Python function that takes a request and returns a response."
+      },
+      {
+       "t": "h2",
+       "x": "What you need on your computer"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Python 3.10 or newer.** The next page installs it and checks it.",
+        "**A terminal.** On Windows, press the Start button, type `cmd`, and open Command Prompt. Every command in this tutorial is typed there and run with Enter.",
+        "**A code editor.** VS Code is free. Notepad also works, but it will not colour the code."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "You do not need to know HTML, CSS or databases before you start. Everything this tutorial uses is explained on the page where it first appears."
+      }
+     ]
+    },
+    {
+     "slug": "install-python",
+     "title": "Install Python",
+     "summary": "Install Python 3 on Windows the right way, check the version, and fix the most common install mistake.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Django is a Python library, so Python has to be on the computer first. Python is a program that reads a `.py` file and runs it."
+      },
+      {
+       "t": "h2",
+       "x": "Step 1: download and install"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Open python.org in a browser and go to Downloads. The site offers the Windows installer for the current version.",
+        "Run the installer. On the first screen, tick **Add python.exe to PATH** at the bottom, then click **Install Now**.",
+        "Wait for it to finish, then close the installer."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The PATH tick is the important one. PATH is the list of folders Windows searches when you type a command. Without the tick, Windows does not know where Python is, and every `python` command fails."
+      },
+      {
+       "t": "h2",
+       "x": "Step 2: check that it works"
+      },
+      {
+       "t": "p",
+       "x": "Open Command Prompt: press Start, type `cmd`, open it, and run this."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python --version"
+      },
+      {
+       "t": "out",
+       "x": "Python 3.12.4"
+      },
+      {
+       "t": "p",
+       "x": "You will see your own version number. Anything from 3.10 upwards is fine for this tutorial."
+      },
+      {
+       "t": "h2",
+       "x": "If it did not work"
+      },
+      {
+       "t": "p",
+       "x": "If the Microsoft Store opens instead of printing a version, Windows has a shortcut to the Store that takes over the `python` name. Fix it in one of two ways: run the installer again, choose **Modify**, and tick **Add python.exe to PATH**; or open Settings, search for **App execution aliases**, and turn off the entries for `python.exe` and `python3.exe`."
+      },
+      {
+       "t": "p",
+       "x": "If you see this instead, the same thing is wrong:"
+      },
+      {
+       "t": "err",
+       "x": "'python' is not recognized as an internal or external command,\noperable program or batch file."
+      },
+      {
+       "t": "h2",
+       "x": "Step 3: check pip"
+      },
+      {
+       "t": "p",
+       "x": "pip is the tool that downloads and installs Python packages. Django is installed with it, so check that it is there."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python -m pip --version"
+      },
+      {
+       "t": "out",
+       "x": "pip 24.2 from C:\\Users\\YourName\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pip (python 3.12)"
+      },
+      {
+       "t": "p",
+       "x": "`python -m pip` means run the module named pip using this Python. Writing it this way always uses the same Python that `python` points to, which avoids a confusing class of errors later."
+      },
+      {
+       "t": "note",
+       "x": "If pip is missing, run `python -m ensurepip --upgrade` once, then check again."
+      }
+     ]
+    },
+    {
+     "slug": "virtual-environment",
+     "title": "Create a virtual environment",
+     "summary": "Make a project folder, create a private Python environment inside it, activate it, and check which Python you are using.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A virtual environment is a folder that holds its own copy of the Python packages for one project. Packages installed there are invisible to every other project, and to the system Python."
+      },
+      {
+       "t": "p",
+       "x": "It matters because two projects often need different versions of the same package. With one environment per project, upgrading Django for project A cannot break project B."
+      },
+      {
+       "t": "h2",
+       "x": "Step 1: make a folder for the project"
+      },
+      {
+       "t": "p",
+       "x": "`mkdir` makes a folder, `cd` moves the terminal into it, and `%USERPROFILE%` is a Windows shortcut for your home folder."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "mkdir %USERPROFILE%\\projects\\django-blog\ncd %USERPROFILE%\\projects\\django-blog"
+      },
+      {
+       "t": "p",
+       "x": "After the second command your prompt shows the new folder, so you know where you are."
+      },
+      {
+       "t": "h2",
+       "x": "Step 2: create the environment"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python -m venv venv"
+      },
+      {
+       "t": "p",
+       "x": "`python -m venv` runs Python's built-in environment tool, and the last word `venv` is the name of the folder it creates. Nothing is printed. The command simply returns to the prompt, and a `venv` folder now exists inside `django-blog`."
+      },
+      {
+       "t": "p",
+       "x": "The name is a convention, not a rule. `venv` is what most people use and what the rest of this tutorial assumes."
+      },
+      {
+       "t": "h2",
+       "x": "Step 3: activate it"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "venv\\Scripts\\activate"
+      },
+      {
+       "t": "out",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog>"
+      },
+      {
+       "t": "p",
+       "x": "The prompt now starts with `(venv)`. That marker is the only sign you get, and it means every command in this window uses the environment. If you open a new Command Prompt window, the environment is not active there until you run the activate command again."
+      },
+      {
+       "t": "h2",
+       "x": "Step 4: check which Python is being used"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "where python"
+      },
+      {
+       "t": "out",
+       "x": "C:\\Users\\YourName\\projects\\django-blog\\venv\\Scripts\\python.exe"
+      },
+      {
+       "t": "p",
+       "x": "`where` lists every copy of a program Windows can find. The first line should point inside your `venv` folder. If it points at `Program Files`, the environment is not active."
+      },
+      {
+       "t": "h2",
+       "x": "Other terminals and systems"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "PowerShell: `.\\venv\\Scripts\\Activate.ps1`. If Windows refuses with a message about execution policies, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, answer Y, and try again.",
+        "Linux or macOS: `source venv/bin/activate`.",
+        "To leave the environment, type `deactivate`."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Keep the `venv` folder out of Git. It holds thousands of files that can be recreated in one command, and it is different on every computer."
+      }
+     ]
+    },
+    {
+     "slug": "install-django",
+     "title": "Install Django",
+     "summary": "Install Django inside the active environment, read the install output, and check the version Django reports.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "With the environment active, one command downloads Django and the small packages it needs, and installs them into `venv`."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "pip install django"
+      },
+      {
+       "t": "out",
+       "x": "Collecting Django\n  Downloading Django-5.2.20-py3-none-any.whl (8.3 MB)\nCollecting asgiref>=3.8.1\nCollecting sqlparse>=0.3.1\nInstalling collected packages: sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.20 asgiref-3.8.1 sqlparse-0.5.3"
+      },
+      {
+       "t": "p",
+       "x": "What the output means:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`Collecting` lines are packages being found and downloaded. Django needs two others, `asgiref` and `sqlparse`, so they come along.",
+        "`Installing collected packages` is the actual copying into the environment.",
+        "`Successfully installed` is the line that matters. If you see it, the install worked."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Your version numbers will probably be newer. That is normal, and the commands in this tutorial do not change."
+      },
+      {
+       "t": "h2",
+       "x": "Check the version"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python -m django --version"
+      },
+      {
+       "t": "out",
+       "x": "5.2.20"
+      },
+      {
+       "t": "p",
+       "x": "`python -m django` runs Django's own module, and `--version` asks it to print the number instead of doing anything else."
+      },
+      {
+       "t": "h2",
+       "x": "If it did not work"
+      },
+      {
+       "t": "p",
+       "x": "If you get this, the virtual environment is not active:"
+      },
+      {
+       "t": "err",
+       "x": "No module named django"
+      },
+      {
+       "t": "p",
+       "x": "Run `venv\\Scripts\\activate` in the same window, check for the `(venv)` marker, and try again. If the install itself failed with a network error, run `pip install django` once more; the download resumes from where it stopped."
+      },
+      {
+       "t": "note",
+       "x": "To upgrade later, use `pip install --upgrade django`. To record exactly what this project uses, run `pip freeze > requirements.txt`; another computer can then install the same set with `pip install -r requirements.txt`."
+      }
+     ]
+    },
+    {
+     "slug": "create-project",
+     "title": "Create a project",
+     "summary": "Start a Django project called mysite, understand the dot at the end of the command, and learn what every generated file is for.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A **project** is one whole website. Django can create the starting set of files for you, so you begin from something that already runs."
+      },
+      {
+       "t": "p",
+       "x": "Make sure you are in `django-blog` with the environment active, then run this."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "django-admin startproject mysite ."
+      },
+      {
+       "t": "p",
+       "x": "`django-admin` is the command-line tool Django installed a moment ago. `startproject` is the instruction. `mysite` is the name of the project, and the dot at the end is the part people get wrong."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "With the dot, the files are created in the folder you are already in. Your project folder stays `django-blog`.",
+        "Without the dot, Django creates another folder named `mysite` inside the current one, and you end up with `django-blog\\mysite\\mysite`."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Nothing is printed when it works. Check what appeared:"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "dir"
+      },
+      {
+       "t": "out",
+       "x": "manage.py\nmysite"
+      },
+      {
+       "t": "h2",
+       "x": "What each file is for"
+      },
+      {
+       "t": "p",
+       "x": "Look inside the `mysite` folder:"
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "dir mysite"
+      },
+      {
+       "t": "out",
+       "x": "__init__.py\nsettings.py\nurls.py\nasgi.py\nwsgi.py"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`manage.py` - the control panel of this project. Almost every command you run starts with `python manage.py`.",
+        "`mysite/settings.py` - the configuration: which apps are installed, which database is used, where templates live, the secret key.",
+        "`mysite/urls.py` - the address list. Each entry says which view answers which web address.",
+        "`mysite/__init__.py` - an empty file that tells Python this folder is a package. You never edit it.",
+        "`mysite/wsgi.py` and `mysite/asgi.py` - entry points used by a real web server when the site is online. You do not touch them while learning."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The name appears twice on purpose: the outer `mysite` is the folder holding the settings, and `mysite.settings` is the Python name Django uses for the file inside it."
+      },
+      {
+       "t": "note",
+       "x": "If `django-admin` is not recognised, the environment is not active in this window. Run `venv\\Scripts\\activate` and try again."
+      }
+     ]
+    },
+    {
+     "slug": "run-the-server",
+     "title": "Run the development server",
+     "summary": "Start Django's built-in server, read its output, open the site, and fix the two errors beginners hit first.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Django includes a small web server for development. It is not for real visitors, but it lets you see your site on your own computer while you build it."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python manage.py runserver"
+      },
+      {
+       "t": "out",
+       "x": "Watching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDjango version 5.2.20, using settings 'mysite.settings'\nStarting development server at http://127.0.0.1:8000/\nQuit the server with CTRL-BREAK."
+      },
+      {
+       "t": "p",
+       "x": "What the lines mean:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`System check identified no issues` means Django read your settings and found nothing broken.",
+        "`Django version 5.2.20, using settings 'mysite.settings'` confirms which settings file is in use.",
+        "`Starting development server at http://127.0.0.1:8000/` is the address to open.",
+        "The command does not return to the prompt. The server keeps running until you stop it."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Open the site"
+      },
+      {
+       "t": "p",
+       "x": "Open a browser and type `http://127.0.0.1:8000/`. `127.0.0.1` always means this computer, and `8000` is the port the server is listening on. Nobody else can reach that address."
+      },
+      {
+       "t": "p",
+       "x": "You will see a page with a small rocket. That page is Django's own, and it means everything is working."
+      },
+      {
+       "t": "h2",
+       "x": "Stop it and start it again"
+      },
+      {
+       "t": "p",
+       "x": "Go back to Command Prompt and press **Ctrl + C**. The server stops and you get your prompt back. Start it again with the same command whenever you work."
+      },
+      {
+       "t": "h2",
+       "x": "The two errors you will meet"
+      },
+      {
+       "t": "p",
+       "x": "If something else is already using port 8000:"
+      },
+      {
+       "t": "err",
+       "x": "Error: That port is already in use."
+      },
+      {
+       "t": "p",
+       "x": "Either close the other program, or start the server on a different port with `python manage.py runserver 8001`, then open `http://127.0.0.1:8001/`."
+      },
+      {
+       "t": "p",
+       "x": "If you see this, you are in the wrong folder or the environment is not active:"
+      },
+      {
+       "t": "err",
+       "x": "python: can't open file 'manage.py': [Errno 2] No such file or directory"
+      },
+      {
+       "t": "p",
+       "x": "Run `cd %USERPROFILE%\\projects\\django-blog` to get back to the folder that contains `manage.py`."
+      },
+      {
+       "t": "note",
+       "x": "Leave the server running while you work. When you save a Python file, Django reloads it by itself. When you save an HTML template, you only refresh the browser."
+      }
+     ]
+    },
+    {
+     "slug": "create-an-app",
+     "title": "Create an app",
+     "summary": "Create the blog app, see the files Django gives you, and register the app in the project settings.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A **project** is the whole site. An **app** is one job inside it: the blog, the shop, the accounts. One project can hold several apps, and each app keeps its own files together."
+      },
+      {
+       "t": "p",
+       "x": "Everything you build from here lives in an app, so make one now."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "python manage.py startapp blog"
+      },
+      {
+       "t": "p",
+       "x": "`startapp` creates a folder named `blog` next to `manage.py`, already containing the files an app needs. Nothing is printed."
+      },
+      {
+       "t": "code",
+       "lang": "bat",
+       "x": "dir blog"
+      },
+      {
+       "t": "out",
+       "x": "__init__.py\nadmin.py\napps.py\nmigrations\nmodels.py\ntests.py\nviews.py"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`views.py` - the functions that answer requests. This is the file you will edit most.",
+        "`models.py` - the database tables for this app, written as Python classes.",
+        "`admin.py` - what this app shows in the admin panel.",
+        "`apps.py` - small settings for the app itself. You can ignore it.",
+        "`tests.py` - where automated tests go. Empty for now.",
+        "`migrations/` - Django writes database change files here. Never edit them by hand."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Register the app"
+      },
+      {
+       "t": "p",
+       "x": "A new app is invisible to the project until it is listed in the settings. Open `mysite/settings.py`, find `INSTALLED_APPS`, and add `'blog',` as the last line of that list."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "INSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'blog',\n]"
+      },
+      {
+       "t": "p",
+       "x": "What changed: the other six entries are Django's own apps and were already there. `'blog',` is yours. The name must match the folder name exactly, and the comma at the end matters because this is a Python list."
+      },
+      {
+       "t": "p",
+       "x": "Save the file. If the server is running, it reloads on its own and prints:"
+      },
+      {
+       "t": "out",
+       "x": "System check identified no issues (0 silenced)."
+      },
+      {
+       "t": "h2",
+       "x": "If it did not work"
+      },
+      {
+       "t": "p",
+       "x": "A mismatch between the folder name and the settings entry produces this:"
+      },
+      {
+       "t": "err",
+       "x": "ModuleNotFoundError: No module named 'blog'"
+      },
+      {
+       "t": "p",
+       "x": "Check that the folder is called `blog`, that `'blog'` is written the same way, and that `blog` sits next to `manage.py` and not inside another folder."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pages and templates",
+   "topics": [
+    {
+     "slug": "urls-and-views",
+     "title": "URLs and views"
+    },
+    {
+     "slug": "templates",
+     "title": "Templates"
+    },
+    {
+     "slug": "static-files",
+     "title": "Static files"
+    },
+    {
+     "slug": "template-data",
+     "title": "Passing data to a template"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Models and the database",
+   "topics": [
+    {
+     "slug": "first-model",
+     "title": "Your first model"
+    },
+    {
+     "slug": "migrations",
+     "title": "Migrations"
+    },
+    {
+     "slug": "admin-panel",
+     "title": "The admin panel"
+    },
+    {
+     "slug": "querysets",
+     "title": "QuerySets"
+    },
+    {
+     "slug": "relationships",
+     "title": "Relationships"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Forms",
+   "topics": [
+    {
+     "slug": "forms-basics",
+     "title": "HTML forms in Django"
+    },
+    {
+     "slug": "model-forms",
+     "title": "ModelForms"
+    },
+    {
+     "slug": "validation",
+     "title": "Validation"
+    },
+    {
+     "slug": "csrf",
+     "title": "CSRF protection"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Users and login",
+   "topics": [
+    {
+     "slug": "login-logout",
+     "title": "Login and logout"
+    },
+    {
+     "slug": "signup",
+     "title": "Signup"
+    },
+    {
+     "slug": "protect-a-page",
+     "title": "Protect a page"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Going live",
+   "topics": [
+    {
+     "slug": "production-settings",
+     "title": "Settings for production"
+    },
+    {
+     "slug": "static-in-production",
+     "title": "Static files in production"
+    },
+    {
+     "slug": "deploy-checklist",
+     "title": "Deploy checklist"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Level up",
+   "topics": [
+    {
+     "slug": "testing",
+     "title": "Testing"
+    },
+    {
+     "slug": "rest-framework",
+     "title": "Django REST framework"
+    }
+   ]
+  }
+ ]
+}

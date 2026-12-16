@@ -1,0 +1,40 @@
+<%- include('head') %>
+<div class="tut">
+  <aside class="tut-side" aria-label="Tutorial topics">
+    <div class="tut-side-in">
+      <a class="tut-home" href="/tutorial"><%= d.title %></a>
+      <% d.sections.forEach(function(s){ %>
+        <p class="tut-sec"><%= s.title %></p>
+        <ul class="tut-topics">
+        <% s.topics.forEach(function(t){ var live=!!(t.blocks&&t.blocks.length); var on=(t.slug===cur.slug); %>
+          <li>
+          <% if(live){ %><a href="/tutorial/<%= t.slug %>"<% if(on){ %> class="on" aria-current="page"<% } %>><%= t.title %></a>
+          <% } else { %><span class="soon"><%= t.title %><em>soon</em></span><% } %>
+          </li>
+        <% }); %>
+        </ul>
+      <% }); %>
+    </div>
+  </aside>
+  <div class="tut-main">
+    <details class="tut-menu">
+      <summary>All topics</summary>
+      <% d.sections.forEach(function(s){ %>
+        <p class="tut-sec"><%= s.title %></p>
+        <ul class="tut-topics">
+        <% s.topics.forEach(function(t){ var live=!!(t.blocks&&t.blocks.length); %>
+          <li><% if(live){ %><a href="/tutorial/<%= t.slug %>"<% if(t.slug===cur.slug){ %> class="on"<% } %>><%= t.title %></a><% } else { %><span class="soon"><%= t.title %><em>soon</em></span><% } %></li>
+        <% }); %>
+        </ul>
+      <% }); %>
+    </details>
+    <p class="tut-crumb"><a href="/tutorial"><%= d.title %></a> · <%= cur.section %></p>
+    <h1><%= cur.title %></h1>
+    <div class="tut-body"><%- html %></div>
+    <nav class="tut-pager" aria-label="Tutorial pages">
+      <% if(prev){ %><a class="prev" href="/tutorial/<%= prev.slug %>"><span>Previous</span><b><%= prev.title %></b></a><% } else { %><span class="tut-pager-gap"></span><% } %>
+      <% if(next){ %><a class="next" href="/tutorial/<%= next.slug %>"><span>Next</span><b><%= next.title %></b></a><% } %>
+    </nav>
+  </div>
+</div>
+<%- include('foot') %>

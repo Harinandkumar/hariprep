@@ -150,6 +150,14 @@ app.get('/articles/:slug',A(async(q,r)=>{
  const a=await db.get("SELECT * FROM articles WHERE slug=? AND status='published'",[q.params.slug]);
  if(!a)return r.status(404).render('msg',{h:'Article not found',title:'Article not found | '+SITE,desc:'',ld:null,canon:BASE+'/articles'});
  artRender(r,a,false)}));
+// ---- django tutorial ----
+const tut=require('./lib/tutorial');
+app.get('/tutorial',(q,r)=>{const d=tut.data();r.redirect('/tutorial/'+d.flat[0].slug)});
+app.get('/tutorial/:slug',(q,r)=>{const f=tut.find(q.params.slug);
+ if(!f)return r.status(404).render('msg',{h:'Topic not found',p:'That tutorial page does not exist yet.',title:'Django tutorial | '+SITE,desc:'',ld:null,canon:BASE+'/tutorial'});
+ const t=f.t;
+ r.render('tutorial',{d:f.data,cur:t,prev:f.prev,next:f.next,html:tut.blocks(t.blocks),
+  title:t.title+' - Django tutorial | '+SITE,desc:t.summary||'',canon:BASE+'/tutorial/'+t.slug})});
 // auth
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
 app.get('/register',(q,r)=>r.render('auth',{mode:'register',title:'Register | '+SITE,next:q.query.next||''}));
@@ -459,7 +467,7 @@ app.post('/admin/articles/:id/delete',need,adm,A(async(q,r)=>{await db.run('DELE
 app.get('/admin/articles/:id/preview',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');artRender(r,a,a.status!=='published')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug),'/tutorial',...require('./lib/tutorial').data().flat.map(t=>'/tutorial/'+t.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 // ---- previous year papers: only papers listed as official in lib/exam-meta.js ----
 const EM=require('./lib/exam-meta');
