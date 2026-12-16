@@ -1,0 +1,21 @@
+<%- include('head') %>
+<h1><%= a && a.id ? 'Edit article' : 'New article' %></h1>
+<p><a href="/admin/articles">Back to articles</a><% if(a && a.id){ %> · <a href="/admin/articles/<%= a.id %>/preview">Preview</a><% } %></p>
+<% if(err){ %><p class="flash bad"><%= err %></p><% } %>
+<form method="post" action="<%= a && a.id ? ('/admin/articles/'+a.id) : '/admin/articles' %>" class="art-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Title<input name="title" value="<%= a ? a.title : '' %>" required maxlength="200"></label>
+  <label>Slug (URL)<input name="slug" value="<%= a ? a.slug : '' %>" placeholder="leave blank to build it from the title" maxlength="120"></label>
+  <label>Topic<input name="topic" value="<%= a ? (a.topic||'') : '' %>" placeholder="e.g. Coding, Exam strategy, Bihar" maxlength="60"><small>Free text. Topics group the list page and can be anything, not just coding.</small></label>
+  <label>Summary<textarea name="summary" rows="2" maxlength="400"><%= a ? (a.summary||'') : '' %></textarea><small>Shown on the list page and used as the meta description when set.</small></label>
+  <label>Cover image URL<input name="cover" value="<%= a ? (a.cover||'') : '' %>" placeholder="/downloads/cover.png or https://…" maxlength="500"></label>
+  <label>Cover alt text<input name="cover_alt" value="<%= a ? (a.cover_alt||'') : '' %>" maxlength="300"><small>Required for accessibility when a cover image is set.</small></label>
+  <label>Body (Markdown)<textarea name="body" rows="22" class="mono" required><%= a ? a.body : '' %></textarea>
+    <small><code>## Heading</code> · <code>```js</code> fence for code · <code>![alt](/img.png)</code> · <code>**bold**</code> · <code>[text](https://…)</code> · <code>- item</code> · <code>&gt; quote</code></small>
+  </label>
+  <div class="art-form-actions">
+    <button class="btn" type="submit">Save<%= a && a.status==='published' ? ' changes' : ' draft' %></button>
+    <a href="/admin/articles">Cancel</a>
+  </div>
+</form>
+<%- include('foot') %>

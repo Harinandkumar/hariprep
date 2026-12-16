@@ -17,6 +17,7 @@ impl.init=async()=>{for(const s of [
 `CREATE TABLE IF NOT EXISTS attempts(id ${PK},user_id INT,test_id INT,answers TEXT,score ${REAL},started BIGINT,submitted BIGINT,detail TEXT)`,
 `CREATE TABLE IF NOT EXISTS resets(id ${PK},user_id INT,token_hash TEXT,exp BIGINT,used INT DEFAULT 0)`,
 `CREATE TABLE IF NOT EXISTS posts(id ${PK},slug TEXT UNIQUE,title TEXT,excerpt TEXT,body TEXT,created BIGINT)`,
+`CREATE TABLE IF NOT EXISTS articles(id ${PK},slug TEXT UNIQUE,title TEXT,topic TEXT,summary TEXT,body TEXT,cover TEXT,cover_alt TEXT,status TEXT DEFAULT 'draft',published BIGINT,updated BIGINT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS mock_requests(id ${PK},user_id INT,exam TEXT,note TEXT,filename TEXT,size INT,pdf ${isPg?'BYTEA':'BLOB'},status TEXT DEFAULT 'pending',created BIGINT,done_at BIGINT,mock_url TEXT)`,
 `CREATE TABLE IF NOT EXISTS mock_messages(id ${PK},request_id INT,sender TEXT,body TEXT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS push_tokens(token TEXT PRIMARY KEY,user_id INT,created BIGINT)`,

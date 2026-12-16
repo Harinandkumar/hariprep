@@ -48,6 +48,9 @@ app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toStr
 const hits=new Map();const rl=(name,max,win)=>(q,r,n)=>{const k=name+q.ip,now=Date.now();let a=(hits.get(k)||[]).filter(t=>now-t<win);if(a.length>=max)return r.status(429).render('msg',{h:tr(q,'err_rate_h'),p:tr(q,'err_rate_p')});a.push(now);hits.set(k,a);n()};
 setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<9e5))hits.delete(k)},6e5).unref();
 app.use((q,r,n)=>{setLocals(q,r);n()});
+// Does the Articles section have anything published? Drives the nav link and keeps an empty section out of the index.
+const artCache={n:0,t:0};
+app.use(A(async(q,r,n)=>{if(q.method!=='GET')return n();try{if(Date.now()-artCache.t>20000){const c=await db.get("SELECT count(*) c FROM articles WHERE status='published'");artCache.n=Number(c&&c.c)||0;artCache.t=Date.now()}r.locals.hasArticles=artCache.n>0}catch(e){r.locals.hasArticles=false}n()}));
 app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
 const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
 const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:tr(q,'err_admin_h')});
@@ -118,6 +121,35 @@ app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{
 app.get('/blog',A(async(q,r)=>r.render('blog',{posts:await db.all('SELECT slug,title,excerpt,created FROM posts ORDER BY id DESC'),title:`Exam Preparation Blog | ${SITE}`,desc:'Preparation guides and tips for competitive exams.'})));
 app.get('/blog/:slug',A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE slug=?',[q.params.slug]);if(!p)return r.status(404).render('msg',{h:'Post not found'});
  r.render('post',{p,title:`${p.title} | ${SITE}`,desc:p.excerpt,ld:{"@context":"https://schema.org","@type":"Article","headline":p.title,"datePublished":new Date(N(p.created)).toISOString(),"publisher":{"@type":"Organization","name":SITE}}})}));
+// ---- articles: long-form pages, written and published from admin ----
+const md=require('./lib/markdown');
+const slugify=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-+|-+$/g,'').slice(0,90)||'article';
+const artFmt=(ms,lang)=>new Date(Number(ms||Date.now())).toLocaleDateString(lang==='hi'?'hi-IN':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+function artRender(r,a,draft){const lang=(r.locals.L&&r.locals.L._lang)||'en';const pub=a.published||a.created;
+ const bodyHtml=md.render(a.body||'');
+ const desc=(a.summary&&String(a.summary).trim())||md.plain(a.body||'').slice(0,155);
+ const ld={"@context":"https://schema.org","@type":"Article",headline:a.title,datePublished:new Date(Number(pub)).toISOString(),dateModified:new Date(Number(a.updated||pub)).toISOString(),publisher:{"@type":"Organization",name:SITE},mainEntityOfPage:BASE+'/articles/'+a.slug};
+ if(a.topic)ld.articleSection=a.topic;
+ if(a.cover)ld.image=a.cover;
+ r.render('article',{a,bodyHtml,draft:!!draft,title:a.title+' | '+SITE,desc,canon:BASE+'/articles/'+a.slug,ld,
+  iso:new Date(Number(pub)).toISOString(),pretty:artFmt(pub,lang),
+  updatedPretty:(a.updated&&Number(a.updated)-Number(pub)>86400000)?artFmt(a.updated,lang):null,
+  updatedIso:new Date(Number(a.updated||pub)).toISOString()})}
+app.get('/articles',A(async(q,r)=>{
+ const rows=await db.all("SELECT * FROM articles WHERE status='published' ORDER BY COALESCE(published,created) DESC",[]);
+ if(!rows.length)return r.status(404).render('msg',{h:'No articles yet',p:'The articles section is being prepared.',title:'Articles | '+SITE,desc:'',ld:null,canon:BASE+'/articles'});
+ const lang=(r.locals.L&&r.locals.L._lang)||'en';
+ const cur=q.query.topic?String(q.query.topic):'';
+ const all=rows.map(a=>Object.assign({},a,{iso:new Date(Number(a.published||a.created)).toISOString(),pretty:artFmt(a.published||a.created,lang)}));
+ const list=cur?all.filter(a=>(a.topic||'')===cur):all;
+ const tm=new Map();all.forEach(a=>{const k=a.topic||'';tm.set(k,(tm.get(k)||0)+1)});
+ const topics=[...tm.entries()].map(([topic,n])=>({topic,n}));
+ r.render('articles',{list,topics,cur,count:all.length,title:'Articles: guides and explanations | '+SITE,
+  desc:'Long-form articles on coding, exam strategy and preparation, each with a published date.',canon:BASE+'/articles'+(cur?('?topic='+encodeURIComponent(cur)):'')})}));
+app.get('/articles/:slug',A(async(q,r)=>{
+ const a=await db.get("SELECT * FROM articles WHERE slug=? AND status='published'",[q.params.slug]);
+ if(!a)return r.status(404).render('msg',{h:'Article not found',title:'Article not found | '+SITE,desc:'',ld:null,canon:BASE+'/articles'});
+ artRender(r,a,false)}));
 // auth
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
 app.get('/register',(q,r)=>r.render('auth',{mode:'register',title:'Register | '+SITE,next:q.query.next||''}));
@@ -382,9 +414,30 @@ app.post('/admin/import',need,adm,A(async(q,r)=>{const rows=parseCSV(q.body.csv|
 app.get('/admin/test/:id',need,adm,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE id=?',[q.params.id]);if(!t)return r.sendStatus(404);r.render('admin_test',{t,qs:await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]),title:'Admin test'})}));
 app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.get('SELECT test_id FROM questions WHERE id=?',[q.params.id]);await db.run('DELETE FROM questions WHERE id=?',[q.params.id]);r.redirect('/admin/test/'+(x?x.test_id:''))}));
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
+// ---- articles admin ----
+async function artSlug(base,id){const root=slugify(base);let s=root,i=1;for(;;){const row=await db.get('SELECT id FROM articles WHERE slug=?',[s]);if(!row||(id&&Number(row.id)===Number(id)))return s;s=root+'-'+(++i)}}
+app.get('/admin/articles',need,adm,A(async(q,r)=>{const list=await db.all('SELECT * FROM articles ORDER BY COALESCE(published,created) DESC');r.render('admin_articles',{list,flash:q.query.m||null,title:'Articles · admin',desc:'',ld:null})}));
+app.get('/admin/articles/new',need,adm,(q,r)=>r.render('admin_article',{a:null,err:null,title:'New article · admin',desc:'',ld:null}));
+app.post('/admin/articles',need,adm,A(async(q,r)=>{const b=q.body;
+ if(!b.title||!b.title.trim()||!b.body||!b.body.trim())return r.render('admin_article',{a:Object.assign({id:null},b),err:'Title and body are required.',title:'New article · admin',desc:'',ld:null});
+ const slug=await artSlug(b.slug||b.title,null);const now=Date.now();
+ await db.run('INSERT INTO articles(slug,title,topic,summary,body,cover,cover_alt,status,published,updated,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)',[slug,b.title.trim(),(b.topic||'').trim(),(b.summary||'').trim(),b.body,b.cover||'',b.cover_alt||'','draft',null,now,now]);
+ artCache.t=0;r.redirect('/admin/articles?m=Draft saved')}));
+app.get('/admin/articles/:id/edit',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');r.render('admin_article',{a,err:null,title:'Edit article · admin',desc:'',ld:null})}));
+app.post('/admin/articles/:id',need,adm,A(async(q,r)=>{const b=q.body;const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');
+ if(!b.title||!b.title.trim()||!b.body||!b.body.trim())return r.render('admin_article',{a:Object.assign({},a,b),err:'Title and body are required.',title:'Edit article · admin',desc:'',ld:null});
+ const slug=await artSlug(b.slug||b.title,a.id);
+ await db.run('UPDATE articles SET slug=?,title=?,topic=?,summary=?,body=?,cover=?,cover_alt=?,updated=? WHERE id=?',[slug,b.title.trim(),(b.topic||'').trim(),(b.summary||'').trim(),b.body,b.cover||'',b.cover_alt||'',Date.now(),a.id]);
+ artCache.t=0;r.redirect('/admin/articles?m=Saved')}));
+app.post('/admin/articles/:id/publish',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);
+ if(a){const now=Date.now();await db.run("UPDATE articles SET status='published',published=COALESCE(published,?),updated=? WHERE id=?",[now,now,a.id]);artCache.t=0}
+ r.redirect('/admin/articles?m=Published')}));
+app.post('/admin/articles/:id/unpublish',need,adm,A(async(q,r)=>{await db.run("UPDATE articles SET status='draft',updated=? WHERE id=?",[Date.now(),q.params.id]);artCache.t=0;r.redirect('/admin/articles?m=Moved back to draft')}));
+app.post('/admin/articles/:id/delete',need,adm,A(async(q,r)=>{await db.run('DELETE FROM articles WHERE id=?',[q.params.id]);artCache.t=0;r.redirect('/admin/articles?m=Deleted')}));
+app.get('/admin/articles/:id/preview',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');artRender(r,a,a.status!=='published')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const u=['/','/exams','/blog','/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 // ---- previous year papers: only papers listed as official in lib/exam-meta.js ----
 const EM=require('./lib/exam-meta');

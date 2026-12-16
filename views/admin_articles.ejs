@@ -1,0 +1,29 @@
+<%- include('head') %>
+<h1>Articles</h1>
+<p><a href="/admin">Back to admin</a> · <a href="/admin/articles/new">New article</a> · <a href="/articles">View public section</a></p>
+<% if(flash){ %><p class="flash"><%= flash %></p><% } %>
+<p>Articles live at <b>/articles</b>, one page each at <b>/articles/&lt;slug&gt;</b>. A new article is saved as a draft and only appears on the site, in the nav and in the sitemap once you publish it. Body text is Markdown: <code>## heading</code>, <code>```</code> fences for code, <code>![alt text](/path.png)</code> for images, <code>**bold**</code>, <code>[link](https://…)</code>, and <code>- item</code> for lists.</p>
+<% if(!list.length){ %><p>No articles yet. <a href="/admin/articles/new">Write the first one</a>.</p><% }else{ %>
+<table><tr><th>#</th><th>Title</th><th>Topic</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr>
+<% list.forEach(a=>{ %>
+<tr>
+  <td><%= a.id %></td>
+  <td><a href="/admin/articles/<%= a.id %>/edit"><%= a.title %></a><br><small>/articles/<%= a.slug %></small></td>
+  <td><%= a.topic || '-' %></td>
+  <td><b><%= a.status %></b></td>
+  <td><%= a.published ? new Date(num(a.published)).toISOString().slice(0,10) : '-' %></td>
+  <td><%= a.updated ? new Date(num(a.updated)).toISOString().slice(0,10) : '-' %></td>
+  <td class="art-actions">
+    <a href="/admin/articles/<%= a.id %>/preview">Preview</a>
+    <% if(a.status==='published'){ %>
+      <form method="post" action="/admin/articles/<%= a.id %>/unpublish"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk" type="submit">Unpublish</button></form>
+    <% }else{ %>
+      <form method="post" action="/admin/articles/<%= a.id %>/publish"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm" type="submit">Publish</button></form>
+    <% } %>
+    <form method="post" action="/admin/articles/<%= a.id %>/delete" onsubmit="return confirm('Delete this article?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk" type="submit">Delete</button></form>
+  </td>
+</tr>
+<% }) %>
+</table>
+<% } %>
+<%- include('foot') %>

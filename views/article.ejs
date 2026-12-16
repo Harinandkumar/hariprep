@@ -1,0 +1,12 @@
+<%- include('head') %>
+<article class="art">
+  <p class="art-crumb"><a href="/articles">Articles</a><% if(a.topic){ %> <span class="art-sep">·</span> <a href="/articles?topic=<%= encodeURIComponent(a.topic) %>"><%= a.topic %></a><% } %></p>
+  <h1 class="art-title"><%= a.title %></h1>
+  <p class="art-meta"><time datetime="<%= iso %>"><%= pretty %></time><% if(updatedPretty){ %> <span class="art-sep">·</span> Updated <time datetime="<%= updatedIso %>"><%= updatedPretty %></time><% } %><% if(draft){ %> <span class="art-sep">·</span> <b class="art-draft">Draft preview</b><% } %></p>
+  <% if(a.cover){ %>
+  <figure class="art-cover"><img src="<%= a.cover %>" alt="<%= a.cover_alt || '' %>" loading="eager" decoding="async"><% if(a.cover_alt){ %><figcaption><%= a.cover_alt %></figcaption><% } %></figure>
+  <% } %>
+  <div class="art-body"><%- bodyHtml %></div>
+  <p class="art-back"><a href="/articles">&larr; All articles</a></p>
+</article>
+<%- include('foot') %>
