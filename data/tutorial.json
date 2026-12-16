@@ -45,7 +45,7 @@
       },
       {
        "t": "p",
-       "x": "This is a complete, working view. It does not touch a database and it does not use a template; it just returns text."
+       "x": "This is a complete, working view. It does not touch a database and it does not use a template; it just returns text. The grey label above the box tells you what kind of file the code belongs in."
       },
       {
        "t": "code",
@@ -84,9 +84,13 @@
        "t": "ul",
        "items": [
         "**Python 3.10 or newer.** The next page installs it and checks it.",
-        "**A terminal.** On Windows, press the Start button, type `cmd`, and open Command Prompt. Every command in this tutorial is typed there and run with Enter.",
+        "**A terminal.** On Windows, press the Start button, type `cmd`, and open Command Prompt. Every command in this tutorial is typed there and run with Enter. In this tutorial, commands appear in a black terminal box that shows the prompt you will see on your own machine, like this one:",
         "**A code editor.** VS Code is free. Notepad also works, but it will not colour the code."
        ]
+      },
+      {
+       "t": "term",
+       "x": "C:\\Users\\YourName> cd %USERPROFILE%\\projects\n(the prompt changes to the folder you moved into)"
       },
       {
        "t": "p",
@@ -125,16 +129,11 @@
       },
       {
        "t": "p",
-       "x": "Open Command Prompt: press Start, type `cmd`, open it, and run this."
+       "x": "Open Command Prompt: press Start, type `cmd`, open it, and run this. The text before the `>` is the prompt; you type only what comes after it."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python --version"
-      },
-      {
-       "t": "out",
-       "x": "Python 3.12.4"
+       "t": "term",
+       "x": "C:\\Users\\YourName> python --version\nPython 3.12.4"
       },
       {
        "t": "p",
@@ -153,8 +152,8 @@
        "x": "If you see this instead, the same thing is wrong:"
       },
       {
-       "t": "err",
-       "x": "'python' is not recognized as an internal or external command,\noperable program or batch file."
+       "t": "term",
+       "x": "C:\\Users\\YourName> python --version\n'python' is not recognized as an internal or external command,\noperable program or batch file."
       },
       {
        "t": "h2",
@@ -165,13 +164,8 @@
        "x": "pip is the tool that downloads and installs Python packages. Django is installed with it, so check that it is there."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python -m pip --version"
-      },
-      {
-       "t": "out",
-       "x": "pip 24.2 from C:\\Users\\YourName\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pip (python 3.12)"
+       "t": "term",
+       "x": "C:\\Users\\YourName> python -m pip --version\npip 24.2 from C:\\Users\\YourName\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pip (python 3.12)"
       },
       {
        "t": "p",
@@ -205,22 +199,16 @@
        "x": "`mkdir` makes a folder, `cd` moves the terminal into it, and `%USERPROFILE%` is a Windows shortcut for your home folder."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "mkdir %USERPROFILE%\\projects\\django-blog\ncd %USERPROFILE%\\projects\\django-blog"
-      },
-      {
-       "t": "p",
-       "x": "After the second command your prompt shows the new folder, so you know where you are."
+       "t": "term",
+       "x": "C:\\Users\\YourName> mkdir %USERPROFILE%\\projects\\django-blog\nC:\\Users\\YourName> cd %USERPROFILE%\\projects\\django-blog\n(the prompt changes to the new folder)"
       },
       {
        "t": "h2",
        "x": "Step 2: create the environment"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python -m venv venv"
+       "t": "term",
+       "x": "C:\\Users\\YourName\\projects\\django-blog> python -m venv venv\n(nothing is printed; a venv folder now exists)"
       },
       {
        "t": "p",
@@ -235,13 +223,8 @@
        "x": "Step 3: activate it"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "venv\\Scripts\\activate"
-      },
-      {
-       "t": "out",
-       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog>"
+       "t": "term",
+       "x": "C:\\Users\\YourName\\projects\\django-blog> venv\\Scripts\\activate\n(venv) C:\\Users\\YourName\\projects\\django-blog>"
       },
       {
        "t": "p",
@@ -252,17 +235,12 @@
        "x": "Step 4: check which Python is being used"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "where python"
-      },
-      {
-       "t": "out",
-       "x": "C:\\Users\\YourName\\projects\\django-blog\\venv\\Scripts\\python.exe"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> where python\nC:\\Users\\YourName\\projects\\django-blog\\venv\\Scripts\\python.exe\nC:\\Users\\YourName\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
       },
       {
        "t": "p",
-       "x": "`where` lists every copy of a program Windows can find. The first line should point inside your `venv` folder. If it points at `Program Files`, the environment is not active."
+       "x": "`where` lists every copy of a program Windows can find. The first line should point inside your `venv` folder. If the first line points at `Program Files` or `AppData`, the environment is not active."
       },
       {
        "t": "h2",
@@ -292,13 +270,8 @@
        "x": "With the environment active, one command downloads Django and the small packages it needs, and installs them into `venv`."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "pip install django"
-      },
-      {
-       "t": "out",
-       "x": "Collecting Django\n  Downloading Django-5.2.20-py3-none-any.whl (8.3 MB)\nCollecting asgiref>=3.8.1\nCollecting sqlparse>=0.3.1\nInstalling collected packages: sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.20 asgiref-3.8.1 sqlparse-0.5.3"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> pip install django\nCollecting Django\n  Downloading Django-5.2.20-py3-none-any.whl (8.3 MB)\nCollecting asgiref>=3.8.1\nCollecting sqlparse>=0.3.1\nInstalling collected packages: sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.20 asgiref-3.8.1 sqlparse-0.5.3"
       },
       {
        "t": "p",
@@ -321,13 +294,8 @@
        "x": "Check the version"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python -m django --version"
-      },
-      {
-       "t": "out",
-       "x": "5.2.20"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python -m django --version\n5.2.20"
       },
       {
        "t": "p",
@@ -342,8 +310,8 @@
        "x": "If you get this, the virtual environment is not active:"
       },
       {
-       "t": "err",
-       "x": "No module named django"
+       "t": "term",
+       "x": "C:\\Users\\YourName\\projects\\django-blog> python -m django --version\nC:\\Users\\YourName\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: No module named django"
       },
       {
        "t": "p",
@@ -369,9 +337,8 @@
        "x": "Make sure you are in `django-blog` with the environment active, then run this."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "django-admin startproject mysite ."
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> django-admin startproject mysite .\n(nothing is printed)"
       },
       {
        "t": "p",
@@ -389,13 +356,8 @@
        "x": "Nothing is printed when it works. Check what appeared:"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "dir"
-      },
-      {
-       "t": "out",
-       "x": "manage.py\nmysite"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> dir\n\nDirectory of C:\\Users\\YourName\\projects\\django-blog\n\n16-12-2026  06:57    <DIR>          .\n16-12-2026  06:57    <DIR>          ..\n16-12-2026  06:57               685 manage.py\n16-12-2026  06:57    <DIR>          mysite\n16-12-2026  06:57    <DIR>          venv"
       },
       {
        "t": "h2",
@@ -406,13 +368,8 @@
        "x": "Look inside the `mysite` folder:"
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "dir mysite"
-      },
-      {
-       "t": "out",
-       "x": "__init__.py\nsettings.py\nurls.py\nasgi.py\nwsgi.py"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> dir mysite\n__init__.py\nsettings.py\nurls.py\nasgi.py\nwsgi.py"
       },
       {
        "t": "ul",
@@ -444,13 +401,8 @@
        "x": "Django includes a small web server for development. It is not for real visitors, but it lets you see your site on your own computer while you build it."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python manage.py runserver"
-      },
-      {
-       "t": "out",
-       "x": "Watching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDjango version 5.2.20, using settings 'mysite.settings'\nStarting development server at http://127.0.0.1:8000/\nQuit the server with CTRL-BREAK."
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py runserver\nWatching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDjango version 5.2.20, using settings 'mysite.settings'\nStarting development server at http://127.0.0.1:8000/\nQuit the server with CTRL-BREAK."
       },
       {
        "t": "p",
@@ -494,8 +446,8 @@
        "x": "If something else is already using port 8000:"
       },
       {
-       "t": "err",
-       "x": "Error: That port is already in use."
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py runserver\nError: That port is already in use."
       },
       {
        "t": "p",
@@ -503,11 +455,11 @@
       },
       {
        "t": "p",
-       "x": "If you see this, you are in the wrong folder or the environment is not active:"
+       "x": "If you see this, you are in the wrong folder:"
       },
       {
-       "t": "err",
-       "x": "python: can't open file 'manage.py': [Errno 2] No such file or directory"
+       "t": "term",
+       "x": "C:\\Users\\YourName> python manage.py runserver\npython: can't open file 'C:\\Users\\YourName\\manage.py': [Errno 2] No such file or directory"
       },
       {
        "t": "p",
@@ -533,22 +485,16 @@
        "x": "Everything you build from here lives in an app, so make one now."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "python manage.py startapp blog"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py startapp blog\n(nothing is printed)"
       },
       {
        "t": "p",
-       "x": "`startapp` creates a folder named `blog` next to `manage.py`, already containing the files an app needs. Nothing is printed."
+       "x": "`startapp` creates a folder named `blog` next to `manage.py`, already containing the files an app needs."
       },
       {
-       "t": "code",
-       "lang": "bat",
-       "x": "dir blog"
-      },
-      {
-       "t": "out",
-       "x": "__init__.py\nadmin.py\napps.py\nmigrations\nmodels.py\ntests.py\nviews.py"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> dir blog\n__init__.py\nadmin.py\napps.py\nmigrations\nmodels.py\ntests.py\nviews.py"
       },
       {
        "t": "ul",
@@ -580,7 +526,7 @@
       },
       {
        "t": "p",
-       "x": "Save the file. If the server is running, it reloads on its own and prints:"
+       "x": "Save the file. If the server is running, it reloads on its own and prints this in the terminal where it runs:"
       },
       {
        "t": "out",
@@ -595,8 +541,8 @@
        "x": "A mismatch between the folder name and the settings entry produces this:"
       },
       {
-       "t": "err",
-       "x": "ModuleNotFoundError: No module named 'blog'"
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py runserver\nModuleNotFoundError: No module named 'blog'"
       },
       {
        "t": "p",
