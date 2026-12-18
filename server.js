@@ -41,7 +41,7 @@ function linkify(s){return escHtml(s).replace(/(^|[\s(])((?:https?:\/\/|\/(?!\/)
  if(!u||u==='/')return m;
  return pre+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+trail})}
 const tr=(q,k)=>langPack(((q.session&&q.session.lang)==='hi')?'hi':'en')[k];
-function setLocals(q,r){const L=r.locals;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session.csrf}
+function setLocals(q,r){const L=r.locals;L.hasArticles=false;L.user=q.session.user||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session.csrf}
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
  if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token')||q.query.csrf||q.query._csrf;if(t!==q.session.csrf)return r.status(403).render('msg',{h:tr(q,'err_sess_h'),p:tr(q,'err_sess_p'),title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
@@ -607,4 +607,10 @@ app.use((e,q,r,n)=>{console.error(e);r.status(500).render('msg',{h:tr(q,'pg_500_
 async function ensureAdmin(){const e=(process.env.ADMIN_EMAIL||'').toLowerCase().trim(),p=process.env.ADMIN_PASSWORD;if(!e||!p)return console.log('No ADMIN_EMAIL/ADMIN_PASSWORD set: no admin account provisioned');
  if(p.length<8)throw new Error('ADMIN_PASSWORD must be at least 8 characters');const u=await db.get('SELECT id FROM users WHERE email=?',[e]);
  if(u)await db.run("UPDATE users SET role='admin',hash=? WHERE id=?",[bcrypt.hashSync(p,10),u.id]);else await db.run("INSERT INTO users(name,email,hash,role) VALUES(?,?,?,'admin')",['Admin',e,bcrypt.hashSync(p,10)])}
+// Last resort: a broken template must never take the whole site down.
+app.use((err,q,r,n)=>{try{console.error('request failed',q.method,q.originalUrl,err&&err.message)}catch(e){}
+ if(r.headersSent)return
+ try{return r.status(500).type('text').send('Something went wrong on this page. Please try again.')}catch(e){try{r.end()}catch(e2){}}});
+process.on('unhandledRejection',e=>{try{console.error('unhandledRejection',e&&e.message)}catch(x){}});
+process.on('uncaughtException',e=>{try{console.error('uncaughtException',e&&e.stack||e)}catch(x){}});
 (async()=>{await db.init();await seed();await require('./packs')(db);await ensureAdmin();try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')))})();
