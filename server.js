@@ -64,7 +64,7 @@ const THEMES={
 const N=Number,fix=x=>Math.round(x*100)/100;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e ORDER BY e.id';
-app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all('SELECT slug,title,excerpt FROM posts ORDER BY id DESC LIMIT 3');
+app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all("SELECT slug,title,excerpt FROM posts WHERE (status IS NULL OR status='published') ORDER BY COALESCE(published,created) DESC LIMIT 3");
  // one question a day: the day number picks the row, so it changes at midnight UTC with no deploy
  let dq=null;try{const tot=N((await db.get("SELECT count(*) c FROM questions WHERE type='MCQ' AND options IS NOT NULL")).c);
   if(tot>0){const day=Math.floor(Date.now()/864e5);const idx=(day*7919)%tot;
@@ -118,9 +118,55 @@ app.post('/response-sheet/score',rlj('rsheet',20,36e5),sheetBody,A(async(q,r)=>{
   return r.set('Content-Encoding','gzip').type('application/json').send(buf)}
  r.json(payload)}));
 // blog
-app.get('/blog',A(async(q,r)=>r.render('blog',{posts:await db.all('SELECT slug,title,excerpt,created FROM posts ORDER BY id DESC'),title:`Exam Preparation Blog | ${SITE}`,desc:'Preparation guides and tips for competitive exams.'})));
-app.get('/blog/:slug',A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE slug=?',[q.params.slug]);if(!p)return r.status(404).render('msg',{h:'Post not found'});
- r.render('post',{p,title:`${p.title} | ${SITE}`,desc:p.excerpt,ld:{"@context":"https://schema.org","@type":"Article","headline":p.title,"datePublished":new Date(N(p.created)).toISOString(),"publisher":{"@type":"Organization","name":SITE}}})}));
+// ---- blog: written from the admin panel, server-rendered for search ----
+const PUB="(status IS NULL OR status='published')";
+function mpParse(buf,boundary){const out={fields:{},files:{}};const delim=Buffer.from('--'+boundary);
+ let idx=buf.indexOf(delim);
+ while(idx>=0){const start=idx+delim.length;if(buf.slice(start,start+2).toString()==='--')break;
+  const headEnd=buf.indexOf('\r\n\r\n',start);if(headEnd<0)break;
+  const head=buf.slice(start,headEnd).toString('utf8');
+  const next=buf.indexOf(delim,headEnd);if(next<0)break;
+  const body=buf.slice(headEnd+4,Math.max(headEnd+4,next-2));
+  const nm=/name="([^"]+)"/.exec(head);const fn=/filename="([^"]*)"/.exec(head);
+  const ct=/Content-Type:\s*([^\r\n]+)/i.exec(head);
+  if(nm){if(fn){if(fn[1])out.files[nm[1]]={filename:fn[1],mime:(ct?ct[1]:'').trim(),data:body}}
+   else out.fields[nm[1]]=body.toString('utf8')}
+  idx=next}
+ return out}
+function postFields(q){const ct=q.headers['content-type']||'';
+ if(/multipart\/form-data/i.test(ct)){const m=/boundary=(?:"([^"]+)"|([^;]+))/i.exec(ct);
+  if(!m||!Buffer.isBuffer(q.body))return null;
+  const r=mpParse(q.body,(m[1]||m[2]).trim());return {f:r.fields,cover:r.files.cover||null}}
+ return {f:q.body||{},cover:null}}
+app.get('/blog/img/:id',A(async(q,r)=>{const im=await db.get('SELECT mime,bytes FROM blog_images WHERE id=?',[q.params.id]);
+ if(!im||!im.bytes)return r.status(404).send('Not found');
+ const b=Buffer.isBuffer(im.bytes)?im.bytes:Buffer.from(im.bytes);
+ r.set('Content-Type',im.mime||'image/jpeg');r.set('Cache-Control','public, max-age=31536000, immutable');r.send(b)}));
+app.get('/blog',A(async(q,r)=>{const lang=(r.locals.L&&r.locals.L._lang)||'en';
+ const rows=await db.all("SELECT * FROM posts WHERE "+PUB+" ORDER BY COALESCE(published,created) DESC",[]);
+ const posts=rows.map(p=>Object.assign({},p,{iso:new Date(Number(p.published||p.created)).toISOString(),pretty:artFmt(p.published||p.created,lang)}));
+ r.render('blog',{posts,title:'Blog: exam preparation guides and notes | '+SITE,
+  desc:'Guides, notes and practical advice for competitive exam preparation, written for students preparing at home.',canon:BASE+'/blog'})}));
+app.get('/blog/:slug',A(async(q,r)=>{const lang=(r.locals.L&&r.locals.L._lang)||'en';
+ const p=await db.get("SELECT * FROM posts WHERE slug=? AND "+PUB,[q.params.slug]);
+ if(!p)return r.status(404).render('msg',{h:'Post not found',p:'That blog post does not exist or is not published.',title:'Post not found | '+SITE,desc:'',ld:null,canon:BASE+'/blog'});
+ const pub=p.published||p.created, upd=p.updated||pub;
+ const bodyHtml=md.render(p.body||'',{base:'/blog/'});
+ const desc=(p.meta_desc||'').trim()||(p.excerpt||'').trim()||md.plain(p.body||'').slice(0,155);
+ const cover=p.img_id?BASE+'/blog/img/'+p.img_id:'';
+ const ld=[{"@context":"https://schema.org","@type":"Article",headline:p.meta_title||p.title,
+   datePublished:new Date(Number(pub)).toISOString(),dateModified:new Date(Number(upd)).toISOString(),
+   ...(cover?{image:cover}:{}),...(p.category?{articleSection:p.category}:{}),
+   inLanguage:p.lang==='hi'?'hi-IN':'en-IN',
+   publisher:{"@type":"Organization",name:SITE,url:BASE},mainEntityOfPage:BASE+'/blog/'+p.slug,
+   ...(desc?{description:desc}:{})},
+  {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
+   {"@type":"ListItem",position:1,name:'Home',item:BASE+'/'},
+   {"@type":"ListItem",position:2,name:'Blog',item:BASE+'/blog'},
+   {"@type":"ListItem",position:3,name:p.title,item:BASE+'/blog/'+p.slug}]}];
+ r.render('post',{p,bodyHtml,title:(p.meta_title||p.title)+' | '+SITE,desc,canon:BASE+'/blog/'+p.slug,
+  ogimg:cover,ogtype:'article',ld,iso:new Date(Number(pub)).toISOString(),pretty:artFmt(pub,lang),
+  updatedPretty:(Number(upd)-Number(pub)>86400000)?artFmt(upd,lang):null})}));
 // ---- articles: long-form pages, written and published from admin ----
 const md=require('./lib/markdown');
 const slugify=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-+|-+$/g,'').slice(0,90)||'article';
@@ -422,6 +468,50 @@ app.post('/admin/import',need,adm,A(async(q,r)=>{const rows=parseCSV(q.body.csv|
 app.get('/admin/test/:id',need,adm,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE id=?',[q.params.id]);if(!t)return r.sendStatus(404);r.render('admin_test',{t,qs:await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]),title:'Admin test'})}));
 app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.get('SELECT test_id FROM questions WHERE id=?',[q.params.id]);await db.run('DELETE FROM questions WHERE id=?',[q.params.id]);r.redirect('/admin/test/'+(x?x.test_id:''))}));
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
+// ---- blog admin ----
+async function postSlug(base,id){const root=slugify(base)||'post';let s=root,i=1;
+ for(;;){const row=await db.get('SELECT id FROM posts WHERE slug=?',[s]);if(!row||(id&&Number(row.id)===Number(id)))return s;s=root+'-'+(++i)}}
+app.get('/admin/blog',need,adm,A(async(q,r)=>{const list=await db.all('SELECT * FROM posts ORDER BY COALESCE(updated,published,created) DESC');
+ r.render('admin_blog',{list,flash:q.query.m||null,title:'Blog · admin',desc:'',ld:null})}));
+app.get('/admin/blog/new',need,adm,(q,r)=>r.render('admin_blog_edit',{post:null,err:null,title:'New blog post · admin',desc:'',ld:null}));
+app.get('/admin/blog/:id/edit',need,adm,A(async(q,r)=>{const post=await db.get('SELECT * FROM posts WHERE id=?',[q.params.id]);
+ if(!post)return r.redirect('/admin/blog');r.render('admin_blog_edit',{post,err:null,title:'Edit blog post · admin',desc:'',ld:null})}));
+async function savePost(q,r,id){
+ const parsed=postFields(q);
+ if(!parsed)return r.redirect('/admin/blog?m=Upload%20failed');
+ const f=parsed.f, title=(f.title||'').trim(), body=f.body||'';
+ const back=extra=>r.render('admin_blog_edit',{post:Object.assign({id:id||null},f),err:extra,title:'Blog post · admin',desc:'',ld:null});
+ if(!title||!body.trim())return back('Title and body are required.');
+ let imgId=Number(f.img_id)||null;
+ if(parsed.cover&&parsed.cover.data&&parsed.cover.data.length){
+  if(!/^image\/(png|jpe?g|webp|gif)$/i.test(parsed.cover.mime||''))return back('The cover must be a PNG, JPEG, WebP or GIF image.');
+  if(parsed.cover.data.length>4*1024*1024)return back('The cover image must be under 4 MB.');
+  const ins=await db.run('INSERT INTO blog_images(mime,bytes,created) VALUES(?,?,?)',[parsed.cover.mime,parsed.cover.data,Date.now()]);
+  imgId=ins.id}
+ const slug=await postSlug(f.slug||title,id||null);const now=Date.now();
+ const wantPublish=f.action==='publish';
+ const status=wantPublish?'published':(f.status==='published'?'published':'draft');
+ const lang=(f.lang==='hi')?'hi':'en';
+ if(id){
+  const cur=await db.get('SELECT * FROM posts WHERE id=?',[id]);if(!cur)return r.redirect('/admin/blog');
+  const pub=status==='published'?(cur.published||now):cur.published;
+  await db.run('UPDATE posts SET slug=?,title=?,excerpt=?,body=?,category=?,img_id=?,cover_alt=?,lang=?,meta_title=?,meta_desc=?,status=?,published=?,updated=? WHERE id=?',
+   [slug,title,(f.excerpt||'').trim(),body,(f.category||'').trim(),imgId,(f.cover_alt||'').trim(),lang,(f.meta_title||'').trim(),(f.meta_desc||'').trim(),status,pub,now,id]);
+  return r.redirect('/admin/blog?m='+(status==='published'?'Published':'Saved')+'%20%C2%B7%20'+encodeURIComponent(title));
+ }
+ const ins2=await db.run('INSERT INTO posts(slug,title,excerpt,body,category,img_id,cover_alt,lang,meta_title,meta_desc,status,published,updated,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+  [slug,title,(f.excerpt||'').trim(),body,(f.category||'').trim(),imgId,(f.cover_alt||'').trim(),lang,(f.meta_title||'').trim(),(f.meta_desc||'').trim(),status,status==='published'?now:null,now,now]);
+ return r.redirect('/admin/blog?m='+(status==='published'?'Published':'Draft%20saved'));
+}
+app.post('/admin/blog',need,adm,express.raw({type:'multipart/form-data',limit:'12mb'}),A(async(q,r)=>savePost(q,r,null)));
+app.post('/admin/blog/:id',need,adm,express.raw({type:'multipart/form-data',limit:'12mb'}),A(async(q,r)=>savePost(q,r,q.params.id)));
+app.post('/admin/blog/:id/publish',need,adm,A(async(q,r)=>{const p=await db.get('SELECT * FROM posts WHERE id=?',[q.params.id]);if(!p)return r.redirect('/admin/blog');
+ const now=Date.now();await db.run("UPDATE posts SET status='published',published=COALESCE(published,?),updated=? WHERE id=?",[now,now,p.id]);
+ r.redirect('/admin/blog?m=Published')}));
+app.post('/admin/blog/:id/unpublish',need,adm,A(async(q,r)=>{await db.run("UPDATE posts SET status='draft',updated=? WHERE id=?",[Date.now(),q.params.id]);
+ r.redirect('/admin/blog?m=Moved%20to%20draft')}));
+app.post('/admin/blog/:id/delete',need,adm,A(async(q,r)=>{await db.run('DELETE FROM posts WHERE id=?',[q.params.id]);
+ r.redirect('/admin/blog?m=Deleted')}));
 // ---- articles admin ----
 async function artSlug(base,id){const root=slugify(base);let s=root,i=1;for(;;){const row=await db.get('SELECT id FROM articles WHERE slug=?',[s]);if(!row||(id&&Number(row.id)===Number(id)))return s;s=root+'-'+(++i)}}
 app.get('/admin/articles',need,adm,A(async(q,r)=>{const list=await db.all('SELECT * FROM articles ORDER BY COALESCE(published,created) DESC');r.render('admin_articles',{list,flash:q.query.m||null,title:'Articles · admin',desc:'',ld:null})}));
@@ -467,7 +557,7 @@ app.post('/admin/articles/:id/delete',need,adm,A(async(q,r)=>{await db.run('DELE
 app.get('/admin/articles/:id/preview',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');artRender(r,a,a.status!=='published')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all('SELECT slug FROM posts')).map(p=>'/blog/'+p.slug),'/tutorial',...require('./lib/tutorial').data().flat.map(t=>'/tutorial/'+t.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all("SELECT slug FROM posts WHERE (status IS NULL OR status='published')")).map(p=>'/blog/'+p.slug),'/tutorial',...require('./lib/tutorial').data().flat.map(t=>'/tutorial/'+t.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 // ---- previous year papers: only papers listed as official in lib/exam-meta.js ----
 const EM=require('./lib/exam-meta');

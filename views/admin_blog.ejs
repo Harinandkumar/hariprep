@@ -1,0 +1,34 @@
+<%- include('head') %>
+<h1>Blog</h1>
+<p><a href="/admin">Back to admin</a> · <a href="/admin/blog/new">New post</a> · <a href="/blog">View public blog</a></p>
+<% if(flash){ %><p class="flash"><%= flash %></p><% } %>
+<p class="muted">Posts are Markdown: <code>## heading</code>, <code>**bold**</code>, <code>- list</code>, <code>`code`</code>, <code>[text](https://…)</code>, <code>![alt](/blog/img/ID)</code>. A new post is saved as a draft until you publish it.</p>
+<% if(!list.length){ %><p>No posts yet. <a href="/admin/blog/new">Write the first one</a>.</p><% }else{ %>
+<div class="adm-table">
+<table>
+<tr><th>#</th><th>Title</th><th>Category</th><th>Lang</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr>
+<% list.forEach(function(p){ %>
+<tr>
+  <td><%= p.id %></td>
+  <td><a href="/admin/blog/<%= p.id %>/edit"><%= p.title %></a><br><small>/blog/<%= p.slug %></small></td>
+  <td><%= p.category || '-' %></td>
+  <td><%= p.lang || 'en' %></td>
+  <td><b><%= (p.status==='published'||p.status==null) ? 'published' : 'draft' %></b></td>
+  <td><%= p.published ? new Date(num(p.published)).toISOString().slice(0,10) : '-' %></td>
+  <td><%= p.updated ? new Date(num(p.updated)).toISOString().slice(0,10) : '-' %></td>
+  <td class="art-actions">
+    <% if((p.status==='published'||p.status==null)){ %><a href="/blog/<%= p.slug %>">View</a><% } %>
+    <a href="/admin/blog/<%= p.id %>/edit">Edit</a>
+    <% if((p.status==='published'||p.status==null)){ %>
+      <form method="post" action="/admin/blog/<%= p.id %>/unpublish"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk" type="submit">Unpublish</button></form>
+    <% }else{ %>
+      <form method="post" action="/admin/blog/<%= p.id %>/publish"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn sm" type="submit">Publish</button></form>
+    <% } %>
+    <form method="post" action="/admin/blog/<%= p.id %>/delete" onsubmit="return confirm('Delete this post?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="lnk" type="submit">Delete</button></form>
+  </td>
+</tr>
+<% }); %>
+</table>
+</div>
+<% } %>
+<%- include('foot') %>

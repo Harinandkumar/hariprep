@@ -17,6 +17,7 @@ impl.init=async()=>{for(const s of [
 `CREATE TABLE IF NOT EXISTS attempts(id ${PK},user_id INT,test_id INT,answers TEXT,score ${REAL},started BIGINT,submitted BIGINT,detail TEXT)`,
 `CREATE TABLE IF NOT EXISTS resets(id ${PK},user_id INT,token_hash TEXT,exp BIGINT,used INT DEFAULT 0)`,
 `CREATE TABLE IF NOT EXISTS posts(id ${PK},slug TEXT UNIQUE,title TEXT,excerpt TEXT,body TEXT,created BIGINT)`,
+`CREATE TABLE IF NOT EXISTS blog_images(id ${PK},mime TEXT,bytes ${isPg?'BYTEA':'BLOB'},created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS articles(id ${PK},slug TEXT UNIQUE,title TEXT,topic TEXT,summary TEXT,body TEXT,cover TEXT,cover_alt TEXT,status TEXT DEFAULT 'draft',published BIGINT,updated BIGINT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS mock_requests(id ${PK},user_id INT,exam TEXT,note TEXT,filename TEXT,size INT,pdf ${isPg?'BYTEA':'BLOB'},status TEXT DEFAULT 'pending',created BIGINT,done_at BIGINT,mock_url TEXT)`,
 `CREATE TABLE IF NOT EXISTS mock_messages(id ${PK},request_id INT,sender TEXT,body TEXT,created BIGINT)`,
@@ -24,5 +25,5 @@ impl.init=async()=>{for(const s of [
 `CREATE TABLE IF NOT EXISTS papers(id ${PK},key TEXT UNIQUE,subject TEXT,exam_date TEXT,shift TEXT,nq INT,questions TEXT,status TEXT DEFAULT 'pending',reason TEXT,test_id INT,uploads INT DEFAULT 1,created BIGINT,updated BIGINT)`,
 `CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY,data TEXT,exp BIGINT)`,
 `CREATE TABLE IF NOT EXISTS qreports(id ${PK},question_id INT,user_id INT,reason TEXT,note TEXT,status TEXT DEFAULT 'open',created BIGINT)`]) await impl.exec(s);
- for(const c of ['ALTER TABLE attempts ADD COLUMN times TEXT','ALTER TABLE attempts ADD COLUMN share TEXT','ALTER TABLE mock_requests ADD COLUMN lang TEXT'])try{await impl.exec(c)}catch(e){}};
+ for(const c of ['ALTER TABLE attempts ADD COLUMN times TEXT','ALTER TABLE attempts ADD COLUMN share TEXT','ALTER TABLE mock_requests ADD COLUMN lang TEXT','ALTER TABLE posts ADD COLUMN category TEXT','ALTER TABLE posts ADD COLUMN img_id INT','ALTER TABLE posts ADD COLUMN cover_alt TEXT','ALTER TABLE posts ADD COLUMN status TEXT','ALTER TABLE posts ADD COLUMN published BIGINT','ALTER TABLE posts ADD COLUMN updated BIGINT','ALTER TABLE posts ADD COLUMN lang TEXT','ALTER TABLE posts ADD COLUMN meta_title TEXT','ALTER TABLE posts ADD COLUMN meta_desc TEXT'])try{await impl.exec(c)}catch(e){} try{await impl.exec("UPDATE posts SET status='published' WHERE status IS NULL")}catch(e){} try{await impl.exec('UPDATE posts SET published=created WHERE published IS NULL AND status=\'published\'')}catch(e){} try{await impl.exec("UPDATE posts SET lang='en' WHERE lang IS NULL")}catch(e){}};
 module.exports=impl;

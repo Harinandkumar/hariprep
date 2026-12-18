@@ -1,1 +1,22 @@
-<%- include('head') %><article class="post"><p><a href="/blog">Blog</a></p><h1><%= p.title %></h1><small><%= new Date(num(p.created)).toDateString() %></small><% p.body.split(/\n\s*\n/).forEach(x=>{ %><p><%= x %></p><% }) %></article><%- include('foot') %>
+<%- include('head') %>
+<div class="postwrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog">Blog</a>
+    <% if(p.category){ %><span aria-hidden="true">›</span><span><%= p.category %></span><% } %>
+  </nav>
+  <article class="post">
+    <% if(p.category){ %><span class="post-cat"><%= p.category %></span><% } %>
+    <h1><%= p.title %></h1>
+    <div class="post-meta">
+      <time datetime="<%= iso %>"><%= pretty %></time>
+      <% if(updatedPretty){ %><span class="pm-upd">Updated <%= updatedPretty %></span><% } %>
+      <% if(p.lang==='hi'){ %><span class="bc-lang">हिंदी</span><% } %>
+    </div>
+    <% if(p.img_id){ %>
+    <figure class="post-cover"><img src="/blog/img/<%= p.img_id %>" alt="<%= p.cover_alt || p.title %>" width="1200" height="675" fetchpriority="high"><% if(p.cover_alt){ %><figcaption><%= p.cover_alt %></figcaption><% } %></figure>
+    <% } %>
+    <div class="post-body"><%- bodyHtml %></div>
+    <p class="post-back"><a href="/blog">← All posts</a></p>
+  </article>
+</div>
+<%- include('foot') %>

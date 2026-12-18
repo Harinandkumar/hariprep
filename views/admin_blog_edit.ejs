@@ -1,0 +1,30 @@
+<%- include('head') %>
+<h1><%= post && post.id ? 'Edit post' : 'New post' %></h1>
+<p><a href="/admin/blog">Back to posts</a></p>
+<% if(err){ %><p class="err"><%= err %></p><% } %>
+<form method="post" enctype="multipart/form-data" action="<%= post && post.id ? ('/admin/blog/'+post.id) : '/admin/blog' %>?csrf=<%= csrf %>" class="art-form">
+  <label>Title<input name="title" value="<%= post ? (post.title||'') : '' %>" required maxlength="200"></label>
+  <label>Slug (URL)<input name="slug" value="<%= post ? (post.slug||'') : '' %>" placeholder="leave blank to build it from the title" maxlength="120"></label>
+  <label>Category<input name="category" value="<%= post ? (post.category||'') : '' %>" placeholder="e.g. Exam strategy, GATE, Current affairs" maxlength="60"></label>
+  <label>Language
+    <select name="lang">
+      <option value="en"<%= (!post || (post.lang||'en')==='en') ? ' selected' : '' %>>English</option>
+      <option value="hi"<%= (post && post.lang==='hi') ? ' selected' : '' %>>हिंदी</option>
+    </select>
+    <small>The post is shown as written in this language; the site language switch stays separate.</small>
+  </label>
+  <label>Short excerpt<textarea name="excerpt" rows="2" maxlength="300"><%= post ? (post.excerpt||'') : '' %></textarea><small>Shown on the blog list and used as the meta description when no separate one is set.</small></label>
+  <label>Cover image<input type="file" name="cover" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPEG, WebP or GIF, up to 4 MB. Stored in the site's own database, so it survives deploys.</small></label>
+  <% if(post && post.img_id){ %><div class="cur-cover"><img src="/blog/img/<%= post.img_id %>" alt="Current cover"><span>Current cover</span></div><% } %>
+  <label>Cover alt text<input name="cover_alt" value="<%= post ? (post.cover_alt||'') : '' %>" maxlength="200"><small>What the picture shows, for screen readers and search engines.</small></label>
+  <label>Meta title<input name="meta_title" value="<%= post ? (post.meta_title||'') : '' %>" maxlength="70"><small>Optional. Leave blank to use the post title.</small></label>
+  <label>Meta description<input name="meta_desc" value="<%= post ? (post.meta_desc||'') : '' %>" maxlength="160"><small>Optional. Leave blank to use the excerpt.</small></label>
+  <label>Body (Markdown)<textarea name="body" rows="18" class="mono" required><%= post ? (post.body||'') : '' %></textarea><small>## heading, **bold**, - list, `code`, [text](https://…), ![alt](https://…) for a picture from a link.</small></label>
+  <input type="hidden" name="img_id" value="<%= post ? (post.img_id||'') : '' %>">
+  <input type="hidden" name="status" value="<%= post ? (post.status||'draft') : 'draft' %>">
+  <div class="art-form-actions">
+    <button class="btn" type="submit" name="action" value="draft">Save draft</button>
+    <button class="btn ghost" type="submit" name="action" value="publish">Save and publish</button>
+  </div>
+</form>
+<%- include('foot') %>

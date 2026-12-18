@@ -1,1 +1,30 @@
-<%- include('head') %><h1>Exam preparation blog</h1><div class="grid"><% posts.forEach(p=>{ %><div class="card"><h3><a href="/blog/<%= p.slug %>"><%= p.title %></a></h3><p><%= p.excerpt %></p></div><% }) %></div><%- include('foot') %>
+<%- include('head') %>
+<div class="blogwrap">
+  <header class="bloghead">
+    <h1>Blog</h1>
+    <p class="blogsub">Guides, notes and practical advice for preparing at home.</p>
+  </header>
+  <% if(!posts.length){ %>
+    <p class="blogempty">No posts yet. The first ones are on the way.</p>
+  <% }else{ %>
+  <div class="bloggrid">
+  <% posts.forEach(function(p){ %>
+    <article class="blogcard">
+      <% if(p.img_id){ %>
+      <a class="bc-cover" href="/blog/<%= p.slug %>"><img src="/blog/img/<%= p.img_id %>" alt="<%= p.cover_alt || p.title %>" loading="lazy" width="800" height="450"></a>
+      <% } %>
+      <div class="bc-body">
+        <% if(p.category){ %><span class="bc-cat"><%= p.category %></span><% } %>
+        <h2><a href="/blog/<%= p.slug %>"><%= p.title %></a></h2>
+        <% if(p.excerpt){ %><p><%= p.excerpt %></p><% } %>
+        <div class="bc-meta">
+          <time datetime="<%= p.iso %>"><%= p.pretty %></time>
+          <% if(p.lang==='hi'){ %><span class="bc-lang">हिंदी</span><% } %>
+        </div>
+      </div>
+    </article>
+  <% }); %>
+  </div>
+  <% } %>
+</div>
+<%- include('foot') %>
