@@ -1,6 +1,9 @@
 // Tiny async DB layer: SQLite for local dev, Postgres when DATABASE_URL is set.
 const isPg=!!process.env.DATABASE_URL;let impl;
-if(isPg){const pg=require('pg');pg.types.setTypeParser(20,Number);const{Pool}=pg;const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='0'?false:{rejectUnauthorized:false}});
+if(isPg){const pg=require('pg');pg.types.setTypeParser(20,Number);const{Pool}=pg;// pg-connection-string warns that pg v9 will change what sslmode=prefer/require/verify-ca mean.
+// Pin today's behaviour explicitly (libpq semantics: encrypt, no certificate check, matching the ssl option below).
+const cs=process.env.DATABASE_URL,cs2=/[?&]sslmode=(prefer|require|verify-ca)(&|$)/.test(cs)&&!/[?&]uselibpqcompat=/.test(cs)?cs+(cs.includes('?')?'&':'?')+'uselibpqcompat=true':cs;
+const pool=new Pool({connectionString:cs2,ssl:process.env.PGSSL==='0'?false:{rejectUnauthorized:false}});
  const cv=s=>{let i=0;return s.replace(/\?/g,()=>'$'+(++i))};
  impl={all:async(s,p=[])=>(await pool.query(cv(s),p)).rows,get:async(s,p=[])=>(await pool.query(cv(s),p)).rows[0],
   run:async(s,p=[])=>{const ins=/^\s*insert/i.test(s)&&!/returning/i.test(s)&&!/into\s+(sessions|push_tokens)/i.test(s);const r=await pool.query(cv(s)+(ins?' RETURNING id':''),p);return{id:ins&&r.rows[0]?r.rows[0].id:null,changes:r.rowCount}},
