@@ -558,19 +558,424 @@
    "topics": [
     {
      "slug": "urls-and-views",
-     "title": "URLs and views"
+     "title": "URLs and views",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A web address is the part after the site name, like `/about/`. Django does not guess what to show for an address. You write a list of addresses and the Python function that answers each one. The list is called **URLconf**, the functions are called **views**, and the act of matching is called **routing**."
+      },
+      {
+       "t": "p",
+       "x": "Two small files do all of it: `mysite/urls.py` for the project, and `blog/urls.py` for the app. Django reads them top to bottom and uses the **first** pattern that matches."
+      },
+      {
+       "t": "h2",
+       "x": "Step 1: write a view"
+      },
+      {
+       "t": "p",
+       "x": "Open `blog/views.py` and replace its contents with this. A view always takes a `request` and always returns a response."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.http import HttpResponse\n\ndef home(request):\n    return HttpResponse(\"Welcome to my blog\")\n\ndef about(request):\n    return HttpResponse(\"This site is built while learning Django.\")"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`from django.http import HttpResponse` imports the class that turns a Python string into a web response.",
+        "`def home(request):` is an ordinary Python function. Django calls it with one argument: the request object holding the address, the browser and the data sent.",
+        "`return HttpResponse(\"Welcome to my blog\")` builds the response and returns it. Whatever is inside the string is what the browser shows."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Step 2: give the app its own urls.py"
+      },
+      {
+       "t": "p",
+       "x": "Create a new file `blog/urls.py`. The app folder does not come with one."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.urls import path\nfrom . import views\n\nurlpatterns = [\n    path('', views.home, name='home'),\n    path('about/', views.about, name='about'),\n]"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`path('', views.home, name='home')` means: when the address is empty after the part this file is mounted on, call `views.home`.",
+        "`path('about/', ...)` matches `/about/`. The leading slash is not written here; Django adds it.",
+        "`name='about'` gives the address a nickname you can use elsewhere instead of typing the path."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Step 3: connect the app to the project"
+      },
+      {
+       "t": "p",
+       "x": "Open `mysite/urls.py` and change the import and the `urlpatterns` line."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib import admin\nfrom django.urls import path, include\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', include('blog.urls')),\n]"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`include('blog.urls')` hands every address that starts at the site root to the app's own list. Leave out `include` and `blog/urls.py` is never read.",
+        "`path('admin/', admin.site.urls)` stays first, so the admin keeps working.",
+        "Order matters. If you put a pattern that matches everything above another one, the second is never reached."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Try it"
+      },
+      {
+       "t": "p",
+       "x": "With the server running, open the two addresses in the browser."
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py runserver"
+      },
+      {
+       "t": "out",
+       "x": "Welcome to my blog"
+      },
+      {
+       "t": "p",
+       "x": "Then open `http://127.0.0.1:8000/about/` and you get the second sentence. Open `http://127.0.0.1:8000/nothing-here/` and Django shows its own 404 page, which is exactly what should happen: no pattern matched."
+      },
+      {
+       "t": "note",
+       "x": "The trailing slash is part of the pattern. `about/` matches `/about/`. A visitor who types `/about` without it gets a redirect to the slashed version, because Django's `APPEND_SLASH` setting is on by default."
+      },
+      {
+       "t": "h2",
+       "x": "Why name= is worth adding"
+      },
+      {
+       "t": "p",
+       "x": "Instead of writing `/about/` in a template or a redirect, you write the nickname and Django builds the address. If the address changes later, every link follows automatically."
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<a href=\"{% url 'about' %}\">About this site</a>"
+      },
+      {
+       "t": "p",
+       "x": "In Python the same thing is done with `reverse('about')`, which returns the string `/about/`."
+      },
+      {
+       "t": "note",
+       "x": "Rule of thumb: one view answers one address and does one job. When a page grows, split it into smaller views rather than adding `if` branches on the address."
+      }
+     ]
     },
     {
      "slug": "templates",
-     "title": "Templates"
+     "title": "Templates",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "So far every view returned a plain string. A real page is HTML with a head, a menu and a footer, and writing that inside a Python string gets ugly fast. A **template** is a normal HTML file with a few placeholders in it. The view fills the placeholders and Django sends the finished HTML."
+      },
+      {
+       "t": "h2",
+       "x": "Where Django looks for templates"
+      },
+      {
+       "t": "p",
+       "x": "Django looks inside a folder named `templates`, inside each app. Make that folder and a subfolder named after the app, so two apps cannot overwrite each other's files."
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> mkdir blog\\templates\\blog"
+      },
+      {
+       "t": "p",
+       "x": "You do not need to change `settings.py`. The default `TEMPLATES` setting has `APP_DIRS: True`, which is what tells Django to search every app's `templates` folder."
+      },
+      {
+       "t": "h2",
+       "x": "Write the template"
+      },
+      {
+       "t": "p",
+       "x": "Create `blog/templates/blog/home.html`:"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My blog</title>\n</head>\n<body>\n  <h1>My blog</h1>\n  <p>Notes about learning Django, one page at a time.</p>\n</body>\n</html>"
+      },
+      {
+       "t": "h2",
+       "x": "Change the view to use it"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.shortcuts import render\n\ndef home(request):\n    return render(request, 'blog/home.html')"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`render` is a shortcut that loads the template, fills it in, and wraps the result in an `HttpResponse` for you.",
+        "The first argument is always `request`.",
+        "The second is the template name **relative to the templates folder**, so `blog/home.html`, not a full Windows path."
+       ]
+      },
+      {
+       "t": "out",
+       "x": "My blog\n\nNotes about learning Django, one page at a time."
+      },
+      {
+       "t": "note",
+       "x": "Templates are HTML. They are not Python, and they cannot run Python. Anything that needs real logic belongs in the view; the template only shows what it is given."
+      },
+      {
+       "t": "h2",
+       "x": "When the template is not found"
+      },
+      {
+       "t": "p",
+       "x": "This is the most common mistake, and the error names the exact list of folders Django searched:"
+      },
+      {
+       "t": "err",
+       "x": "django.template.exceptions.TemplateDoesNotExist: blog/home.html"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Check the folder is `blog/templates/blog/`, with both `templates` and the inner `blog`.",
+        "Check the file is named `home.html`, not `home.html.txt`. Windows hides known extensions, so turn on file name extensions in Explorer.",
+        "Check the view passes `'blog/home.html'`, with the slash."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Reuse the parts that never change"
+      },
+      {
+       "t": "p",
+       "x": "Two tags keep pages from repeating themselves. `{% extends %}` makes a page use another page as its frame, and `{% block %}` marks the part that each page fills in."
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<!-- blog/templates/blog/base.html -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>My blog</title></head>\n<body>\n  <h1>My blog</h1>\n  {% block content %}{% endblock %}\n</body>\n</html>"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<!-- blog/templates/blog/home.html -->\n{% extends 'blog/base.html' %}\n\n{% block content %}\n  <p>Notes about learning Django, one page at a time.</p>\n{% endblock %}"
+      },
+      {
+       "t": "p",
+       "x": "The home page now renders inside the shared frame. Add a second page the same way and the header only exists in one file."
+      }
+     ]
     },
     {
      "slug": "static-files",
-     "title": "Static files"
+     "title": "Static files",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Images, CSS and JavaScript are **static files**: they do not change from request to request and Django does not build them. Django keeps them separate from templates so they can be served quickly and cached by the browser."
+      },
+      {
+       "t": "h2",
+       "x": "Put the file in the right folder"
+      },
+      {
+       "t": "p",
+       "x": "Just like templates, static files live in a `static` folder inside the app, with an app-named subfolder to keep names unique."
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> mkdir blog\\static\\blog\\css"
+      },
+      {
+       "t": "p",
+       "x": "Create `blog/static/blog/css/style.css`:"
+      },
+      {
+       "t": "code",
+       "lang": "css",
+       "x": "body {\n  font-family: system-ui, sans-serif;\n  max-width: 720px;\n  margin: 40px auto;\n  line-height: 1.6;\n}\n\nh1 { color: #172554; }"
+      },
+      {
+       "t": "h2",
+       "x": "Link it from the template"
+      },
+      {
+       "t": "p",
+       "x": "Two things are needed: load the static tag library, then use it to build the URL."
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% load static %}\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My blog</title>\n  <link rel=\"stylesheet\" href=\"{% static 'blog/css/style.css' %}\">\n</head>\n<body>\n  <h1>My blog</h1>\n  <p>Notes about learning Django, one page at a time.</p>\n</body>\n</html>"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`{% load static %}` must come before the first use of the tag, at the top of the file.",
+        "`{% static 'blog/css/style.css' %}` becomes `/static/blog/css/style.css` while you are developing.",
+        "Never write the path by hand. The folder changes in production, and the tag is what keeps the link correct."
+       ]
+      },
+      {
+       "t": "out",
+       "x": "The page now uses the system font, sits in a narrow column, and the heading is dark blue."
+      },
+      {
+       "t": "h2",
+       "x": "The setting that makes it work"
+      },
+      {
+       "t": "p",
+       "x": "`settings.py` already contains this line. It is the address prefix Django serves static files under while you develop."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "STATIC_URL = 'static/'"
+      },
+      {
+       "t": "p",
+       "x": "The development server serves these files only when `DEBUG = True`. In production a different step collects them, which is covered in the Going live section."
+      },
+      {
+       "t": "h2",
+       "x": "If the CSS does nothing"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Open `http://127.0.0.1:8000/static/blog/css/style.css` in the browser. If that 404s, the folder path is wrong.",
+        "Check the folder is `blog/static/blog/css/`, with the app name repeated inside `static`.",
+        "Press Ctrl+F5 to force the browser to fetch the file again; it caches CSS aggressively.",
+        "Look at the page source and check the `href` your template produced."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Keep the same rule as templates: the inner folder named after the app. Without it, `style.css` from two apps collides and one silently wins."
+      }
+     ]
     },
     {
      "slug": "template-data",
-     "title": "Passing data to a template"
+     "title": "Passing data to a template",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A template is only useful if the view can hand it data. That handover is called the **context**: a plain Python dictionary the view passes as the third argument to `render`."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.shortcuts import render\n\ndef home(request):\n    context = {\n        'title': 'My blog',\n        'posts': [\n            {'title': 'First post', 'published': True},\n            {'title': 'Second post', 'published': False},\n        ],\n    }\n    return render(request, 'blog/home.html', context)"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Each key in the dictionary becomes a name the template can use.",
+        "The values can be strings, numbers, lists or dictionaries.",
+        "The third argument is optional; without it the template gets nothing."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Show a value"
+      },
+      {
+       "t": "p",
+       "x": "`{{ }}` prints a value. It escapes HTML automatically, so a `<` in the data cannot break the page."
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<h1>{{ title }}</h1>"
+      },
+      {
+       "t": "out",
+       "x": "My blog"
+      },
+      {
+       "t": "h2",
+       "x": "Loop over a list"
+      },
+      {
+       "t": "p",
+       "x": "`{% for %}` repeats a piece of HTML once per item. Inside the loop, `post` is the current item."
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<ul>\n  {% for post in posts %}\n    <li>{{ post.title }}</li>\n  {% empty %}\n    <li>No posts yet.</li>\n  {% endfor %}\n</ul>"
+      },
+      {
+       "t": "out",
+       "x": "First post\nSecond post"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`{% empty %}` is the branch that runs when the list is empty, so the page never shows a blank box.",
+        "`{{ forloop.counter }}` gives the position, starting at 1, if you need numbering.",
+        "The loop needs `{% endfor %}`. Templates close every tag they open."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Show something only when it is true"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% for post in posts %}\n  {% if post.published %}\n    <li>{{ post.title }} - published</li>\n  {% else %}\n    <li>{{ post.title }} - draft</li>\n  {% endif %}\n{% endfor %}"
+      },
+      {
+       "t": "out",
+       "x": "First post - published\nSecond post - draft"
+      },
+      {
+       "t": "p",
+       "x": "`{% if %}` takes a value and runs the branch when it is true. Comparisons work the usual way: `{% if post.title == 'First post' %}`, `{% if posts %}`, `{% if not posts %}`."
+      },
+      {
+       "t": "note",
+       "x": "Keep decisions in the view when they need more than a simple check. A template that is full of conditions is hard to test; a view that prepares the data is easy to test."
+      },
+      {
+       "t": "h2",
+       "x": "The four tags you will use most"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`{{ value }}` prints a value.",
+        "`{% for %}` repeats.",
+        "`{% if %}` chooses.",
+        "`{% url 'name' %}` builds a link from a URL name."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "That is enough to build real pages. The next section adds data that survives a restart, which is where models come in."
+      }
+     ]
     }
    ]
   },
@@ -580,23 +985,407 @@
    "topics": [
     {
      "slug": "first-model",
-     "title": "Your first model"
+     "title": "Your first model",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A **model** is a Python class that describes one table in the database. Each attribute of the class becomes a column, and each object you create from it becomes a row. You write Python; Django writes the SQL."
+      },
+      {
+       "t": "p",
+       "x": "By default a new project already uses SQLite, a database that lives in a single file named `db.sqlite3` next to `manage.py`. Nothing to install, nothing to start."
+      },
+      {
+       "t": "h2",
+       "x": "Write the model"
+      },
+      {
+       "t": "p",
+       "x": "Open `blog/models.py` and replace its contents:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.db import models\n\nclass Post(models.Model):\n    title = models.CharField(max_length=200)\n    body = models.TextField()\n    published = models.BooleanField(default=False)\n    created = models.DateTimeField(auto_now_add=True)\n\n    def __str__(self):\n        return self.title"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`class Post(models.Model)` makes the class a model. `models.Model` is what gives it the database powers.",
+        "`models.CharField(max_length=200)` is a short text column with a length limit. The limit is enforced by Django and by the database.",
+        "`models.TextField()` is for long text with no practical limit.",
+        "`models.BooleanField(default=False)` is a true/false column. New rows start as false.",
+        "`models.DateTimeField(auto_now_add=True)` stores the moment the row was created and never changes it afterwards.",
+        "`def __str__(self)` decides how a Post appears as text: in the admin, in the shell, in error messages. Without it you see `Post object (1)`."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Field types you will use most"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`CharField` short text, needs `max_length`.",
+        "`TextField` long text.",
+        "`IntegerField` and `DecimalField` for numbers. Use `DecimalField` for money, with `max_digits` and `decimal_places`.",
+        "`DateField` and `DateTimeField` for dates. `auto_now_add=True` sets it once, `auto_now=True` updates it on every save.",
+        "`EmailField` and `URLField` are `CharField`s that also validate their content.",
+        "`ForeignKey` links to another table; it has its own page in this section."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Every model gets an `id` column automatically: an auto-incrementing integer primary key. You never write it."
+      },
+      {
+       "t": "h2",
+       "x": "Tell the database about it"
+      },
+      {
+       "t": "p",
+       "x": "The model exists in Python, not yet in the database. This command writes a migration file that describes the change:"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py makemigrations"
+      },
+      {
+       "t": "out",
+       "x": "Migrations for 'blog':\n  blog/migrations/0001_initial.py\n    + Create model Post"
+      },
+      {
+       "t": "p",
+       "x": "The next page applies it. Until you run that command the table does not exist and any query will fail with `no such table: blog_post`."
+      }
+     ]
     },
     {
      "slug": "migrations",
-     "title": "Migrations"
+     "title": "Migrations",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A **migration** is a Python file that records one change to the database structure. Django writes the file, you read it if you want, and Django applies it. The database is never edited by hand."
+      },
+      {
+       "t": "h2",
+       "x": "The two commands"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`makemigrations` looks at your models, compares them with the last migration, and writes a new migration file. It does not touch the database.",
+        "`migrate` runs the migrations that have not been applied yet, in order, and records each one in a table called `django_migrations`."
+       ]
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py migrate"
+      },
+      {
+       "t": "out",
+       "x": "Operations to perform:\n  Apply all migrations: admin, auth, blog, contenttypes, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying sessions.0001_initial... OK\n  Applying blog.0001_initial... OK"
+      },
+      {
+       "t": "p",
+       "x": "The first four apps come with Django itself: the admin, users, sessions and content types all need tables of their own. Yours is applied last, in this run, because it was the newest."
+      },
+      {
+       "t": "h2",
+       "x": "Check what has been applied"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py showmigrations blog"
+      },
+      {
+       "t": "out",
+       "x": "[X] 0001_initial"
+      },
+      {
+       "t": "p",
+       "x": "`[X]` means applied, `[ ]` means not yet. `python manage.py sqlmigrate blog 0001` prints the SQL a migration will run, without running it, which is the quickest way to see what Django is really doing."
+      },
+      {
+       "t": "h2",
+       "x": "Change a model later"
+      },
+      {
+       "t": "p",
+       "x": "Add a field to `Post`, for example a short summary:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "summary = models.CharField(max_length=250, blank=True)"
+      },
+      {
+       "t": "p",
+       "x": "Then run `makemigrations` again. Because existing rows have no value for the new column, Django asks what to do:"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py makemigrations"
+      },
+      {
+       "t": "out",
+       "x": "It is impossible to add a non-nullable field 'summary' to post without specifying a default.\nPlease select a fix:\n 1) Provide a one-off default now\n 2) Quit and manually define a default in models.py\nSelect an option:"
+      },
+      {
+       "t": "p",
+       "x": "Press 2, add `blank=True` as above, and run it again. `blank=True` means forms may leave it empty. The database column is still `NOT NULL`, filled with an empty string."
+      },
+      {
+       "t": "note",
+       "x": "Rules that keep you out of trouble: commit migrations to your project like code, never delete a migration that has already been applied somewhere real, and run `makemigrations` every time you change a model. If you forget, the new column simply will not exist and you will get an error naming the column."
+      },
+      {
+       "t": "err",
+       "x": "django.db.utils.OperationalError: no such table: blog_post"
+      },
+      {
+       "t": "p",
+       "x": "That error almost always means `migrate` was never run after the model was created."
+      }
+     ]
     },
     {
      "slug": "admin-panel",
-     "title": "The admin panel"
+     "title": "The admin panel",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Django ships with a complete admin site: a browser interface to add, edit and delete rows. It is not a replacement for the public site, but it saves hours when you are building one, and it is genuinely useful for the site owner afterwards."
+      },
+      {
+       "t": "h2",
+       "x": "Create an admin user"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py createsuperuser"
+      },
+      {
+       "t": "out",
+       "x": "Username: hari\nEmail address: hari@example.com\nPassword: \nPassword (again): \nSuperuser created successfully."
+      },
+      {
+       "t": "p",
+       "x": "The password is not shown while you type. If it is too short or too common, Django refuses and asks again."
+      },
+      {
+       "t": "h2",
+       "x": "Log in"
+      },
+      {
+       "t": "p",
+       "x": "With the server running, open `http://127.0.0.1:8000/admin/` and sign in. You will see Groups and Users, which come from Django's own auth app, and nothing of yours yet."
+      },
+      {
+       "t": "h2",
+       "x": "Register the model"
+      },
+      {
+       "t": "p",
+       "x": "Open `blog/admin.py`:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib import admin\nfrom .models import Post\n\n@admin.register(Post)\nclass PostAdmin(admin.ModelAdmin):\n    list_display = ('title', 'published', 'created')\n    list_filter = ('published',)\n    search_fields = ('title', 'body')"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`@admin.register(Post)` tells the admin to show this model. The decorator is the modern form of `admin.site.register(Post)`.",
+        "`list_display` chooses the columns of the list page. Without it you only see the `__str__` value.",
+        "`list_filter` adds a filter panel on the right.",
+        "`search_fields` adds a search box that looks inside these columns."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Reload the admin: Posts now appears in the sidebar. Add one, and it is a real row in the database."
+      },
+      {
+       "t": "note",
+       "x": "The admin is a tool for you, not for visitors. Its pages are only open to accounts with `is_staff` set, and it is not linked from the public site."
+      }
+     ]
     },
     {
      "slug": "querysets",
-     "title": "QuerySets"
+     "title": "QuerySets",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "To read and write data from Python you use the model's **manager**, `objects`, and the queries it returns are **QuerySets**. A QuerySet is lazy: it runs the SQL only when you actually use the result."
+      },
+      {
+       "t": "h2",
+       "x": "The shell is the fastest place to practise"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py shell"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": ">>> from blog.models import Post\n>>> Post.objects.create(title='First post', body='Hello')\n<Post: First post>\n>>> Post.objects.count()\n1"
+      },
+      {
+       "t": "h2",
+       "x": "Create"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`Post.objects.create(title='First post', body='Hello')` builds the object, saves it, and returns it.",
+        "`p = Post(title='Draft'); p.save()` does the same in two steps, which is what you need when you must set a value after building the object."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Read"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`Post.objects.all()` returns every row.",
+        "`Post.objects.filter(published=True)` returns the matching rows. Add several conditions and they are combined with AND.",
+        "`Post.objects.exclude(published=True)` returns the rows that do not match.",
+        "`Post.objects.get(pk=1)` returns exactly one row. It raises `Post.DoesNotExist` if there is none and `Post.MultipleObjectsReturned` if there are two, so use it only when the answer is unique.",
+        "`Post.objects.filter(title__icontains='django')` looks inside the text, case-insensitively. Two underscores separate the field from the lookup.",
+        "`Post.objects.order_by('-created')` sorts newest first; the minus sign means descending.",
+        "`Post.objects.filter(published=True).order_by('-created')[:5]` chains them and returns the five newest published posts."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Lookups worth knowing"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`__exact` (the default), `__iexact`, `__contains`, `__icontains` for text.",
+        "`__gt`, `__gte`, `__lt`, `__lte` for numbers and dates.",
+        "`__in` for a list: `filter(id__in=[1, 2, 3])`.",
+        "`__isnull` for empty values: `filter(summary__isnull=True)`.",
+        "`__startswith` and `__endswith` for prefixes and suffixes."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Update and delete"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": ">>> p = Post.objects.get(pk=1)\n>>> p.title = 'First post, edited'\n>>> p.save()\n>>> Post.objects.filter(published=False).update(published=True)\n1\n>>> p.delete()\n(1, {'blog.Post': 1})"
+      },
+      {
+       "t": "p",
+       "x": "`save()` writes one object. `update()` changes every row in the QuerySet with a single SQL statement and does not call `save()`, so signals and `auto_now` fields do not fire. `delete()` removes the row and returns how many objects went with it."
+      },
+      {
+       "t": "note",
+       "x": "A QuerySet is evaluated when you loop over it, print it, or slice it with a step. `len(qs)` and `list(qs)` both run the query. Calling `filter()` twice in a row builds one query, it does not run two."
+      },
+      {
+       "t": "h2",
+       "x": "Use them in a view"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.shortcuts import render\nfrom .models import Post\n\ndef home(request):\n    posts = Post.objects.filter(published=True).order_by('-created')\n    return render(request, 'blog/home.html', {'posts': posts})"
+      },
+      {
+       "t": "p",
+       "x": "The template can now loop over `posts` exactly as it looped over the list of dictionaries in the previous section."
+      }
+     ]
     },
     {
      "slug": "relationships",
-     "title": "Relationships"
+     "title": "Relationships",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Real data is connected: a post has an author, a comment belongs to a post, a student takes many courses. Django has three relationship fields, and the first one covers most cases."
+      },
+      {
+       "t": "h2",
+       "x": "ForeignKey: many rows to one"
+      },
+      {
+       "t": "p",
+       "x": "Add an author to the post. Django's built-in `User` model is the natural choice, so import it instead of writing your own."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.conf import settings\nfrom django.db import models\n\nclass Post(models.Model):\n    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='posts')\n    title = models.CharField(max_length=200)\n    body = models.TextField()\n    published = models.BooleanField(default=False)\n    created = models.DateTimeField(auto_now_add=True)\n\n    def __str__(self):\n        return self.title"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`models.ForeignKey(...)` stores the id of one row of another table. Many posts can point to the same user.",
+        "`settings.AUTH_USER_MODEL` is the correct way to refer to the user model; it keeps working if the project later uses a custom one.",
+        "`on_delete=models.CASCADE` says what happens when the user is deleted: their posts go too. Other choices are `PROTECT` (refuse to delete), `SET_NULL` (needs `null=True`) and `SET_DEFAULT`.",
+        "`related_name='posts'` creates the reverse side: `user.posts.all()` returns that user's posts. Without it you would write `post_set`."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Then migrate, as always: `makemigrations` asks for a default because existing posts have no author. Choose option 1, accept the suggested value if the table is empty, and run `migrate`."
+      },
+      {
+       "t": "h2",
+       "x": "Use it"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": ">>> from django.contrib.auth.models import User\n>>> u = User.objects.get(username='hari')\n>>> u.posts.filter(published=True).count()\n3\n>>> p = u.posts.first()\n>>> p.author.username\n'hari'"
+      },
+      {
+       "t": "h2",
+       "x": "ManyToMany: many rows to many rows"
+      },
+      {
+       "t": "p",
+       "x": "A post with several tags, where a tag also belongs to several posts:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "class Tag(models.Model):\n    name = models.CharField(max_length=40, unique=True)\n\n    def __str__(self):\n        return self.name\n\nclass Post(models.Model):\n    tags = models.ManyToManyField(Tag, blank=True, related_name='posts')"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": ">>> t = Tag.objects.create(name='django')\n>>> p.tags.add(t)\n>>> p.tags.all()\n<QuerySet [<Tag: django>]>\n>>> t.posts.count()\n1"
+      },
+      {
+       "t": "p",
+       "x": "`ManyToManyField` creates a hidden table that stores the pairs. Adding and removing is done with `add()`, `remove()` and `set([...])`, never by assigning a list."
+      },
+      {
+       "t": "h2",
+       "x": "OneToOne: one row to exactly one row"
+      },
+      {
+       "t": "p",
+       "x": "`models.OneToOneField(User, on_delete=models.CASCADE)` is a ForeignKey with a uniqueness rule, used for a profile that belongs to one user and no other."
+      },
+      {
+       "t": "note",
+       "x": "Choose the field by the question you will ask. \"Which author wrote this post?\" is a ForeignKey. \"Which tags does this post have, and which posts have this tag?\" is a ManyToManyField."
+      }
+     ]
     }
    ]
   },
@@ -606,19 +1395,282 @@
    "topics": [
     {
      "slug": "forms-basics",
-     "title": "HTML forms in Django"
+     "title": "HTML forms in Django",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A form is how data gets from the browser into your code. Django does not need a form library for a simple one, but it does need the request to be read correctly, and it needs one security tag that people forget."
+      },
+      {
+       "t": "h2",
+       "x": "The HTML"
+      },
+      {
+       "t": "p",
+       "x": "Put this in a template, `blog/templates/blog/new_post.html`:"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<form method=\"post\" action=\"\">\n  {% csrf_token %}\n  <label for=\"title\">Title</label>\n  <input id=\"title\" type=\"text\" name=\"title\">\n\n  <label for=\"body\">Body</label>\n  <textarea id=\"body\" name=\"body\"></textarea>\n\n  <button type=\"submit\">Save</button>\n</form>"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`method=\"post\"` sends the data in the request body instead of the address. Anything that changes data must use POST.",
+        "`action=\"\"` sends the form back to the same address, which is the view that will handle it.",
+        "`{% csrf_token %}` is required. Without it Django refuses the request with a 403. The next page explains why.",
+        "`name=\"title\"` is what the view reads. The `id` is only for the label."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The view"
+      },
+      {
+       "t": "p",
+       "x": "One view handles both jobs: show the empty form on GET, save the data on POST."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.shortcuts import redirect, render\nfrom .models import Post\n\ndef new_post(request):\n    if request.method == 'POST':\n        title = request.POST.get('title', '').strip()\n        body = request.POST.get('body', '').strip()\n        if title and body:\n            Post.objects.create(title=title, body=body, author=request.user)\n            return redirect('home')\n    return render(request, 'blog/new_post.html')"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`request.method == 'POST'` splits the two jobs. On the first visit it is `GET` and the code falls through to render the form.",
+        "`request.POST.get('title', '')` reads one field. The second argument is the value returned when the field is missing, so a missing field can never crash the view.",
+        "`.strip()` removes spaces the visitor did not mean to type.",
+        "`redirect('home')` sends the browser to another page after a successful save. Redirecting after a POST is what stops the browser from re-sending the form when the page is refreshed.",
+        "`request.user` is the logged-in user, filled in by Django's auth middleware."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The pattern you will repeat"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "On GET: show the form.",
+        "On POST: read the fields, check them, save, redirect.",
+        "On POST with a problem: show the form again with a message and the values the visitor typed."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Never trust a form field. The browser can send anything, including nothing. Every value is checked again on the server, which is what the validation page is about."
+      }
+     ]
     },
     {
      "slug": "model-forms",
-     "title": "ModelForms"
+     "title": "ModelForms",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Writing the HTML for every field, reading every value and checking every type by hand gets repetitive. A **ModelForm** builds the form from the model: fields, types, labels and validation all come from the model definition."
+      },
+      {
+       "t": "h2",
+       "x": "Write the form"
+      },
+      {
+       "t": "p",
+       "x": "Create `blog/forms.py`:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django import forms\nfrom .models import Post\n\nclass PostForm(forms.ModelForm):\n    class Meta:\n        model = Post\n        fields = ['title', 'body', 'published']\n        widgets = {\n            'body': forms.Textarea(attrs={'rows': 6}),\n        }"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`class Meta` is where a ModelForm is told which model it belongs to.",
+        "`fields` lists exactly the fields to show. Never leave a field out of this list by accident; anything listed here can be written by the visitor, so do not list `author` unless visitors may choose the author.",
+        "`widgets` changes how a field is drawn. Here the body gets a taller textarea; the default would be a small input box."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Use it in the view"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.shortcuts import redirect, render\nfrom .forms import PostForm\n\ndef new_post(request):\n    if request.method == 'POST':\n        form = PostForm(request.POST)\n        if form.is_valid():\n            post = form.save(commit=False)\n            post.author = request.user\n            post.save()\n            return redirect('home')\n    else:\n        form = PostForm()\n    return render(request, 'blog/new_post.html', {'form': form})"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`PostForm(request.POST)` binds the form to the submitted data. A bound form can be validated; an unbound one can only be displayed.",
+        "`form.is_valid()` runs every check: required fields, `max_length`, the field types, and any custom rules. It returns True or False and never raises.",
+        "`form.save(commit=False)` builds the Post without writing it, so you can fill in `author` first.",
+        "`PostForm()` on GET gives an empty form ready to display.",
+        "The same template now works for creating and for editing; the form object does not care."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The template becomes one line"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<form method=\"post\" action=\"\">\n  {% csrf_token %}\n  {{ form.as_p }}\n  <button type=\"submit\">Save</button>\n</form>"
+      },
+      {
+       "t": "p",
+       "x": "`{{ form.as_p }}` renders every field with its label, its input and its errors, each wrapped in a paragraph. `form.as_div` and `form.as_table` are the alternatives. For full control, loop over the fields instead:"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% for field in form %}\n  <p>\n    {{ field.label_tag }}\n    {{ field }}\n    {% if field.errors %}<span class=\"error\">{{ field.errors }}</span>{% endif %}\n  </p>\n{% endfor %}"
+      },
+      {
+       "t": "note",
+       "x": "Use a ModelForm whenever the data maps straight onto a model. Use a plain `forms.Form` when the form collects something that is not a row, such as a search box or a contact message."
+      }
+     ]
     },
     {
      "slug": "validation",
-     "title": "Validation"
+     "title": "Validation",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Validation is the server deciding whether the submitted data is acceptable. It happens in `is_valid()`, before anything is saved, and every problem it finds is available to show on the page."
+      },
+      {
+       "t": "h2",
+       "x": "What is checked without any code from you"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Required fields: a field that is not `blank=True` must be present.",
+        "Length: `max_length` on the model or the field.",
+        "Types: `EmailField` checks for an email shape, `IntegerField` for a whole number, `URLField` for a URL.",
+        "Choices: a value outside a `choices` list is rejected.",
+        "Uniqueness: `unique=True` on a model field is checked against the database."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Show the errors"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% if form.errors %}\n  <p>Please fix the items marked below.</p>\n{% endif %}\n{{ form.as_p }}"
+      },
+      {
+       "t": "p",
+       "x": "`form.errors` is a dictionary keyed by field name. `{{ form.title.errors }}` shows one field's errors, and `{{ form.non_field_errors }}` shows errors that belong to the form as a whole."
+      },
+      {
+       "t": "h2",
+       "x": "Your own rule"
+      },
+      {
+       "t": "p",
+       "x": "Add a check to the form with a method named `clean_<fieldname>` for one field, or `clean()` for rules that need several fields together."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django import forms\n\nclass ContactForm(forms.Form):\n    name = forms.CharField(max_length=80)\n    email = forms.EmailField()\n    message = forms.CharField(widget=forms.Textarea)\n\n    def clean_message(self):\n        text = self.cleaned_data['message']\n        if len(text) < 20:\n            raise forms.ValidationError('Please write at least 20 characters.')\n        return text\n\n    def clean(self):\n        cleaned = super().clean()\n        if 'django' in cleaned.get('message', '').lower() and not cleaned.get('email'):\n            raise forms.ValidationError('An email address is needed for Django questions.')\n        return cleaned"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`clean_message` runs after the field's own checks pass, so `self.cleaned_data['message']` is already a clean string.",
+        "`raise forms.ValidationError(...)` is how a check fails. The message appears next to the field.",
+        "`clean()` runs after all the field checks. Call `super().clean()` first, and use `.get()` because a field that failed earlier may be missing.",
+        "Returning the value from `clean_<field>` replaces what goes into `cleaned_data`; forgetting the return makes the field `None`."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "See it from the shell"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": ">>> from blog.forms import ContactForm\n>>> f = ContactForm({'name': 'Hari', 'email': 'not-an-email', 'message': 'short'})\n>>> f.is_valid()\nFalse\n>>> f.errors\n{'email': ['Enter a valid email address.'], 'message': ['Please write at least 20 characters.']}"
+      },
+      {
+       "t": "note",
+       "x": "Validation in the browser, such as `required` or `type=\"email\"`, is a convenience for the visitor. It is not security. The server checks again, always, because a browser can be bypassed in one line."
+      }
+     ]
     },
     {
      "slug": "csrf",
-     "title": "CSRF protection"
+     "title": "CSRF protection",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "CSRF stands for Cross-Site Request Forgery. It is an attack where another website makes the visitor's browser send a form to your site, using the login cookie the browser already holds. The visitor never sees it happen; the request looks genuine because it carries their cookie."
+      },
+      {
+       "t": "p",
+       "x": "Django's defence is a token. The server puts a random value in the form and in the visitor's session. A POST without a matching token is refused, and another site cannot read the token to include it."
+      },
+      {
+       "t": "h2",
+       "x": "What you write"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<form method=\"post\" action=\"\">\n  {% csrf_token %}\n  <!-- your fields -->\n</form>"
+      },
+      {
+       "t": "p",
+       "x": "One tag, inside every `<form>` that uses POST. `{% csrf_token %}` prints a hidden input named `csrfmiddlewaretoken`."
+      },
+      {
+       "t": "h2",
+       "x": "What happens without it"
+      },
+      {
+       "t": "err",
+       "x": "Forbidden (403)\nCSRF verification failed. Request aborted."
+      },
+      {
+       "t": "p",
+       "x": "That is the middleware `django.middleware.csrf.CsrfViewMiddleware`, which is on by default in a new project. The request is rejected before your view runs, so a missing token is not a bug in the view."
+      },
+      {
+       "t": "h2",
+       "x": "The three places people forget it"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "A form in a template that was copied from an older page.",
+        "A form posted by JavaScript with `fetch`. Send the token in a header: read it from the cookie named `csrftoken`, or print it into the page with `{{ csrf_token }}`, and send it as `X-CSRFToken`.",
+        "An AJAX request that builds the form HTML on the fly. The token must be in that HTML too."
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "javascript",
+       "x": "fetch('/blog/new/', {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json',\n    'X-CSRFToken': getCookie('csrftoken'),\n  },\n  body: JSON.stringify({ title: 'From JavaScript' }),\n});"
+      },
+      {
+       "t": "p",
+       "x": "`getCookie` is a small helper you write: read `document.cookie`, split on `;`, and return the value of the entry named `csrftoken`."
+      },
+      {
+       "t": "note",
+       "x": "Exceptions exist. `@csrf_exempt` switches the check off for one view, and some APIs authenticate with a token instead of a cookie. Use it only when you can explain why the view is safe without it; a form that changes data should keep the check."
+      }
+     ]
     }
    ]
   },
@@ -628,15 +1680,242 @@
    "topics": [
     {
      "slug": "login-logout",
-     "title": "Login and logout"
+     "title": "Login and logout",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Django comes with users, passwords and sessions already built. Passwords are stored hashed, sessions are handled for you, and the login and logout pages exist as ready-made views. You do not write the password check."
+      },
+      {
+       "t": "h2",
+       "x": "Add the four URLs"
+      },
+      {
+       "t": "p",
+       "x": "In `mysite/urls.py`:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib import admin\nfrom django.urls import path, include\n\nurlpatterns = [\n    path('admin/', admin.site.urls),\n    path('accounts/', include('django.contrib.auth.urls')),\n    path('', include('blog.urls')),\n]"
+      },
+      {
+       "t": "p",
+       "x": "That single `include` adds six working addresses: `/accounts/login/`, `/accounts/logout/`, `/accounts/password_change/`, `/accounts/password_reset/` and the pages those two need to finish. Each one is a normal view you could have written yourself."
+      },
+      {
+       "t": "h2",
+       "x": "Write the login template"
+      },
+      {
+       "t": "p",
+       "x": "Django looks for `registration/login.html`. Create `blog/templates/registration/login.html`:"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<h1>Log in</h1>\n\n{% if form.errors %}\n  <p>That username and password did not match. Please try again.</p>\n{% endif %}\n\n<form method=\"post\" action=\"\">\n  {% csrf_token %}\n  {{ form.as_p }}\n  <button type=\"submit\">Log in</button>\n</form>"
+      },
+      {
+       "t": "p",
+       "x": "The form is a normal Django form with `username` and `password` fields. The error message is deliberately vague: it must not reveal whether the username exists."
+      },
+      {
+       "t": "h2",
+       "x": "Log out"
+      },
+      {
+       "t": "p",
+       "x": "Logging out changes data, so since Django 5 the logout view only accepts POST. Put a small form in your base template instead of a link:"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% if user.is_authenticated %}\n  <form method=\"post\" action=\"{% url 'logout' %}\" style=\"display:inline\">\n    {% csrf_token %}\n    <button type=\"submit\">Log out</button>\n  </form>\n{% else %}\n  <a href=\"{% url 'login' %}\">Log in</a>\n{% endif %}"
+      },
+      {
+       "t": "p",
+       "x": "`user` is available in every template without being passed in: Django's auth context processor puts it there."
+      },
+      {
+       "t": "h2",
+       "x": "Where to go after logging in"
+      },
+      {
+       "t": "p",
+       "x": "Two settings control the redirects. Add them to `settings.py`:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "LOGIN_URL = '/accounts/login/'\nLOGIN_REDIRECT_URL = '/'\nLOGOUT_REDIRECT_URL = '/'"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`LOGIN_URL` is where a visitor is sent when a page requires a login.",
+        "`LOGIN_REDIRECT_URL` is where they land after a successful login, unless the address they were trying to reach is known.",
+        "`LOGOUT_REDIRECT_URL` is where they land after logging out."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Try it"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py runserver"
+      },
+      {
+       "t": "p",
+       "x": "Open `http://127.0.0.1:8000/accounts/login/`, sign in with the superuser you created earlier, and you are back on the home page with the Log out button in place."
+      },
+      {
+       "t": "note",
+       "x": "Passwords are hashed with PBKDF2 by default and are never stored or logged in readable form. Do not write your own login view; the built-in one already handles session rotation, the `next` parameter and the timing of a failed attempt."
+      }
+     ]
     },
     {
      "slug": "signup",
-     "title": "Signup"
+     "title": "Signup",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Signing up is a form that creates a user. Django ships `UserCreationForm`, which asks for a username, a password and a password confirmation, and checks the password against Django's password rules."
+      },
+      {
+       "t": "h2",
+       "x": "The view"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib.auth import login\nfrom django.contrib.auth.forms import UserCreationForm\nfrom django.shortcuts import redirect, render\n\ndef signup(request):\n    if request.method == 'POST':\n        form = UserCreationForm(request.POST)\n        if form.is_valid():\n            user = form.save()\n            login(request, user)\n            return redirect('home')\n    else:\n        form = UserCreationForm()\n    return render(request, 'registration/signup.html', {'form': form})"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`UserCreationForm(request.POST)` validates the username, checks that the two passwords match, and runs the password validators.",
+        "`form.save()` creates the user with a hashed password and returns it.",
+        "`login(request, user)` signs the new user in straight away, so they do not have to type the password again.",
+        "The template follows the same pattern as the login page."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The template"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "<h1>Create an account</h1>\n\n<form method=\"post\" action=\"\">\n  {% csrf_token %}\n  {{ form.as_p }}\n  <button type=\"submit\">Sign up</button>\n</form>\n\n<p>Already registered? <a href=\"{% url 'login' %}\">Log in</a>.</p>"
+      },
+      {
+       "t": "h2",
+       "x": "The URL"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.urls import path\nfrom . import views\n\nurlpatterns = [\n    path('', views.home, name='home'),\n    path('signup/', views.signup, name='signup'),\n]"
+      },
+      {
+       "t": "h2",
+       "x": "Password rules"
+      },
+      {
+       "t": "p",
+       "x": "By default Django rejects passwords that are too short, too common, all numbers, or too similar to the username. The rules live in `AUTH_PASSWORD_VALIDATORS` in `settings.py`. Add a validator only if you need it; the defaults are sensible."
+      },
+      {
+       "t": "err",
+       "x": "This password is too short. It must contain at least 8 characters."
+      },
+      {
+       "t": "err",
+       "x": "The password is too similar to the username."
+      },
+      {
+       "t": "note",
+       "x": "Do not ask for the email at signup unless you need it. If you do, use a custom form with an `email` field, and remember that a username is still required unless you write a custom user model, which is much easier to do at the start of a project than later."
+      }
+     ]
     },
     {
      "slug": "protect-a-page",
-     "title": "Protect a page"
+     "title": "Protect a page",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Some pages are for logged-in visitors only. One decorator enforces that on the server, which is the only place that matters."
+      },
+      {
+       "t": "h2",
+       "x": "The decorator"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib.auth.decorators import login_required\nfrom django.shortcuts import render\nfrom .models import Post\n\n@login_required\ndef my_posts(request):\n    posts = Post.objects.filter(author=request.user).order_by('-created')\n    return render(request, 'blog/my_posts.html', {'posts': posts})"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`@login_required` checks `request.user` before the view runs.",
+        "If the visitor is not logged in, Django redirects to `LOGIN_URL` and adds `?next=/my-posts/` to the address.",
+        "The built-in login view reads that `next` value and sends the visitor to the page they wanted after a successful login.",
+        "Inside the view, `request.user` is now guaranteed to be a real user, so `filter(author=request.user)` is safe."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Groups and permissions"
+      },
+      {
+       "t": "p",
+       "x": "For rules finer than logged-in or not, Django has groups and per-model permissions. The simplest check is in the view:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.core.exceptions import PermissionDenied\n\ndef publish_post(request, pk):\n    post = Post.objects.get(pk=pk)\n    if not request.user.has_perm('blog.change_post'):\n        raise PermissionDenied\n    post.published = True\n    post.save()\n    return redirect('home')"
+      },
+      {
+       "t": "p",
+       "x": "`PermissionDenied` produces a 403 page. `@permission_required('blog.change_post')` does the same check as a decorator."
+      },
+      {
+       "t": "h2",
+       "x": "Staff-only pages"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.contrib.admin.views.decorators import staff_member_required\n\n@staff_member_required\ndef dashboard(request):\n    ..."
+      },
+      {
+       "t": "p",
+       "x": "`staff_member_required` allows only accounts with `is_staff` set, which is the same rule the admin site uses."
+      },
+      {
+       "t": "h2",
+       "x": "Show and hide in the template"
+      },
+      {
+       "t": "code",
+       "lang": "html",
+       "x": "{% if user.is_authenticated %}\n  <p>Signed in as {{ user.username }}.</p>\n{% endif %}\n\n{% if perms.blog.change_post %}\n  <a href=\"{% url 'publish' post.pk %}\">Publish</a>\n{% endif %}"
+      },
+      {
+       "t": "p",
+       "x": "`perms` is available in every template. Hiding a link is a convenience for the visitor, never a protection: the view behind the link must check the permission itself, because anyone can type the address."
+      },
+      {
+       "t": "note",
+       "x": "The rule to remember: hide in the template, check in the view. A hidden button is not security."
+      }
+     ]
     }
    ]
   },
@@ -646,15 +1925,234 @@
    "topics": [
     {
      "slug": "production-settings",
-     "title": "Settings for production"
+     "title": "Settings for production",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "While you develop, Django is deliberately talkative: `DEBUG = True` shows the full error page with settings and code, and serves static files itself. On a public site that page would hand an attacker your source code, so every one of these settings changes when the site goes live."
+      },
+      {
+       "t": "h2",
+       "x": "The four settings that must change"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "import os\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent.parent\n\nSECRET_KEY = os.environ['SECRET_KEY']\nDEBUG = os.environ.get('DEBUG', 'False') == 'True'\nALLOWED_HOSTS = ['yourdomain.com', 'www.yourdomain.com']"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`SECRET_KEY` signs sessions and password reset links. Keep it out of the code and out of git; read it from an environment variable the host sets. If it leaks, every session can be forged, so rotate it and everyone has to log in again.",
+        "`DEBUG = False` turns off the detailed error page. A visitor then sees a plain 500 page, which is what you want.",
+        "`ALLOWED_HOSTS` lists the domains the site answers for. With `DEBUG = False` and an empty list, every request is rejected with a 400.",
+        "`os.environ['SECRET_KEY']` uses square brackets on purpose: if the variable is missing, the site refuses to start instead of running with an empty key."
+       ]
+      },
+      {
+       "t": "err",
+       "x": "Invalid HTTP_HOST header: 'example.com'. You may need to add 'example.com' to ALLOWED_HOSTS."
+      },
+      {
+       "t": "h2",
+       "x": "Cookies and HTTPS"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "CSRF_TRUSTED_ORIGINS = ['https://yourdomain.com']\n\nSESSION_COOKIE_SECURE = True\nCSRF_COOKIE_SECURE = True\nSECURE_HSTS_SECONDS = 31536000\nSECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`CSRF_TRUSTED_ORIGINS` must list the full origin with the scheme for any HTTPS site, or every form fails with a 403.",
+        "`SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` stop the browser sending those cookies over plain HTTP.",
+        "`SECURE_HSTS_SECONDS` tells the browser to use HTTPS for this domain from now on. Set it only once HTTPS works, because it is hard to undo.",
+        "`SECURE_PROXY_SSL_HEADER` is needed when a proxy or load balancer terminates HTTPS, which is what most hosts do. Without it Django thinks the request is insecure and redirects in a loop."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Database and environment variables"
+      },
+      {
+       "t": "p",
+       "x": "A hosted database is configured with one URL, read from the environment like the secret key:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "import dj_database_url\n\nDATABASES = {\n    'default': dj_database_url.config(conn_max_age=600, ssl_require=True),\n}"
+      },
+      {
+       "t": "p",
+       "x": "`dj_database_url` comes from the package of the same name and parses `DATABASE_URL=postgres://user:pass@host:5432/dbname` into the dictionary Django expects. The password never appears in the code."
+      },
+      {
+       "t": "note",
+       "x": "Anything that differs between your laptop and the server belongs in an environment variable: secret key, database URL, email password, API keys. A `.env` file is fine locally; add it to `.gitignore` before the first commit."
+      },
+      {
+       "t": "h2",
+       "x": "Ask Django what is still wrong"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py check --deploy"
+      },
+      {
+       "t": "out",
+       "x": "System check identified some issues:\n\nWARNINGS:\n?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting.\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True.\n\nSystem check identified 2 issues (0 silenced)."
+      },
+      {
+       "t": "p",
+       "x": "Work through that list until it is empty. It is the closest thing to a checklist that knows your own settings."
+      }
+     ]
     },
     {
      "slug": "static-in-production",
-     "title": "Static files in production"
+     "title": "Static files in production",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "In development Django serves CSS, JavaScript and images itself. In production it does not, and should not: a web server or a CDN does that job far better. The step in between is **collectstatic**, which copies every app's static files into one folder."
+      },
+      {
+       "t": "h2",
+       "x": "Two settings"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "STATIC_URL = 'static/'\nSTATIC_ROOT = BASE_DIR / 'staticfiles'"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`STATIC_URL` is the prefix in the address, unchanged from development.",
+        "`STATIC_ROOT` is the folder collectstatic writes to. It must not be the same folder as any app's `static` folder, and it should not be in git."
+       ]
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py collectstatic"
+      },
+      {
+       "t": "out",
+       "x": "You have requested to collect static files at the destination\nlocation as specified in your settings:\n\n  C:\\Users\\YourName\\projects\\django-blog\\staticfiles\n\nThis will overwrite existing files!\nAre you sure you want to do this?\n\nType 'yes' to continue, or 'no' to cancel: yes\n\n128 static files copied to 'C:\\Users\\YourName\\projects\\django-blog\\staticfiles'."
+      },
+      {
+       "t": "h2",
+       "x": "Serve them"
+      },
+      {
+       "t": "p",
+       "x": "The simplest option that works on every host is WhiteNoise, which serves the collected files from inside the app. No extra server to configure."
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> pip install whitenoise"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "MIDDLEWARE = [\n    'django.middleware.security.SecurityMiddleware',\n    'whitenoise.middleware.WhiteNoiseMiddleware',\n    # ... the rest of your middleware\n]\n\nSTORAGES = {\n    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},\n    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},\n}"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`WhiteNoiseMiddleware` goes directly after the security middleware, before everything else.",
+        "`CompressedManifestStaticFilesStorage` adds a hash to each file name, so a browser can cache a file forever and still pick up the new one when it changes.",
+        "With the manifest storage, a template that links a file which does not exist raises an error instead of serving a 404. That is a feature: it catches the mistake before a visitor does."
+       ]
+      },
+      {
+       "t": "err",
+       "x": "ValueError: Missing staticfiles manifest entry for 'blog/css/style.css'"
+      },
+      {
+       "t": "p",
+       "x": "That error means `collectstatic` was not run after the file was added, or the file is in the wrong folder."
+      },
+      {
+       "t": "note",
+       "x": "If the host has its own static file service, such as a CDN or nginx, point it at `STATIC_ROOT` instead and skip WhiteNoise. Do not do both."
+      }
+     ]
     },
     {
      "slug": "deploy-checklist",
-     "title": "Deploy checklist"
+     "title": "Deploy checklist",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A first deploy is a list of small steps, and most failures come from one of them being skipped. Work down the list in order."
+      },
+      {
+       "t": "h2",
+       "x": "Before you push"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "`pip freeze > requirements.txt` so the server installs exactly what you tested with.",
+        "Add a server that can run the app, such as `gunicorn`, to `requirements.txt`.",
+        "`DEBUG = False`, `SECRET_KEY` from the environment, `ALLOWED_HOSTS` set.",
+        "`python manage.py check --deploy` and fix what it reports.",
+        "`python manage.py test` and make sure it passes.",
+        "`.env` and `db.sqlite3` are in `.gitignore`.",
+        "The static files collect: `python manage.py collectstatic --noinput`."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "On the host"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Set the environment variables: `SECRET_KEY`, `DATABASE_URL`, `DEBUG=False`, and the email settings if you send mail.",
+        "Set the start command, for example `gunicorn mysite.wsgi`.",
+        "Run the migrations as part of the deploy: `python manage.py migrate --noinput`.",
+        "Create the admin account once: `python manage.py createsuperuser`, or set it from environment variables on the first boot."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "After it is live"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Open the home page, one inner page and the admin, and sign in.",
+        "Open a form, submit it, and check the row arrives in the database.",
+        "Open the CSS file's address directly and confirm it loads, not a 404.",
+        "Check the error page: visit an address that does not exist and confirm you get the plain 404, not a debug page.",
+        "Look at the host's logs for the first few requests.",
+        "Confirm HTTPS works and that `http://` redirects to `https://`."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The mistakes that catch almost everyone"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`DisallowedHost` or a 400 on every request: `ALLOWED_HOSTS` does not include the real domain.",
+        "`CSRF verification failed` on every form: `CSRF_TRUSTED_ORIGINS` is missing the `https://` origin.",
+        "A redirect loop: `SECURE_PROXY_SSL_HEADER` is missing behind a proxy, or `SECURE_SSL_REDIRECT` fights the host's own redirect.",
+        "Unstyled pages: `collectstatic` was not run, or the static middleware is in the wrong position.",
+        "`no such table`: migrations were not run on the server.",
+        "The site works, then breaks after a deploy: a new model field was added without a migration."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Keep the database backed up before every deploy that runs a migration. A migration that goes wrong is easy to fix with a copy and painful without one."
+      }
+     ]
     }
    ]
   },
@@ -664,11 +2162,184 @@
    "topics": [
     {
      "slug": "testing",
-     "title": "Testing"
+     "title": "Testing",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A test is code that checks your code. Django can create a temporary database, call your views and assert on the answer, so you find a broken page in two seconds instead of in the browser after the next change."
+      },
+      {
+       "t": "h2",
+       "x": "Write the first test"
+      },
+      {
+       "t": "p",
+       "x": "Open `blog/tests.py`:"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.test import TestCase\nfrom django.urls import reverse\nfrom .models import Post\n\nclass PostTests(TestCase):\n    def setUp(self):\n        Post.objects.create(title='First post', body='Hello', published=True)\n\n    def test_home_page_shows_published_post(self):\n        response = self.client.get(reverse('home'))\n        self.assertEqual(response.status_code, 200)\n        self.assertContains(response, 'First post')\n\n    def test_draft_is_hidden(self):\n        Post.objects.create(title='Secret draft', body='Not ready')\n        response = self.client.get(reverse('home'))\n        self.assertNotContains(response, 'Secret draft')"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`class PostTests(TestCase)` is a test class. Every method whose name starts with `test_` is run.",
+        "`setUp` runs before each test, so every test starts from the same data.",
+        "`self.client` is a browser that lives in the test: `get()` fetches a page and returns the response.",
+        "`reverse('home')` builds the address from the URL name, so the test keeps working if the address changes.",
+        "`assertEqual(response.status_code, 200)` checks the page loaded; `assertContains` checks the text is in the HTML.",
+        "Each test runs inside a transaction that is rolled back afterwards, so the test database never fills up."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Run them"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> python manage.py test"
+      },
+      {
+       "t": "out",
+       "x": "Creating test database for alias 'default'...\nSystem check identified no issues (0 silenced).\n..\n----------------------------------------------------------------------\nRan 2 tests in 0.412s\n\nOK\nDestroying test database for alias 'default'..."
+      },
+      {
+       "t": "p",
+       "x": "Two dots, two tests passed. `python manage.py test blog.tests.PostTests.test_draft_is_hidden` runs a single one while you are fixing it."
+      },
+      {
+       "t": "h2",
+       "x": "Assertions you will use"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`assertEqual(a, b)` and `assertNotEqual` for values.",
+        "`assertTrue(x)` and `assertFalse(x)` for conditions.",
+        "`assertContains(response, text)` and `assertNotContains` for page content.",
+        "`assertRedirects(response, '/')` for a redirect after a form.",
+        "`assertRaises(SomeError)` for code that should fail."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "Test a form"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "def test_form_rejects_empty_title(self):\n    response = self.client.post(reverse('new_post'), {'title': '', 'body': 'Text'})\n    self.assertEqual(response.status_code, 200)\n    self.assertEqual(Post.objects.count(), 1)"
+      },
+      {
+       "t": "p",
+       "x": "The POST is sent the way a browser would send it, so the form validation, the CSRF middleware and the view all run for real. A redirect after a good POST is checked with `assertRedirects`."
+      },
+      {
+       "t": "note",
+       "x": "Test the thing that would embarrass you if it broke: the login, the save, the price, the permission check. You do not need a test for every line."
+      }
+     ]
     },
     {
      "slug": "rest-framework",
-     "title": "Django REST framework"
+     "title": "Django REST framework",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A REST API returns data instead of pages, usually JSON, so a mobile app or another service can use it. **Django REST framework** (DRF) is the standard way to build one: serializers turn model objects into JSON and back, and generic views handle the list, detail, create, update and delete patterns."
+      },
+      {
+       "t": "h2",
+       "x": "Install and register"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> pip install djangorestframework"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "INSTALLED_APPS = [\n    # ...\n    'rest_framework',\n    'blog',\n]"
+      },
+      {
+       "t": "h2",
+       "x": "The serializer"
+      },
+      {
+       "t": "p",
+       "x": "Create `blog/serializers.py`. A serializer is to an API what a form is to a page: it validates incoming data and shapes outgoing data."
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from rest_framework import serializers\nfrom .models import Post\n\nclass PostSerializer(serializers.ModelSerializer):\n    author = serializers.StringRelatedField(read_only=True)\n\n    class Meta:\n        model = Post\n        fields = ['id', 'title', 'body', 'published', 'created', 'author']\n        read_only_fields = ['created']"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`ModelSerializer` builds the fields from the model, the same way a ModelForm does.",
+        "`fields` lists what the API exposes. Everything not listed is invisible to the API, which is the simplest way to avoid leaking a column.",
+        "`read_only_fields` marks fields the client may not set.",
+        "`StringRelatedField(read_only=True)` shows the author's name instead of a numeric id."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The views"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from rest_framework import generics, permissions\nfrom .models import Post\nfrom .serializers import PostSerializer\n\nclass PostList(generics.ListCreateAPIView):\n    queryset = Post.objects.filter(published=True).order_by('-created')\n    serializer_class = PostSerializer\n    permission_classes = [permissions.IsAuthenticatedOrReadOnly]\n\nclass PostDetail(generics.RetrieveUpdateDestroyAPIView):\n    queryset = Post.objects.all()\n    serializer_class = PostSerializer\n    permission_classes = [permissions.IsAuthenticatedOrReadOnly]"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`ListCreateAPIView` answers GET with a list and POST with a create, in one class.",
+        "`RetrieveUpdateDestroyAPIView` answers GET, PUT, PATCH and DELETE for one row.",
+        "`IsAuthenticatedOrReadOnly` lets anyone read and only signed-in users write. Other choices are `AllowAny`, `IsAuthenticated` and `IsAdminUser`.",
+        "The `queryset` is the starting point; the class filters and paginates it."
+       ]
+      },
+      {
+       "t": "h2",
+       "x": "The URLs"
+      },
+      {
+       "t": "code",
+       "lang": "python",
+       "x": "from django.urls import path\nfrom . import views\n\nurlpatterns = [\n    path('', views.home, name='home'),\n    path('api/posts/', views.PostList.as_view(), name='api-posts'),\n    path('api/posts/<int:pk>/', views.PostDetail.as_view(), name='api-post'),\n]"
+      },
+      {
+       "t": "h2",
+       "x": "Try it"
+      },
+      {
+       "t": "p",
+       "x": "With the server running, open `http://127.0.0.1:8000/api/posts/` in a browser. DRF shows a browsable page with the JSON and a form, which is handy while you build."
+      },
+      {
+       "t": "out",
+       "x": "[\n    {\n        \"id\": 1,\n        \"title\": \"First post\",\n        \"body\": \"Hello\",\n        \"published\": true,\n        \"created\": \"2026-12-20T06:40:12Z\",\n        \"author\": \"hari\"\n    }\n]"
+      },
+      {
+       "t": "h2",
+       "x": "From another program"
+      },
+      {
+       "t": "term",
+       "x": "(venv) C:\\Users\\YourName\\projects\\django-blog> curl http://127.0.0.1:8000/api/posts/"
+      },
+      {
+       "t": "p",
+       "x": "Writing with `curl` or JavaScript needs the CSRF token for session-authenticated requests, or a token instead of a session. For an API that other software calls, token authentication is the usual choice: add `rest_framework.authtoken` to `INSTALLED_APPS`, run `migrate`, and set `DEFAULT_AUTHENTICATION_CLASSES` in `REST_FRAMEWORK`."
+      },
+      {
+       "t": "note",
+       "x": "An API is a public surface. Decide deliberately what each endpoint exposes, who may write to it, and how often it may be called. Rate limiting is a setting in DRF, and it is worth turning on before the endpoint is discovered by someone else."
+      }
+     ]
     }
    ]
   }
