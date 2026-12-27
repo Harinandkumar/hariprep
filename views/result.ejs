@@ -82,6 +82,11 @@
  <% } else { %>
   <ul class="rv-opts"><% opts.forEach(function(o,n){ const isKey=keyArr.indexOf(n)>=0, isPick=picked.indexOf(n)>=0; %><li class="rv-opt<%= isKey?' ok':(isPick?' no':'') %>"><span class="rv-l"><%= 'ABCDEF'[n] %></span><span class="rv-t"><%- OT(o) %></span><% if(isKey){ %><span class="rv-tag"><%= L.res_correct_a %></span><% } %><% if(isPick&&!isKey){ %><span class="rv-tag"><%= L.res_your %></span><% } %><% if(isKey&&isPick){ %><span class="rv-tag mine"><%= L.res_your %></span><% } %></li><% }) %></ul>
  <% } %>
+ <% if(x.explanation&&String(x.explanation).trim()){ const exps=String(x.explanation).split(/\n{2,}/).filter(function(z){return z.trim()}); %>
+  <div class="rv-exp" style="margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+   <b style="display:block;margin-bottom:2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Explanation / व्याख्या</b>
+   <% exps.forEach(function(z){ %><p style="margin:4px 0;font-size:14px;line-height:1.5;color:#334155"><%= z.trim() %></p><% }) %>
+  </div><% } %>
 </div><% }) %>
 <script>(function(){var f='all',cards=[].slice.call(document.querySelectorAll('.rv[data-st]')),btns=[].slice.call(document.querySelectorAll('#rf .rs-chip'));
 function draw(){cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-st')===f)?'':'none'})}

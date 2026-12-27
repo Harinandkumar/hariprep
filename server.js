@@ -287,8 +287,10 @@ app.get('/attempt/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!
  const left=Math.max(0,t.duration*60-Math.floor((Date.now()-N(a.started))/1000));
  r.render('player',{t,qs,a,left,saved:JSON.parse(a.answers||'{}'),TH:THEMES[t.ui_type]||THEMES.gate,secTimes:t.sec_times?JSON.parse(t.sec_times):null})}));
 app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=?,times=? WHERE id=?',[JSON.stringify(q.body.answers||{}),q.body.times?JSON.stringify(q.body.times):(a.times||null),a.id]);r.json({ok:1})}));
-async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
- if(g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
+async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);const tr=await db.get('SELECT skip_opt FROM tests WHERE id=?',[testId]);const sk=tr&&N(tr.skip_opt)?1:0;let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
+ const nopt=(()=>{try{return JSON.parse(x.options||'[]').length}catch(e){return 0}})();
+ const noTry=sk&&nopt>1&&g!==undefined&&g!==null&&g!==''&&+g===nopt-1;
+ if(!noTry&&g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
   if(x.type==='CODE'){let tt=1;try{tt=JSON.parse(x.options).tests.length||1}catch(e){}const p=Math.max(0,Math.min(tt,Math.floor(N(g&&g.p)||0)));st=p===tt?'correct':'wrong';m=fix(N(x.marks)*p/tt);s+=m;return{id:x.id,section:x.section,st,m}}
   if(x.type==='MCQ')ok=+g===+ans;else if(x.type==='MSQ')ok=Array.isArray(g)&&JSON.stringify(g.map(Number).sort())===JSON.stringify(ans.map(Number).sort());else if(Array.isArray(ans)){const v=parseFloat(g);ok=!isNaN(v)&&v>=ans[0]-1e-9&&v<=ans[1]+1e-9}else ok=Math.abs(parseFloat(g)-parseFloat(ans))<1e-6;
   if(ok){st='correct';m=N(x.marks)}else{st='wrong';m=x.type==='MCQ'?-N(x.neg):0}}
