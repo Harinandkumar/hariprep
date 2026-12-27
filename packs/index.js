@@ -1,4 +1,5 @@
 const {build,check,SEC_TIMES}=require('./build.js');
+const sync=require('./sync');
 const MOCKS=[{slug:'ibps-po-mains-pattern-mock-1',title:'IBPS PO Mains Pattern Mock 1',seed:101,file:'./content1.js'},
 {slug:'ibps-po-mains-pattern-mock-2',title:'IBPS PO Mains Pattern Mock 2',seed:202,file:'./content2.js'}];
 const LINKS=[{t:'IBPS PO Mains 2024 memory-based paper, 30 Nov shift 1 (PDF, Adda247)',u:'https://www.adda247.com/jobs/wp-content/uploads/2024/11/07173821/IBPS-PO-Mains-2024-Memory-Based-Paper-1st-shift.pdf'},
@@ -16,10 +17,10 @@ async function gatePapers(db){const e=await db.get("SELECT id FROM exams WHERE s
  for(const m of GATE){let qs;try{qs=require(m.file)}catch(x){continue}
   if(qs.length!==65||qs.reduce((a,q)=>a+q.marks,0)!==100){console.log('gate check failed',m.slug);continue}
   const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[m.slug]);if(ex&&ex.ver===GVER)continue;
-  if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[GVER,m.title,ex.id]);var tid=ex.id}
+  if(ex){var tid=ex.id;await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[GVER,m.title,tid])}
   else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,m.slug,m.title,180,null,GVER]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[m.slug])).id}
-  for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
-  console.log('gate added',m.slug)}}
+  const how=await sync(db,tid,qs);
+  console.log('gate '+(ex?how:'added'),m.slug)}}
 
 const SVER='s2';
 const STLINKS=[{o:0,t:'Bihar STET 2026 exam pattern: 150 MCQs, 150 marks, 150 minutes, no negative marking (Shiksha)',u:'https://www.shiksha.com/exams/bihar-stet-exam-pattern'},{o:0,t:'Bihar STET 2026 notification (Times of India)',u:'https://timesofindia.indiatimes.com/education/news/bihar-stet-2026-notification-released-check-application-dates-eligibility-and-fees/articleshow/133310426.cms'},{o:0,t:'Bihar School Examination Board (official site)',u:'https://biharboardonline.bihar.gov.in/'}];
@@ -35,10 +36,10 @@ async function stetPaper(db){
  const slug='bihar-stet-2026-cs-paper-2-7-nov-2026',title='Bihar STET 2026 CS Paper 2 (7 Nov 2026)';
  const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[slug]);if(ex&&ex.ver===SVER)return;
  let tid;
- if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[SVER,title,ex.id]);tid=ex.id}
+ if(ex){tid=ex.id;await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[SVER,title,tid])}
  else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,slug,title,150,null,SVER]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[slug])).id}
- for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
- console.log('stet added')}
+ const how=await sync(db,tid,qs);
+ console.log('stet '+(ex?how:'added'))}
 module.exports=async db=>{
  try{await db.exec('ALTER TABLE exams ADD COLUMN links TEXT')}catch(e){}
  try{await db.exec('ALTER TABLE tests ADD COLUMN ver TEXT')}catch(e){}
@@ -55,7 +56,7 @@ module.exports=async db=>{
  for(const m of MOCKS){let c;try{c=require(m.file)}catch(x){continue}
   const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[m.slug]);const qs=build(m.seed,c,AV);AV=AV.concat(qs.keys);if(ex&&ex.ver===VER)continue;
   const ck=check(qs);if(ck.bad.length||ck.total!==155||ck.marks!==200){console.log('pack check failed',m.slug,JSON.stringify(ck));continue}
-  if(ex){const ids=await db.all('SELECT id FROM questions WHERE test_id=? ORDER BY id',[ex.id]);if(ids.length===155){for(let i=0;i<155;i++){const q=qs[i];await db.run('UPDATE questions SET section=?,text=?,options=?,answer=?,marks=?,neg=?,explanation=? WHERE id=?',[q.section,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,q.exp||'',ids[i].id])}await db.run('UPDATE tests SET ver=? WHERE id=?',[VER,ex.id]);console.log('updated',m.slug);continue}}
+  if(ex){const how=await sync(db,ex.id,qs,{type:'MCQ'});await db.run('UPDATE tests SET ver=? WHERE id=?',[VER,ex.id]);console.log(how,m.slug);continue}
   const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,m.slug,m.title,180,JSON.stringify(SEC_TIMES),VER]);
-  for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[t.id,q.section,'MCQ',q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,q.exp||'']);
+  await sync(db,t.id,qs,{type:'MCQ'});
   console.log('added',m.slug,qs.length)}};

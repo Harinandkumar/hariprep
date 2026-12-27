@@ -1,3 +1,4 @@
+const sync=require('./sync');
 const TVER='t2';
 const EVER='e1';
 const ELINKS=[{o:1,t:'BPSC TRE 3.0 English (Class 11-12) question booklet, 22 July 2024, Set E (BPSC, PDF)',u:'https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/QuestionBooklets/NB-2024-08-09-27.pdf'},{o:1,t:'BPSC TRE 3.0 provisional answer key, English, Class 11-12, 22 July 2024, sets E to H (BPSC, PDF)',u:'https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/NB-2024-09-06-23.pdf'}];
@@ -19,10 +20,10 @@ module.exports=async db=>{
   const ps='bpsc-tre-3-computer-science-pyq-22-jul-2024-set-e',pt='BPSC TRE 3.0 Computer Science PYQ, 22 Jul 2024, Set E (Part III, 78 Qs)';
   const x2=await db.get('SELECT id,ver FROM tests WHERE slug=?',[ps]);
   if(!x2||x2.ver!==TVER){let id2;
-   if(x2){await db.run('DELETE FROM questions WHERE test_id=?',[x2.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[TVER,pt,x2.id]);id2=x2.id}
+   if(x2){id2=x2.id;await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[TVER,pt,id2])}
    else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,ps,pt,80,null,TVER]);id2=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[ps])).id}
-   for(const q of pq)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[id2,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),1,0,'Official BPSC final answer key (Set E), original question no. '+q.qno+'.']);
-   console.log('tre pyq added')}}
+   const how2=await sync(db,id2,pq,{neg:0,explanation:q=>'Official BPSC final answer key (Set E), original question no. '+q.qno+'.'});
+   console.log('tre pyq '+(x2?how2:'added'))}}
 
  let eq;try{eq=require('./bpsc-tre3-english-pyq.json')}catch(x){eq=null}
  if(eq&&eq.length===80&&eq.every(q=>q.options.length===5&&q.answer>=0&&q.answer<5)){
@@ -30,17 +31,17 @@ module.exports=async db=>{
   const et='BPSC TRE 3.0 English (Class 11-12) Previous Year Paper - 22 July 2024';
   const x3=await db.get('SELECT id,ver FROM tests WHERE slug=?',[es]);
   if(!x3||x3.ver!==EVER){let id3;
-   if(x3){await db.run('DELETE FROM questions WHERE test_id=?',[x3.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[EVER,et,x3.id]);id3=x3.id}
+   if(x3){id3=x3.id;await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[EVER,et,id3])}
    else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,es,et,80,null,EVER]);id3=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[es])).id}
-   for(const q of eq)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[id3,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),1,0,'Official BPSC provisional answer key (Set E), original question no. '+q.qno+'.']);
-   console.log('tre english pyq added')}
+   const how3=await sync(db,id3,eq,{neg:0,explanation:q=>'Official BPSC provisional answer key (Set E), original question no. '+q.qno+'.'});
+   console.log('tre english pyq '+(x3?how3:'added'))}
   const cl=JSON.parse(e.links||'[]');
   for(const l of ELINKS)if(!cl.some(x=>x.u===l.u))cl.push(l);
   await db.run('UPDATE exams SET links=? WHERE id=?',[JSON.stringify(cl),e.id])}
  const slug='bpsc-tre-4-computer-science-part-3-mock-1',title='BPSC TRE 4.0 Computer Science Part III Mock 1 (80 Qs)';
  const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[slug]);if(ex&&ex.ver===TVER)return;
  let tid;
- if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[TVER,title,ex.id]);tid=ex.id}
+ if(ex){tid=ex.id;await db.run('UPDATE tests SET ver=?,title=? WHERE id=?',[TVER,title,tid])}
  else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,slug,title,80,null,TVER]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[slug])).id}
- for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
- console.log('tre added')};
+ const how=await sync(db,tid,qs);
+ console.log('tre '+(ex?how:'added'))};

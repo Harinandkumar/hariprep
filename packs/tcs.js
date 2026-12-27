@@ -1,3 +1,4 @@
+const sync=require('./sync');
 const V='c2';
 const LINKS=[{o:0,t:'TCS NQT Advanced Coding practice on HariPrep (Python, runs in your browser)',u:'https://hariprep.onrender.com/tcs-coding'},{o:1,t:'TCS All India NQT Hiring (official, tcs.com)',u:'https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring'},{o:0,t:'TCS NextStep portal',u:'https://nextstep.tcs.com/'},{o:0,t:'TCS NQT 2026 pattern, question counts (FACE Prep)',u:'https://faceprep.in/article/tcs-exam-pattern/'}];
 module.exports=async db=>{
@@ -17,7 +18,7 @@ module.exports=async db=>{
  const st=JSON.stringify({'Numerical Ability':25,'Verbal Ability':25,'Reasoning Ability':25,'Advanced Quantitative and Reasoning':25,'Advanced Coding':90});
  const ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[slug]);if(ex&&ex.ver===V)return;
  let tid;
- if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=?,sec_times=?,duration=? WHERE id=?',[V,title,st,190,ex.id]);tid=ex.id}
+ if(ex){tid=ex.id;await db.run('UPDATE tests SET ver=?,title=?,sec_times=?,duration=? WHERE id=?',[V,title,st,190,tid])}
  else{const t=await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,slug,title,190,st,V]);tid=t.id||t.lastID||(await db.get('SELECT id FROM tests WHERE slug=?',[slug])).id}
- for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,0,'']);
- console.log('tcs added')};
+ const how=await sync(db,tid,qs,{neg:0});
+ console.log('tcs '+(ex?how:'added'))};

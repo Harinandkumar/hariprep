@@ -1,3 +1,4 @@
+const sync=require('./sync');
 const NOTE='These are pattern-based mocks with original questions written for HariPrep. Official papers of this exam are not published, so this is not a past paper and carries no year. ';
 const SETS=[
 {ex:{slug:'bihar-daroga',name:'Bihar Daroga (Police SI)',ui:'ssc',
@@ -32,7 +33,7 @@ module.exports=async db=>{
   if(!e){await db.run('INSERT INTO exams(slug,name,ui_type,description,pattern,syllabus,eligibility,faqs) VALUES(?,?,?,?,?,?,?,?)',[S.ex.slug,S.ex.name,S.ex.ui,S.ex.desc,S.ex.pat,S.ex.syl,S.ex.elig,f]);e=await db.get('SELECT id FROM exams WHERE slug=?',[S.ex.slug])}
   await db.run('UPDATE exams SET links=?,faqs=?,pattern=?,description=? WHERE id=?',[JSON.stringify(S.ex.links),f,S.ex.pat,S.ex.desc,e.id]);
   const t=S.test,ex=await db.get('SELECT id,ver FROM tests WHERE slug=?',[t.slug]);if(ex&&ex.ver===BVER)continue;let tid;
-  if(ex){await db.run('DELETE FROM questions WHERE test_id=?',[ex.id]);await db.run('UPDATE tests SET ver=?,title=?,duration=? WHERE id=?',[BVER,t.title,t.dur,ex.id]);tid=ex.id}
+  if(ex){tid=ex.id;await db.run('UPDATE tests SET ver=?,title=?,duration=? WHERE id=?',[BVER,t.title,t.dur,tid])}
   else{await db.run('INSERT INTO tests(exam_id,slug,title,duration,sec_times,ver) VALUES(?,?,?,?,?,?)',[e.id,t.slug,t.title,t.dur,null,BVER]);tid=(await db.get('SELECT id FROM tests WHERE slug=?',[t.slug])).id}
-  for(const q of qs)await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg,explanation) VALUES(?,?,?,?,?,?,?,?,?)',[tid,q.section,q.type,q.text,JSON.stringify(q.options),JSON.stringify(q.answer),q.marks,q.neg,'']);
-  console.log('bihar added',t.slug)}}
+  const how=await sync(db,tid,qs);
+  console.log('bihar '+(ex?how:'added'),t.slug)}}
