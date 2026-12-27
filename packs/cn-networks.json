@@ -1,1282 +1,1282 @@
 [
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "Which agency funded ARPANET, the network that later developed into the Internet?\n\nARPANET, जो बाद में इंटरनेट के रूप में विकसित हुआ, को किस एजेंसी ने वित्तपोषित किया?",
-"options": [
-"U.S. Department of Defense (ARPA) / अमेरिकी रक्षा विभाग (ARPA)",
-"IBM / आईबीएम",
-"NASA / नासा",
-"CERN / सर्न",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "ARPANET was funded by the Advanced Research Projects Agency of the US Department of Defense in 1969 and grew into today's Internet. NASA, IBM and CERN did not fund it.\n\nARPANET को 1969 में अमेरिकी रक्षा विभाग की एडवांस्ड रिसर्च प्रोजेक्ट्स एजेंसी (ARPA) ने वित्तपोषित किया और वही आगे चलकर इंटरनेट बना। नासा, आईबीएम या सर्न ने इसे वित्तपोषित नहीं किया।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "A network that covers a city or a large campus, larger than a LAN but smaller than a WAN, is called a:\n\nजो नेटवर्क किसी शहर या बड़े परिसर को कवर करता है, LAN से बड़ा पर WAN से छोटा है, उसे कहते हैं:",
-"options": [
-"LAN / लैन",
-"MAN / मैन",
-"WAN / वैन",
-"PAN / पैन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A Metropolitan Area Network covers a city or a large campus. It is bigger than a LAN and smaller than a WAN, which covers countries or continents.\n\nमेट्रोपॉलिटन एरिया नेटवर्क (MAN) किसी शहर या बड़े परिसर को कवर करता है। यह LAN से बड़ा और WAN से छोटा होता है, जो देशों या महाद्वीपों तक फैलता है।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "Which of the following is NOT a type of network classified by its geographical area?\n\nनिम्नलिखित में से कौन भौगोलिक क्षेत्र के आधार पर वर्गीकृत नेटवर्क का प्रकार नहीं है?",
-"options": [
-"MAN / मैन",
-"WAN / वैन",
-"HTML / एचटीएमएल",
-"LAN / लैन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "HTML is a markup language for web pages, not a network type. LAN, MAN and WAN are the three network types classified by geographical area.\n\nHTML वेब पेजों की मार्कअप भाषा है, नेटवर्क का प्रकार नहीं। LAN, MAN और WAN ही भौगोलिक क्षेत्र के आधार पर नेटवर्क के तीन प्रकार हैं।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "In a client-server network, the computer that requests a service from another computer is called the:\n\nक्लाइंट-सर्वर नेटवर्क में जो कंप्यूटर दूसरे कंप्यूटर से सेवा का अनुरोध करता है, उसे कहते हैं:",
-"options": [
-"Server / सर्वर",
-"Node / नोड",
-"Host / होस्ट",
-"Client / क्लाइंट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The computer that asks for a service is the client; the computer that provides it is the server. A host or node is any device on the network, whichever role it plays.\n\nजो कंप्यूटर सेवा माँगता है वह क्लाइंट है और जो सेवा देता है वह सर्वर। होस्ट या नोड नेटवर्क पर कोई भी उपकरण होता है, चाहे उसकी भूमिका कोई भी हो।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "A private network built with Internet technologies that is accessible only to the employees of an organisation is called an:\n\nइंटरनेट तकनीकों से बना ऐसा निजी नेटवर्क, जो केवल किसी संस्था के कर्मचारियों के लिए उपलब्ध हो, कहलाता है:",
-"options": [
-"Intranet / इंट्रानेट",
-"Ethernet / ईथरनेट",
-"Extranet / एक्स्ट्रानेट",
-"Internet / इंटरनेट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "An intranet is a private network inside an organisation, built with Internet technologies but open only to its own users. An extranet extends limited access to outsiders and the Internet is public.\n\nइंट्रानेट संस्था के भीतर का निजी नेटवर्क है, जो इंटरनेट तकनीकों से बना होता है पर केवल अपने लोगों के लिए खुला रहता है। एक्स्ट्रानेट बाहरी लोगों को सीमित पहुँच देता है और इंटरनेट सार्वजनिक है।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "A phone and a pair of wireless earphones connected by Bluetooth form a network that usually covers about 10 metres. Such a network is called a:\n\nब्लूटूथ से जुड़ा एक फोन और वायरलेस ईयरफोन ऐसा नेटवर्क बनाते हैं जो सामान्यतः लगभग 10 मीटर तक होता है। ऐसे नेटवर्क को कहते हैं:",
-"options": [
-"MAN / मैन",
-"PAN / पैन",
-"LAN / लैन",
-"WAN / वैन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A Personal Area Network covers a very small area, usually up to about 10 metres, and Bluetooth is its common example. LAN covers a building, MAN a city and WAN a country.\n\nपर्सनल एरिया नेटवर्क (PAN) बहुत छोटे क्षेत्र, सामान्यतः लगभग 10 मीटर तक, को कवर करता है और ब्लूटूथ इसका आम उदाहरण है। LAN भवन, MAN शहर और WAN देश तक फैलता है।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "Which statement is true of a peer-to-peer network?\n\nपीयर-टू-पीयर नेटवर्क के बारे में कौन-सा कथन सही है?",
-"options": [
-"One central server controls all the computers / एक केंद्रीय सर्वर सभी कंप्यूटरों को नियंत्रित करता है",
-"No computer can share its files / कोई भी कंप्यूटर अपनी फाइलें साझा नहीं कर सकता",
-"Each computer can act as both client and server / प्रत्येक कंप्यूटर क्लाइंट और सर्वर दोनों की भूमिका निभा सकता है",
-"All computers must run the same operating system / सभी कंप्यूटरों में एक ही ऑपरेटिंग सिस्टम होना चाहिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In a peer-to-peer network there is no dedicated server: every computer can share its files and also use files shared by others, so it acts as client and server both.\n\nपीयर-टू-पीयर नेटवर्क में कोई समर्पित सर्वर नहीं होता: हर कंप्यूटर अपनी फाइलें साझा भी कर सकता है और दूसरों की फाइलें इस्तेमाल भी, यानी वह क्लाइंट और सर्वर दोनों की भूमिका निभाता है।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "Which is the largest network in the world?\n\nविश्व का सबसे बड़ा नेटवर्क कौन-सा है?",
-"options": [
-"Extranet / एक्स्ट्रानेट",
-"Intranet / इंट्रानेट",
-"Ethernet / ईथरनेट",
-"Internet / इंटरनेट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The Internet is a network of networks spread across the whole world, so it is the largest. An intranet or extranet is limited to one organisation.\n\nइंटरनेट पूरी दुनिया में फैले नेटवर्कों का नेटवर्क है, इसलिए यह सबसे बड़ा है। इंट्रानेट या एक्स्ट्रानेट किसी एक संस्था तक सीमित रहते हैं।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "The full form of WAN is:\n\nWAN का पूर्ण रूप है:",
-"options": [
-"Wide Area Network / वाइड एरिया नेटवर्क",
-"Wireless Access Network / वायरलेस एक्सेस नेटवर्क",
-"Wide Access Node / वाइड एक्सेस नोड",
-"Web Area Network / वेब एरिया नेटवर्क",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "WAN stands for Wide Area Network, a network spread over a large geographical area such as a country or the whole world.\n\nWAN का पूर्ण रूप वाइड एरिया नेटवर्क है, यानी ऐसा नेटवर्क जो देश या पूरी दुनिया जैसे बड़े भौगोलिक क्षेत्र में फैला हो।"
-},
-{
-"section": "Networking Basics and Network Types",
-"type": "MCQ",
-"text": "Which network type is used to connect computers within a single room, building or office?\n\nएक ही कमरे, भवन या कार्यालय के कंप्यूटरों को जोड़ने के लिए किस प्रकार का नेटवर्क प्रयोग होता है?",
-"options": [
-"VPN / वीपीएन",
-"LAN / लैन",
-"WAN / वैन",
-"MAN / मैन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A LAN connects computers within one room, building or office, where the distance is small and the same organisation owns all the devices.\n\nLAN एक ही कमरे, भवन या कार्यालय के कंप्यूटरों को जोड़ता है, जहाँ दूरी कम होती है और सभी उपकरण एक ही संस्था के होते हैं।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "Which transmission medium carries data as pulses of light and is not affected by electromagnetic interference?\n\nकौन-सा संचरण माध्यम डेटा को प्रकाश की स्पंदों के रूप में ले जाता है और विद्युत चुम्बकीय व्यवधान से प्रभावित नहीं होता?",
-"options": [
-"Coaxial cable / कोएक्सियल केबल",
-"Twisted pair cable / ट्विस्टेड पेयर केबल",
-"Optical fibre / ऑप्टिकल फाइबर",
-"Infrared / इन्फ्रारेड",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Optical fibre sends data as light, so it is not affected by electromagnetic interference and carries the highest bandwidth over long distances.\n\nऑप्टिकल फाइबर डेटा को प्रकाश के रूप में भेजता है, इसलिए विद्युत चुम्बकीय व्यवधान का असर नहीं होता और लंबी दूरी पर सबसे अधिक बैंडविड्थ मिलती है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "The connector used at the end of a twisted pair Ethernet cable is:\n\nट्विस्टेड पेयर ईथरनेट केबल के सिरे पर लगने वाला कनेक्टर है:",
-"options": [
-"RJ-11 / आरजे-11",
-"USB-C / यूएसबी-सी",
-"BNC / बीएनसी",
-"RJ-45 / आरजे-45",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A twisted pair Ethernet cable ends in an RJ-45 connector with eight pins. RJ-11 is the smaller telephone connector and BNC is used with coaxial cable.\n\nट्विस्टेड पेयर ईथरनेट केबल के सिरे पर आठ पिन वाला RJ-45 कनेक्टर लगता है। RJ-11 टेलीफोन का छोटा कनेक्टर है और BNC कोएक्सियल केबल के साथ प्रयोग होता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "Which cable has a single central conductor surrounded by a braided metal shield, and is commonly used by cable television networks?\n\nकिस केबल में एक केंद्रीय चालक होता है जो धातु की जालीदार परत से घिरा रहता है, और जिसका उपयोग सामान्यतः केबल टेलीविजन नेटवर्क करते हैं?",
-"options": [
-"Coaxial cable / कोएक्सियल केबल",
-"Twisted pair cable / ट्विस्टेड पेयर केबल",
-"Ribbon cable / रिबन केबल",
-"Optical fibre / ऑप्टिकल फाइबर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Coaxial cable has one central copper conductor wrapped in insulation, a braided metal shield and an outer cover, which is why cable television networks use it.\n\nकोएक्सियल केबल में एक केंद्रीय ताँबे का चालक होता है जो इंसुलेशन, धातु की जालीदार परत और बाहरी आवरण से घिरा रहता है, इसलिए केबल टेलीविजन नेटवर्क इसे प्रयोग करते हैं।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "Which unguided transmission medium requires the sending and receiving dishes to be aligned in line of sight?\n\nकिस असंचालित (वायरलेस) माध्यम में भेजने और प्राप्त करने वाले दोनों डिश को सीधी दृष्टि में संरेखित करना पड़ता है?",
-"options": [
-"Coaxial cable / कोएक्सियल केबल",
-"Microwave / माइक्रोवेव",
-"Twisted pair cable / ट्विस्टेड पेयर केबल",
-"Optical fibre / ऑप्टिकल फाइबर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Microwave is a line-of-sight wireless medium: the transmitting and receiving dishes must face each other with no obstacle between them.\n\nमाइक्रोवेव एक लाइन-ऑफ-साइट वायरलेस माध्यम है: भेजने और प्राप्त करने वाले दोनों डिश आमने-सामने होने चाहिए और बीच में कोई रुकावट नहीं होनी चाहिए।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "A geostationary communication satellite orbits the earth at a height of about:\n\nभू-स्थैतिक संचार उपग्रह पृथ्वी की परिक्रमा लगभग कितनी ऊँचाई पर करता है?",
-"options": [
-"360 km / 360 किमी",
-"3,600 km / 3,600 किमी",
-"36,000 km / 36,000 किमी",
-"3,60,000 km / 3,60,000 किमी",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A geostationary satellite sits about 36,000 km above the earth and takes 24 hours to orbit, so it appears fixed above one point.\n\nभू-स्थैतिक उपग्रह पृथ्वी से लगभग 36,000 किमी ऊपर होता है और 24 घंटे में एक परिक्रमा पूरी करता है, इसलिए वह एक ही बिंदु के ऊपर स्थिर दिखता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "In which switching technique is a dedicated physical path set up between the sender and the receiver before any data is sent?\n\nकिस स्विचिंग तकनीक में डेटा भेजने से पहले प्रेषक और प्राप्तकर्ता के बीच एक समर्पित भौतिक मार्ग स्थापित किया जाता है?",
-"options": [
-"Frequency switching / फ्रीक्वेंसी स्विचिंग",
-"Packet switching / पैकेट स्विचिंग",
-"Message switching / मैसेज स्विचिंग",
-"Circuit switching / सर्किट स्विचिंग",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In circuit switching a dedicated path is reserved for the whole call before data flows, as in a traditional telephone call.\n\nसर्किट स्विचिंग में डेटा जाने से पहले पूरी बातचीत के लिए एक समर्पित मार्ग आरक्षित कर दिया जाता है, जैसे पारंपरिक टेलीफोन कॉल में होता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "Which switching technique divides a message into small units that are forwarded independently and may travel by different routes?\n\nकौन-सी स्विचिंग तकनीक संदेश को छोटी इकाइयों में बाँटती है जो स्वतंत्र रूप से आगे भेजी जाती हैं और अलग-अलग मार्गों से जा सकती हैं?",
-"options": [
-"Packet switching / पैकेट स्विचिंग",
-"Circuit switching / सर्किट स्विचिंग",
-"Space switching / स्पेस स्विचिंग",
-"Message switching / मैसेज स्विचिंग",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In packet switching the message is broken into packets that are forwarded one by one and may take different routes, then reassembled at the destination. This is how the Internet works.\n\nपैकेट स्विचिंग में संदेश टुकड़ों (पैकेटों) में बाँट दिया जाता है, हर पैकेट अलग-अलग मार्ग से जा सकता है और गंतव्य पर फिर जोड़ दिया जाता है। इंटरनेट इसी तरह काम करता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "In message switching, each intermediate node:\n\nमैसेज स्विचिंग में प्रत्येक मध्यवर्ती नोड:",
-"options": [
-"sets up a dedicated path for the whole session / पूरे सत्र के लिए समर्पित मार्ग बनाता है",
-"stores the whole message and then forwards it / पूरा संदेश संग्रहित करके फिर आगे भेजता है",
-"forwards each bit immediately without waiting / बिना रुके प्रत्येक बिट तुरंत आगे भेज देता है",
-"converts the message into light pulses / संदेश को प्रकाश स्पंदों में बदल देता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Message switching works on a store-and-forward basis: each node receives the complete message, stores it and then sends it on to the next node.\n\nमैसेज स्विचिंग स्टोर-एंड-फॉरवर्ड तरीके से चलती है: हर नोड पूरा संदेश प्राप्त करता है, उसे संग्रहित करता है और फिर अगले नोड को भेज देता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "1 Mbps is equal to:\n\n1 Mbps बराबर है:",
-"options": [
-"1000 bits per second / 1000 बिट प्रति सेकंड",
-"1024 bits per second / 1024 बिट प्रति सेकंड",
-"10^6 bits per second / 10^6 बिट प्रति सेकंड",
-"10^9 bits per second / 10^9 बिट प्रति सेकंड",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The prefix mega means one million, so 1 Mbps is 10^6 bits per second. 10^9 bits per second is 1 Gbps.\n\nमेगा का अर्थ दस लाख होता है, इसलिए 1 Mbps = 10^6 बिट प्रति सेकंड। 10^9 बिट प्रति सेकंड 1 Gbps होता है।"
-},
-{
-"section": "Transmission Media and Switching",
-"type": "MCQ",
-"text": "Baud rate is a measure of:\n\nबॉड रेट किसका माप है?",
-"options": [
-"the number of packets lost per second / प्रति सेकंड खोए पैकेटों की संख्या",
-"the number of bits stored per second / प्रति सेकंड संग्रहित बिटों की संख्या",
-"the number of users connected at a time / एक समय में जुड़े उपयोगकर्ताओं की संख्या",
-"the number of signal changes per second / प्रति सेकंड सिग्नल परिवर्तनों की संख्या",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Baud rate counts how many times the signal changes per second, not how many bits are carried; one signal change may carry several bits.\n\nबॉड रेट बताता है कि सिग्नल एक सेकंड में कितनी बार बदलता है, यह नहीं कि कितने बिट जा रहे हैं; एक सिग्नल परिवर्तन में कई बिट जा सकते हैं।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which device connects two different networks and chooses the best path for each packet?\n\nकौन-सा उपकरण दो अलग-अलग नेटवर्क को जोड़ता है और प्रत्येक पैकेट के लिए सर्वोत्तम मार्ग चुनता है?",
-"options": [
-"Router / राउटर",
-"Hub / हब",
-"Repeater / रिपीटर",
-"Switch / स्विच",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A router works at the network layer, keeps a routing table and forwards each packet along the best path towards its destination network.\n\nराउटर नेटवर्क लेयर पर काम करता है, राउटिंग टेबल रखता है और हर पैकेट को उसके गंतव्य नेटवर्क की ओर सर्वोत्तम मार्ग से आगे भेजता है।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "A hub forwards every incoming frame to all of its ports. As a result:\n\nहब प्रत्येक आने वाले फ्रेम को अपने सभी पोर्ट पर भेज देता है। इसका परिणाम यह होता है:",
-"options": [
-"frames are sent only to the destination port / फ्रेम केवल गंतव्य पोर्ट पर भेजे जाते हैं",
-"all ports share one collision domain / सभी पोर्ट एक ही कोलिज़न डोमेन साझा करते हैं",
-"each port gets its own collision domain / प्रत्येक पोर्ट का अपना कोलिज़न डोमेन होता है",
-"the hub works at the network layer / हब नेटवर्क लेयर पर काम करता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A hub only repeats signals out of every port, so all ports sit in one collision domain and every device sees every frame.\n\nहब केवल हर पोर्ट पर सिग्नल दोहराता है, इसलिए सभी पोर्ट एक ही कोलिज़न डोमेन में रहते हैं और हर उपकरण हर फ्रेम देखता है।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which device creates a separate collision domain on each port and forwards a frame only to the port where the destination MAC address is connected?\n\nकौन-सा उपकरण प्रत्येक पोर्ट पर अलग कोलिज़न डोमेन बनाता है और फ्रेम केवल उसी पोर्ट पर भेजता है जहाँ गंतव्य MAC पता जुड़ा है?",
-"options": [
-"Modem / मॉडेम",
-"Repeater / रिपीटर",
-"Switch / स्विच",
-"Hub / हब",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A switch learns which MAC address is on which port and forwards a frame only to that port, and each port is its own collision domain.\n\nस्विच सीख लेता है कि कौन-सा MAC पता किस पोर्ट पर है और फ्रेम केवल उसी पोर्ट पर भेजता है; इसके प्रत्येक पोर्ट का अपना कोलिज़न डोमेन होता है।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which device regenerates a weakened signal so that a cable can cover a longer distance?\n\nकौन-सा उपकरण कमजोर पड़ चुके सिग्नल को फिर से बनाता है ताकि केबल अधिक दूरी तक काम कर सके?",
-"options": [
-"Router / राउटर",
-"Bridge / ब्रिज",
-"Gateway / गेटवे",
-"Repeater / रिपीटर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A repeater regenerates the weakened digital signal before passing it on, which lets a cable run further. It does not read addresses.\n\nरिपीटर कमजोर पड़ चुके डिजिटल सिग्नल को फिर से बनाकर आगे भेजता है, जिससे केबल अधिक दूरी तक जा सकती है। यह पते नहीं पढ़ता।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which device is used to connect two networks that follow completely different protocols?\n\nऐसे दो नेटवर्क को जोड़ने के लिए कौन-सा उपकरण प्रयोग होता है जो पूरी तरह अलग-अलग प्रोटोकॉल का पालन करते हैं?",
-"options": [
-"Gateway / गेटवे",
-"Hub / हब",
-"Switch / स्विच",
-"Repeater / रिपीटर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A gateway connects networks that use different protocols and converts between them, for example between two completely different network architectures.\n\nगेटवे ऐसे नेटवर्क जोड़ता है जो अलग-अलग प्रोटोकॉल प्रयोग करते हैं और उनके बीच अनुवाद करता है, जैसे दो पूरी तरह अलग नेटवर्क संरचनाओं के बीच।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "A modem performs:\n\nमॉडेम क्या करता है?",
-"options": [
-"storage of web pages for a website / वेबसाइट के वेब पेजों का संग्रहण",
-"modulation and demodulation between digital and analog signals / डिजिटल और एनालॉग सिग्नल के बीच मॉड्यूलेशन और डिमॉड्यूलेशन",
-"routing of packets between networks / नेटवर्क के बीच पैकेटों का राउटिंग",
-"filtering of frames by MAC address / MAC पते के आधार पर फ्रेमों की छँटाई",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A modem modulates digital data into an analog signal for the line and demodulates the incoming analog signal back into digital data.\n\nमॉडेम डिजिटल डेटा को लाइन के लिए एनालॉग सिग्नल में बदलता है (मॉड्यूलेशन) और आते हुए एनालॉग सिग्नल को फिर डिजिटल डेटा में बदलता है (डिमॉड्यूलेशन)।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "In a star topology, if the central switch or hub fails:\n\nस्टार टोपोलॉजी में यदि केंद्रीय स्विच या हब खराब हो जाए तो:",
-"options": [
-"the network keeps working but slowly / नेटवर्क धीमा होकर चलता रहता है",
-"only that one connection is lost / केवल वही एक कनेक्शन टूटता है",
-"the whole network stops working / पूरा नेटवर्क काम करना बंद कर देता है",
-"each computer switches to bus mode / प्रत्येक कंप्यूटर बस मोड में चला जाता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In a star topology every computer connects to one central device, so if that central switch or hub fails, no computer can reach any other.\n\nस्टार टोपोलॉजी में हर कंप्यूटर एक केंद्रीय उपकरण से जुड़ता है, इसलिए यदि वह केंद्रीय स्विच या हब खराब हो जाए तो कोई भी कंप्यूटर दूसरे तक नहीं पहुँच सकता।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which topology uses a single backbone cable with a terminator at each end, and all computers tap into that cable?\n\nकिस टोपोलॉजी में एक ही बैकबोन केबल होती है जिसके दोनों सिरों पर टर्मिनेटर लगते हैं और सभी कंप्यूटर उसी केबल से जुड़ते हैं?",
-"options": [
-"Mesh / मेश",
-"Ring / रिंग",
-"Star / स्टार",
-"Bus / बस",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In a bus topology all computers tap into one backbone cable, which needs a terminator at each end to absorb the signal and stop reflections.\n\nबस टोपोलॉजी में सभी कंप्यूटर एक ही बैकबोन केबल से जुड़ते हैं, जिसके दोनों सिरों पर टर्मिनेटर लगाना पड़ता है ताकि सिग्नल अवशोषित हो और परावर्तन न हो।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "In a full mesh topology with n nodes, the number of links required is:\n\nn नोड वाली पूर्ण मेश टोपोलॉजी में आवश्यक लिंकों की संख्या होती है:",
-"options": [
-"n(n - 1)/2 / n(n - 1)/2",
-"n^2 / n^2",
-"n - 1 / n - 1",
-"2n / 2n",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Every node in a mesh connects directly to every other node, so with n nodes each node has n-1 links and the total is n(n-1)/2.\n\nमेश में हर नोड सीधे हर दूसरे नोड से जुड़ता है, इसलिए n नोड में हर नोड के n-1 लिंक होते हैं और कुल लिंक n(n-1)/2 होते हैं।"
-},
-{
-"section": "Network Devices and Topologies",
-"type": "MCQ",
-"text": "Which topology needs the greatest amount of cabling?\n\nकिस टोपोलॉजी में सबसे अधिक केबलिंग की आवश्यकता होती है?",
-"options": [
-"Ring / रिंग",
-"Mesh / मेश",
-"Star / स्टार",
-"Bus / बस",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Mesh gives every node a direct link to every other node, which is the most reliable but needs the most cable and ports.\n\nमेश में हर नोड का हर दूसरे नोड से सीधा लिंक होता है, जो सबसे भरोसेमंद है पर सबसे अधिक केबल और पोर्ट माँगता है।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "The OSI reference model for networks was developed by:\n\nनेटवर्क के लिए OSI संदर्भ मॉडल किसने विकसित किया?",
-"options": [
-"IEEE / आईईईई",
-"IETF / आईईटीएफ",
-"ISO / आईएसओ",
-"ANSI / एएनएसआई",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The OSI reference model was published by the International Organization for Standardization (ISO) in 1984 as a seven-layer framework.\n\nOSI संदर्भ मॉडल को अंतरराष्ट्रीय मानक संगठन (ISO) ने 1984 में सात-लेयर ढाँचे के रूप में प्रकाशित किया।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "Which OSI layer establishes, manages and terminates sessions between two applications?\n\nकौन-सी OSI लेयर दो अनुप्रयोगों के बीच सत्र (सेशन) स्थापित करती है, उनका प्रबंधन करती है और उन्हें समाप्त करती है?",
-"options": [
-"Network layer / नेटवर्क लेयर",
-"Transport layer / ट्रांसपोर्ट लेयर",
-"Presentation layer / प्रेजेंटेशन लेयर",
-"Session layer / सेशन लेयर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The session layer sets up, coordinates and ends the dialogue between two applications, including checkpoints for long transfers.\n\nसेशन लेयर दो अनुप्रयोगों के बीच संवाद स्थापित करती है, उसका समन्वय करती है और उसे समाप्त करती है, जिसमें लंबे स्थानांतरण के लिए चेकपॉइंट भी शामिल हैं।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "Which OSI layer provides end-to-end reliable delivery with error recovery and flow control?\n\nकौन-सी OSI लेयर त्रुटि सुधार और प्रवाह नियंत्रण के साथ सिरे-से-सिरे विश्वसनीय डिलीवरी प्रदान करती है?",
-"options": [
-"Transport layer / ट्रांसपोर्ट लेयर",
-"Data link layer / डेटा लिंक लेयर",
-"Application layer / एप्लिकेशन लेयर",
-"Network layer / नेटवर्क लेयर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The transport layer provides end-to-end delivery between processes, with segmentation, acknowledgements, retransmission and flow control.\n\nट्रांसपोर्ट लेयर प्रक्रियाओं के बीच सिरे-से-सिरे डिलीवरी देती है, जिसमें विभाजन, स्वीकृति, पुनःप्रेषण और प्रवाह नियंत्रण शामिल हैं।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "Translation of data formats, encryption and compression are functions of which OSI layer?\n\nडेटा प्रारूपों का अनुवाद, एन्क्रिप्शन और कम्प्रेशन किस OSI लेयर के कार्य हैं?",
-"options": [
-"Session layer / सेशन लेयर",
-"Presentation layer / प्रेजेंटेशन लेयर",
-"Data link layer / डेटा लिंक लेयर",
-"Transport layer / ट्रांसपोर्ट लेयर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The presentation layer handles how data is represented: character translation, encryption and decryption, and compression.\n\nप्रेजेंटेशन लेयर डेटा के प्रारूप को संभालती है: कैरेक्टर अनुवाद, एन्क्रिप्शन और डिक्रिप्शन, तथा कम्प्रेशन।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "The protocol data unit (PDU) of the data link layer is called a:\n\nडेटा लिंक लेयर की प्रोटोकॉल डेटा यूनिट (PDU) कहलाती है:",
-"options": [
-"Datagram / डेटाग्राम",
-"Segment / सेगमेंट",
-"Frame / फ्रेम",
-"Packet / पैकेट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Each layer names its data unit. At the data link layer the unit is a frame, carrying source and destination MAC addresses.\n\nहर लेयर के डेटा यूनिट का अपना नाम है। डेटा लिंक लेयर पर यह फ्रेम होती है, जिसमें स्रोत और गंतव्य MAC पते होते हैं।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "In TCP/IP, the PDU of the transport layer is called a:\n\nTCP/IP में ट्रांसपोर्ट लेयर की PDU कहलाती है:",
-"options": [
-"Packet / पैकेट",
-"Frame / फ्रेम",
-"Bit / बिट",
-"Segment / सेगमेंट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "At the transport layer TCP calls its unit a segment (UDP calls it a datagram). A packet belongs to the network layer and a frame to the data link layer.\n\nट्रांसपोर्ट लेयर पर TCP अपनी इकाई को सेगमेंट कहता है (UDP उसे डेटाग्राम कहता है)। पैकेट नेटवर्क लेयर का और फ्रेम डेटा लिंक लेयर का होता है।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "How many layers are there in the TCP/IP reference model?\n\nTCP/IP संदर्भ मॉडल में कितनी लेयर होती हैं?",
-"options": [
-"3 / 3",
-"4 / 4",
-"5 / 5",
-"7 / 7",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The TCP/IP model has four layers: network access (link), Internet, transport and application.\n\nTCP/IP मॉडल में चार लेयर होती हैं: नेटवर्क एक्सेस (लिंक), इंटरनेट, ट्रांसपोर्ट और एप्लिकेशन।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "Electronic mail, file transfer and remote login are services provided at which OSI layer?\n\nइलेक्ट्रॉनिक मेल, फाइल ट्रांसफर और रिमोट लॉगिन किस OSI लेयर पर उपलब्ध सेवाएँ हैं?",
-"options": [
-"Application layer / एप्लिकेशन लेयर",
-"Data link layer / डेटा लिंक लेयर",
-"Transport layer / ट्रांसपोर्ट लेयर",
-"Network layer / नेटवर्क लेयर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Services that users see, such as email, file transfer and remote login, are provided by application-layer protocols like SMTP, FTP and Telnet.\n\nउपयोगकर्ता को दिखने वाली सेवाएँ, जैसे ईमेल, फाइल ट्रांसफर और रिमोट लॉगिन, एप्लिकेशन लेयर के प्रोटोकॉल देते हैं, जैसे SMTP, FTP और टेलनेट।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "Which OSI layer transmits raw bit streams over the physical medium?\n\nकौन-सी OSI लेयर भौतिक माध्यम पर कच्चे बिट स्ट्रीम को प्रसारित करती है?",
-"options": [
-"Network layer / नेटवर्क लेयर",
-"Transport layer / ट्रांसपोर्ट लेयर",
-"Physical layer / फिजिकल लेयर",
-"Data link layer / डेटा लिंक लेयर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The physical layer deals with the actual medium and sends raw bits as electrical, light or radio signals.\n\nफिजिकल लेयर वास्तविक माध्यम से जुड़ी होती है और कच्चे बिटों को विद्युत, प्रकाश या रेडियो सिग्नल के रूप में भेजती है।"
-},
-{
-"section": "OSI and TCP/IP Models",
-"type": "MCQ",
-"text": "The network access (link) layer of the TCP/IP model corresponds to which two OSI layers?\n\nTCP/IP मॉडल की नेटवर्क एक्सेस (लिंक) लेयर OSI की किन दो लेयरों के बराबर है?",
-"options": [
-"Session and presentation / सेशन और प्रेजेंटेशन",
-"Network and transport / नेटवर्क और ट्रांसपोर्ट",
-"Transport and application / ट्रांसपोर्ट और एप्लिकेशन",
-"Physical and data link / फिजिकल और डेटा लिंक",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The TCP/IP network access layer combines the OSI physical and data link layers into one, covering the medium and local delivery.\n\nTCP/IP की नेटवर्क एक्सेस लेयर OSI की फिजिकल और डेटा लिंक लेयर को एक में जोड़ती है, जिसमें माध्यम और स्थानीय डिलीवरी दोनों आते हैं।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "The IPv4 address 192.168.10.5 belongs to which class?\n\nIPv4 पता 192.168.10.5 किस वर्ग (क्लास) का है?",
-"options": [
-"Class C / क्लास C",
-"Class D / क्लास D",
-"Class A / क्लास A",
-"Class B / क्लास B",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In classful IPv4 addressing the first octet 192 to 223 is Class C, so 192.168.10.5 is Class C. Class A starts at 1, Class B at 128 and Class D at 224.\n\nक्लासफुल IPv4 एड्रेसिंग में पहला ऑक्टेट 192 से 223 हो तो वह क्लास C है, इसलिए 192.168.10.5 क्लास C है। क्लास A 1 से, क्लास B 128 से और क्लास D 224 से शुरू होती है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "The length of an IPv6 address is:\n\nIPv6 पते की लंबाई होती है:",
-"options": [
-"32 bits / 32 बिट",
-"64 bits / 64 बिट",
-"128 bits / 128 बिट",
-"256 bits / 256 बिट",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "An IPv4 address is 32 bits long. IPv6 was created with 128 bits so that addresses would not run out.\n\nIPv4 पता 32 बिट का होता है। IPv6 को 128 बिट का बनाया गया ताकि पते समाप्त न हों।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "The default subnet mask of a Class B IPv4 address is:\n\nक्लास B IPv4 पते का डिफ़ॉल्ट सबनेट मास्क है:",
-"options": [
-"255.255.255.0 / 255.255.255.0",
-"255.255.0.0 / 255.255.0.0",
-"255.255.255.255 / 255.255.255.255",
-"255.0.0.0 / 255.0.0.0",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Class B uses the first 16 bits for the network, so its default mask is 255.255.0.0, giving 65,534 hosts per network.\n\nक्लास B पहले 16 बिट नेटवर्क के लिए रखती है, इसलिए उसका डिफ़ॉल्ट मास्क 255.255.0.0 है, जिससे प्रति नेटवर्क 65,534 होस्ट मिलते हैं।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "Which of the following is a private IPv4 address?\n\nनिम्नलिखित में से कौन निजी (प्राइवेट) IPv4 पता है?",
-"options": [
-"8.8.8.8 / 8.8.8.8",
-"172.32.0.5 / 172.32.0.5",
-"11.0.0.1 / 11.0.0.1",
-"192.168.1.10 / 192.168.1.10",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, so 192.168.1.10 is private. 8.8.8.8, 11.0.0.1 and 172.32.0.5 are public addresses.\n\nनिजी IPv4 श्रेणियाँ 10.0.0.0/8, 172.16.0.0/12 और 192.168.0.0/16 हैं, इसलिए 192.168.1.10 निजी है। 8.8.8.8, 11.0.0.1 और 172.32.0.5 सार्वजनिक पते हैं।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "The loopback address in IPv4 is:\n\nIPv4 में लूपबैक पता है:",
-"options": [
-"127.0.0.1 / 127.0.0.1",
-"169.254.0.1 / 169.254.0.1",
-"255.255.255.255 / 255.255.255.255",
-"0.0.0.0 / 0.0.0.0",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The loopback address 127.0.0.1 always points to the machine itself and is used to test the local TCP/IP stack without touching the network.\n\nलूपबैक पता 127.0.0.1 सदैव उसी मशीन की ओर इंगित करता है और नेटवर्क पर जाए बिना स्थानीय TCP/IP स्टैक जाँचने के लिए प्रयोग होता है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "A subnet mask of 255.255.255.192 provides how many usable host addresses per subnet?\n\nसबनेट मास्क 255.255.255.192 प्रत्येक सबनेट में कितने उपयोगी होस्ट पते देता है?",
-"options": [
-"30 / 30",
-"62 / 62",
-"64 / 64",
-"126 / 126",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The mask 255.255.255.192 is /26: 2 host bits remain, so each subnet has 2^6 = 64 addresses, of which 2 are reserved for network and broadcast, leaving 62 for hosts.\n\nमास्क 255.255.255.192 यानी /26 में होस्ट के लिए 6 बिट बचते हैं, इसलिए हर सबनेट में 2^6 = 64 पते होते हैं, जिनमें से 2 नेटवर्क और ब्रॉडकास्ट के लिए रहते हैं, यानी 62 होस्ट के लिए।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "Which protocol is used to find the MAC address that belongs to a known IP address on a local network?\n\nस्थानीय नेटवर्क पर किसी ज्ञात IP पते का MAC पता जानने के लिए कौन-सा प्रोटोकॉल प्रयोग होता है?",
-"options": [
-"DNS / डीएनएस",
-"DHCP / डीएचसीपी",
-"ARP / एआरपी",
-"ICMP / आईसीएमपी",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "ARP broadcasts a request asking which device owns a given IP address, and the owner replies with its MAC address so the frame can be addressed locally.\n\nARP यह पूछते हुए प्रसारित करता है कि दिया गया IP पता किस उपकरण का है, और वह उपकरण अपना MAC पता बताकर जवाब देता है ताकि फ्रेम स्थानीय रूप से भेजी जा सके।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "Which DNS record type maps a domain name to an IPv4 address?\n\nकौन-सा DNS रिकॉर्ड प्रकार किसी डोमेन नाम को IPv4 पते से जोड़ता है?",
-"options": [
-"MX record / एमएक्स रिकॉर्ड",
-"TXT record / टीएक्सटी रिकॉर्ड",
-"CNAME record / सीनेम रिकॉर्ड",
-"A record / ए रिकॉर्ड",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "An A (address) record holds the IPv4 address of a domain name. MX is for mail servers and CNAME is an alias for another name.\n\nA (एड्रेस) रिकॉर्ड में किसी डोमेन नाम का IPv4 पता रहता है। MX मेल सर्वर के लिए और CNAME किसी दूसरे नाम का उपनाम होता है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "The default gateway configured on a host is used to:\n\nकिसी होस्ट पर कॉन्फ़िगर किया गया डिफ़ॉल्ट गेटवे किस काम आता है?",
-"options": [
-"send packets that are meant for another network / दूसरे नेटवर्क के लिए भेजे जाने वाले पैकेट भेजने के लिए",
-"translate domain names into IP addresses / डोमेन नामों को IP पतों में बदलने के लिए",
-"assign an IP address to the host / होस्ट को IP पता देने के लिए",
-"store the MAC address of the host / होस्ट का MAC पता संग्रहित करने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A host sends a packet to its default gateway when the destination IP lies outside its own subnet, because only a router can reach other networks.\n\nजब गंतव्य IP अपने ही सबनेट से बाहर होता है तब होस्ट पैकेट अपने डिफ़ॉल्ट गेटवे को भेजता है, क्योंकि दूसरे नेटवर्क तक केवल राउटर पहुँच सकता है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "In classful IPv4 addressing, the first octet of a Class A address ranges from:\n\nक्लासफुल IPv4 एड्रेसिंग में क्लास A पते का पहला ऑक्टेट किस सीमा में होता है?",
-"options": [
-"1 to 126 / 1 से 126",
-"128 to 191 / 128 से 191",
-"192 to 223 / 192 से 223",
-"224 to 239 / 224 से 239",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In classful addressing, Class A covers first octets 1 to 126; 0 and 127 are reserved. 128 to 191 is Class B and 192 to 223 is Class C.\n\nक्लासफुल एड्रेसिंग में क्लास A का पहला ऑक्टेट 1 से 126 तक होता है; 0 और 127 आरक्षित हैं। 128 से 191 क्लास B और 192 से 223 क्लास C है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "Which routing metric simply counts the number of routers a packet must pass through to reach its destination?\n\nकौन-सा राउटिंग मीट्रिक केवल उन राउटरों की संख्या गिनता है जिनसे होकर पैकेट को गंतव्य तक पहुँचना है?",
-"options": [
-"Load / लोड",
-"Hop count / हॉप काउंट",
-"Bandwidth / बैंडविड्थ",
-"Delay / विलंब",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Hop count is the number of routers between source and destination, and it is the metric RIP uses to choose the shortest path.\n\nहॉप काउंट स्रोत और गंतव्य के बीच आने वाले राउटरों की संख्या है, और RIP सबसे छोटा मार्ग चुनने के लिए इसी मीट्रिक का उपयोग करता है।"
-},
-{
-"section": "IP Addressing and Routing",
-"type": "MCQ",
-"text": "A routing table on a router stores:\n\nराउटर की राउटिंग टेबल में क्या संग्रहित रहता है?",
-"options": [
-"the passwords of the connected users / जुड़े हुए उपयोगकर्ताओं के पासवर्ड",
-"the MAC address of every host in the network / नेटवर्क के प्रत्येक होस्ट का MAC पता",
-"destination networks and the next hop for each / गंतव्य नेटवर्क और प्रत्येक के लिए अगला हॉप",
-"the list of web pages cached by the router / राउटर द्वारा कैश की गई वेब पेजों की सूची",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A routing table maps each destination network to the next hop and outgoing interface, which is what the router needs to forward a packet.\n\nराउटिंग टेबल हर गंतव्य नेटवर्क के सामने अगला हॉप और बाहर जाने वाला इंटरफ़ेस लिखती है, यही जानकारी राउटर को पैकेट आगे भेजने के लिए चाहिए।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "Which error-detecting technique treats the data as a polynomial and divides it by a generator polynomial?\n\nकौन-सी त्रुटि-पहचान तकनीक डेटा को बहुपद (पॉलिनोमियल) मानकर उसे जनरेटर बहुपद से विभाजित करती है?",
-"options": [
-"Echo check / इको चेक",
-"Parity check / पैरिटी चेक",
-"Checksum / चेकसम",
-"Cyclic redundancy check (CRC) / साइक्लिक रिडंडेंसी चेक (CRC)",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "CRC appends the remainder of a polynomial division of the data by a fixed generator polynomial, and the receiver repeats the division to spot errors.\n\nCRC डेटा को एक निश्चित जनरेटर बहुपद से विभाजित करके शेषफल जोड़ता है, और प्राप्तकर्ता वही विभाजन दोहराकर त्रुटि पकड़ लेता है।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "A single parity bit added to a block of data can:\n\nडेटा के एक ब्लॉक में जोड़ा गया एकल पैरिटी बिट क्या कर सकता है?",
-"options": [
-"detect and correct any number of errors / कितनी भी संख्या में त्रुटियाँ पहचान और सुधार सकता है",
-"detect a single-bit error but not correct it / एकल-बिट त्रुटि पहचान सकता है, पर उसे सुधार नहीं सकता",
-"compress the data before sending / भेजने से पहले डेटा को संपीड़ित कर सकता है",
-"correct a single-bit error / एकल-बिट त्रुटि सुधार सकता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "One parity bit makes the number of 1s even or odd. It can flag a single-bit error but cannot say which bit is wrong, so it cannot correct it.\n\nएक पैरिटी बिट 1 की संख्या को सम या विषम बनाता है। यह एकल-बिट त्रुटि बता सकता है पर यह नहीं बता सकता कि कौन-सा बिट गलत है, इसलिए सुधार नहीं कर सकता।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "In the stop-and-wait ARQ protocol, the sender:\n\nस्टॉप-एंड-वेट ARQ प्रोटोकॉल में प्रेषक:",
-"options": [
-"retransmits every frame three times / प्रत्येक फ्रेम तीन बार दोबारा भेजता है",
-"never waits for an acknowledgement / कभी स्वीकृति की प्रतीक्षा नहीं करता",
-"sends one frame and waits for its acknowledgement before sending the next / एक फ्रेम भेजकर उसकी स्वीकृति की प्रतीक्षा करता है, फिर अगला भेजता है",
-"sends all frames at once and waits at the end / सभी फ्रेम एक साथ भेजकर अंत में प्रतीक्षा करता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In stop-and-wait ARQ the sender transmits one frame, starts a timer and waits for its acknowledgement before sending the next, which is simple but slow.\n\nस्टॉप-एंड-वेट ARQ में प्रेषक एक फ्रेम भेजकर टाइमर चालू करता है और उसकी स्वीकृति आने तक रुकता है, फिर अगला भेजता है; यह सरल है पर धीमा।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "Which access method does wired Ethernet use to handle collisions?\n\nवायर्ड ईथरनेट टकरावों को संभालने के लिए कौन-सी एक्सेस विधि प्रयोग करता है?",
-"options": [
-"Token passing / टोकन पासिंग",
-"Polling / पोलिंग",
-"CSMA/CA / सीएसएमए/सीए",
-"CSMA/CD / सीएसएमए/सीडी",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Wired Ethernet uses Carrier Sense Multiple Access with Collision Detection: stations listen before sending and stop as soon as a collision is detected.\n\nवायर्ड ईथरनेट कैरियर सेंस मल्टीपल एक्सेस विद कोलिज़न डिटेक्शन (CSMA/CD) प्रयोग करता है: स्टेशन भेजने से पहले सुनते हैं और टकराव पकड़ते ही रुक जाते हैं।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "A sliding window protocol:\n\nस्लाइडिंग विंडो प्रोटोकॉल:",
-"options": [
-"allows several frames to be in transit before an acknowledgement arrives / स्वीकृति आने से पहले कई फ्रेमों को मार्ग में रहने देता है",
-"allows only one frame at a time / एक समय में केवल एक फ्रेम की अनुमति देता है",
-"removes the need for sequence numbers / अनुक्रम संख्याओं की आवश्यकता समाप्त कर देता है",
-"works only on wireless links / केवल वायरलेस लिंक पर काम करता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A sliding window lets the sender have several unacknowledged frames in transit, which keeps the link busy and raises throughput.\n\nस्लाइडिंग विंडो प्रेषक को कई ऐसे फ्रेम मार्ग में रखने देती है जिनकी स्वीकृति अभी नहीं आई, जिससे लिंक व्यस्त रहता है और थ्रूपुट बढ़ता है।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "The Hamming code is used to:\n\nहैमिंग कोड का उपयोग किया जाता है:",
-"options": [
-"encrypt data during transmission / संचरण के दौरान डेटा एन्क्रिप्ट करने के लिए",
-"detect and correct single-bit errors / एकल-बिट त्रुटियों को पहचानने और सुधारने के लिए",
-"compress data before transmission / संचरण से पहले डेटा संपीड़ित करने के लिए",
-"assign IP addresses to hosts / होस्टों को IP पते देने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Hamming code adds several parity bits at defined positions so the receiver can locate and flip a single wrong bit, not just detect it.\n\nहैमिंग कोड निर्धारित स्थानों पर कई पैरिटी बिट जोड़ता है, जिससे प्राप्तकर्ता एक गलत बिट को पहचानकर बदल भी सकता है, केवल पहचान ही नहीं।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "Which framing technique inserts an extra byte when the flag pattern happens to appear inside the data?\n\nकौन-सी फ्रेमिंग तकनीक तब एक अतिरिक्त बाइट डालती है जब फ्लैग पैटर्न संयोग से डेटा के भीतर आ जाए?",
-"options": [
-"Bit stuffing / बिट स्टफिंग",
-"Character counting / कैरेक्टर काउंटिंग",
-"Byte stuffing / बाइट स्टफिंग",
-"Fragmentation / फ्रैगमेंटेशन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Byte stuffing adds an escape byte before any byte in the data that happens to equal the flag byte, so the receiver never mistakes data for a frame boundary.\n\nबाइट स्टफिंग डेटा में जो बाइट फ्लैग बाइट के बराबर हो उससे पहले एक एस्केप बाइट डाल देती है, जिससे प्राप्तकर्ता डेटा को फ्रेम की सीमा नहीं समझता।"
-},
-{
-"section": "Data Link Layer and Error Control",
-"type": "MCQ",
-"text": "The maximum length of a single twisted pair segment in a 10BaseT Ethernet network is about:\n\n10BaseT ईथरनेट नेटवर्क में एक ट्विस्टेड पेयर सेगमेंट की अधिकतम लंबाई लगभग कितनी होती है?",
-"options": [
-"10 metres / 10 मीटर",
-"1 kilometre / 1 किलोमीटर",
-"500 metres / 500 मीटर",
-"100 metres / 100 मीटर",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "10BaseT runs at 10 Mbps over twisted pair cable and allows a segment of about 100 metres, which is why structured cabling limits runs to 100 m.\n\n10BaseT ट्विस्टेड पेयर केबल पर 10 Mbps देता है और एक सेगमेंट लगभग 100 मीटर तक चलता है, इसलिए संरचित केबलिंग में लंबाई 100 मीटर तक सीमित रखी जाती है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "The default port number used by HTTP is:\n\nHTTP द्वारा प्रयोग किया जाने वाला डिफ़ॉल्ट पोर्ट नंबर है:",
-"options": [
-"21 / 21",
-"25 / 25",
-"80 / 80",
-"110 / 110",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "HTTP uses port 80 by default. Port 21 is FTP, 25 is SMTP and 110 is POP3.\n\nHTTP डिफ़ॉल्ट रूप से पोर्ट 80 प्रयोग करता है। पोर्ट 21 FTP, 25 SMTP और 110 POP3 है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "HTTPS, the secure version of HTTP, uses which default port?\n\nHTTP का सुरक्षित रूप HTTPS कौन-सा डिफ़ॉल्ट पोर्ट प्रयोग करता है?",
-"options": [
-"22 / 22",
-"80 / 80",
-"443 / 443",
-"8080 / 8080",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "HTTPS runs HTTP over TLS, and port 443 is its default. Port 80 is plain HTTP and 22 is SSH.\n\nHTTPS, HTTP को TLS के ऊपर चलाता है और उसका डिफ़ॉल्ट पोर्ट 443 है। पोर्ट 80 सादा HTTP और 22 SSH है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "Which protocol is used to send an email from a mail client to the mail server?\n\nमेल क्लाइंट से मेल सर्वर तक ईमेल भेजने के लिए कौन-सा प्रोटोकॉल प्रयोग होता है?",
-"options": [
-"SMTP / एसएमटीपी",
-"SNMP / एसएनएमपी",
-"IMAP / आईमैप",
-"POP3 / पीओपी3",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "SMTP (Simple Mail Transfer Protocol) carries outgoing mail from the client to its mail server and between servers.\n\nSMTP (सिंपल मेल ट्रांसफर प्रोटोकॉल) क्लाइंट से मेल सर्वर तक और सर्वरों के बीच जाने वाला मेल ले जाता है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "Which pair of protocols is used by a mail client to download mail from the server?\n\nमेल क्लाइंट सर्वर से मेल डाउनलोड करने के लिए किन दो प्रोटोकॉल का प्रयोग करता है?",
-"options": [
-"FTP and Telnet / एफटीपी और टेलनेट",
-"POP3 and IMAP / पीओपी3 और आईमैप",
-"SMTP and HTTP / एसएमटीपी और एचटीटीपी",
-"DNS and DHCP / डीएनएस और डीएचसीपी",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "POP3 downloads mail to the device and IMAP keeps it on the server and syncs it. SMTP is only for sending.\n\nPOP3 मेल को डिवाइस पर डाउनलोड करता है और IMAP उसे सर्वर पर रखकर सिंक करता है। SMTP केवल भेजने के लिए है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "The File Transfer Protocol (FTP) is used to:\n\nफाइल ट्रांसफर प्रोटोकॉल (FTP) किस लिए प्रयोग होता है?",
-"options": [
-"convert domain names to IP addresses / डोमेन नामों को IP पतों में बदलने के लिए",
-"assign IP addresses / IP पते देने के लिए",
-"send and receive email / ईमेल भेजने और प्राप्त करने के लिए",
-"transfer files between computers over a network / नेटवर्क पर कंप्यूटरों के बीच फाइलें स्थानांतरित करने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "FTP is a file transfer protocol: it opens a control connection and a data connection between a client and a server to send or receive files.\n\nFTP एक फाइल ट्रांसफर प्रोटोकॉल है: यह क्लाइंट और सर्वर के बीच फाइलें भेजने या लेने के लिए एक कंट्रोल कनेक्शन और एक डेटा कनेक्शन खोलता है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "In the URL https://hariprep.onrender.com/mock/abc, the domain name part is:\n\nURL https://hariprep.onrender.com/mock/abc में डोमेन नाम वाला भाग है:",
-"options": [
-"hariprep.onrender.com / hariprep.onrender.com",
-"onrender / onrender",
-"https / https",
-"/mock/abc / /mock/abc",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "In https://hariprep.onrender.com/mock/abc the scheme is https, the domain name is hariprep.onrender.com and /mock/abc is the path.\n\nhttps://hariprep.onrender.com/mock/abc में स्कीम https है, डोमेन नाम hariprep.onrender.com है और /mock/abc पथ है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "HTML is used to:\n\nHTML का उपयोग किया जाता है:",
-"options": [
-"assign addresses to network devices / नेटवर्क उपकरणों को पते देने के लिए",
-"create and structure web pages / वेब पेज बनाने और उनकी संरचना करने के लिए",
-"encrypt data sent over the Internet / इंटरनेट पर भेजे जाने वाले डेटा को एन्क्रिप्ट करने के लिए",
-"compress images for the web / वेब के लिए चित्रों को संपीड़ित करने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "HTML uses fixed tags to mark up headings, paragraphs, links and images, which the browser renders as a web page.\n\nHTML निश्चित टैगों से शीर्षक, अनुच्छेद, लिंक और चित्रों को चिह्नित करता है, जिन्हें ब्राउज़र वेब पेज के रूप में दिखाता है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "XML is mainly designed to:\n\nXML मुख्य रूप से किसके लिए बनाया गया है?",
-"options": [
-"display web pages in a browser / ब्राउज़र में वेब पेज दिखाने के लिए",
-"detect errors in network cables / नेटवर्क केबलों में त्रुटियाँ पहचानने के लिए",
-"speed up the transfer of files / फाइलों के स्थानांतरण को तेज करने के लिए",
-"store and transport data using user-defined tags / उपयोगकर्ता द्वारा परिभाषित टैगों के साथ डेटा संग्रहित और स्थानांतरित करने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "XML has no fixed tag set: the author defines the tags, so it is used to store and exchange structured data between systems.\n\nXML में टैग तय नहीं होते: टैग लेखक स्वयं परिभाषित करता है, इसलिए इसका उपयोग प्रणालियों के बीच संरचित डेटा संग्रहित और साझा करने के लिए होता है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "Which protocol provides secure remote login to another computer over an encrypted connection?\n\nकौन-सा प्रोटोकॉल एन्क्रिप्टेड कनेक्शन के माध्यम से किसी दूसरे कंप्यूटर पर सुरक्षित रिमोट लॉगिन देता है?",
-"options": [
-"SSH / एसएसएच",
-"FTP / एफटीपी",
-"Telnet / टेलनेट",
-"SNMP / एसएनएमपी",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "SSH encrypts the whole session, including the password, while Telnet sends everything in plain text. That is why SSH replaced Telnet for remote login.\n\nSSH पूरे सत्र को, पासवर्ड सहित, एन्क्रिप्ट करता है, जबकि टेलनेट सब कुछ सादे टेक्स्ट में भेजता है। इसीलिए रिमोट लॉगिन में SSH ने टेलनेट की जगह ली।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "Which protocol automatically assigns IP addresses to devices on a network?\n\nकौन-सा प्रोटोकॉल नेटवर्क के उपकरणों को स्वतः IP पते प्रदान करता है?",
-"options": [
-"ARP / एआरपी",
-"DHCP / डीएचसीपी",
-"FTP / एफटीपी",
-"DNS / डीएनएस",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "DHCP hands out IP addresses, subnet masks, gateways and DNS servers automatically when a device joins the network.\n\nDHCP किसी उपकरण के नेटवर्क से जुड़ते ही उसे IP पता, सबनेट मास्क, गेटवे और DNS सर्वर स्वतः दे देता है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "A web browser is:\n\nवेब ब्राउज़र क्या है?",
-"options": [
-"a protocol used to send email / ईमेल भेजने के लिए प्रयोग होने वाला प्रोटोकॉल",
-"software that stores web pages for a website / वह सॉफ्टवेयर जो वेबसाइट के वेब पेज संग्रहित करता है",
-"client software that requests web pages from a web server and displays them / वह क्लाइंट सॉफ्टवेयर जो वेब सर्वर से वेब पेज माँगता है और उन्हें दिखाता है",
-"a device that connects two networks / वह उपकरण जो दो नेटवर्क जोड़ता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A browser is client software: it sends a request for a page to a web server and renders the HTML it gets back. The server stores and serves the pages.\n\nब्राउज़र क्लाइंट सॉफ्टवेयर है: यह वेब सर्वर को पेज का अनुरोध भेजता है और मिले HTML को दिखाता है। पेजों को संग्रहित और परोसने का काम सर्वर का है।"
-},
-{
-"section": "Internet, Web and Application Protocols",
-"type": "MCQ",
-"text": "A cookie is:\n\nकुकी क्या है?",
-"options": [
-"the unique address of a network card / नेटवर्क कार्ड का अद्वितीय पता",
-"a type of network cable / एक प्रकार की नेटवर्क केबल",
-"a program that spreads between computers / वह प्रोग्राम जो कंप्यूटरों के बीच फैलता है",
-"a small piece of data stored on the client by the browser to remember state between requests / अनुरोधों के बीच स्थिति याद रखने के लिए ब्राउज़र द्वारा क्लाइंट पर संग्रहित डेटा का छोटा टुकड़ा",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A cookie is a small text value the server asks the browser to store, and the browser sends it back with later requests so the site can recognise the session.\n\nकुकी एक छोटा टेक्स्ट मान है जिसे सर्वर ब्राउज़र से संग्रहित करवाता है, और ब्राउज़र उसे आगे के अनुरोधों में वापस भेजता है ताकि साइट सत्र पहचान सके।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "A firewall is used to:\n\nफ़ायरवॉल का उपयोग किया जाता है:",
-"options": [
-"control incoming and outgoing network traffic according to rules / नियमों के अनुसार आने-जाने वाले नेटवर्क ट्रैफिक को नियंत्रित करने के लिए",
-"assign IP addresses to computers / कंप्यूटरों को IP पते देने के लिए",
-"store backup copies of web pages / वेब पेजों की बैकअप प्रतियाँ संग्रहित करने के लिए",
-"increase the speed of a network connection / नेटवर्क कनेक्शन की गति बढ़ाने के लिए",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A firewall sits between the network and the outside world and allows or blocks traffic by rules on address, port and protocol.\n\nफ़ायरवॉल नेटवर्क और बाहरी दुनिया के बीच रहता है और पता, पोर्ट तथा प्रोटोकॉल के नियमों से ट्रैफिक को अनुमति या मनाही देता है।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "Which malware spreads from computer to computer on its own, without attaching itself to a host file?\n\nकौन-सा मैलवेयर बिना किसी होस्ट फाइल से चिपके, स्वयं एक कंप्यूटर से दूसरे कंप्यूटर तक फैलता है?",
-"options": [
-"Virus / वायरस",
-"Worm / वर्म",
-"Logic bomb / लॉजिक बम",
-"Trojan horse / ट्रोजन हॉर्स",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A worm is self-contained: it spreads across the network on its own, while a virus needs a host file and a user action to spread.\n\nवर्म अपने आप में पूरा होता है: वह स्वयं नेटवर्क पर फैलता है, जबकि वायरस को फैलने के लिए होस्ट फाइल और उपयोगकर्ता की क्रिया चाहिए।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "A Trojan horse is malware that:\n\nट्रोजन हॉर्स ऐसा मैलवेयर है जो:",
-"options": [
-"copies itself into every file on a disk / स्वयं को डिस्क की हर फाइल में नकल कर लेता है",
-"repairs damaged system files / क्षतिग्रस्त सिस्टम फाइलों की मरम्मत करता है",
-"hides inside software that appears to be legitimate / ऐसे सॉफ्टवेयर के भीतर छिपा रहता है जो वैध दिखता है",
-"only displays unwanted advertisements / केवल अनचाहे विज्ञापन दिखाता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A Trojan horse looks like useful software, so the user installs it, and then it runs the attacker's hidden code.\n\nट्रोजन हॉर्स काम की सॉफ्टवेयर जैसा दिखता है, इसलिए उपयोगकर्ता उसे इंस्टॉल कर लेता है, और फिर वह हमलावर का छिपा हुआ कोड चलाता है।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "Phishing is an attack in which the attacker:\n\nफिशिंग एक ऐसा हमला है जिसमें हमलावर:",
-"options": [
-"physically steals a computer from an office / कार्यालय से कंप्यूटर चुरा लेता है",
-"guesses a password by trying every combination / हर संभावित संयोजन आज़माकर पासवर्ड का अनुमान लगाता है",
-"floods a server with traffic until it stops responding / सर्वर पर इतना ट्रैफिक डालता है कि वह जवाब देना बंद कर दे",
-"tricks a user into revealing passwords or personal details through fake messages or websites / नकली संदेशों या वेबसाइटों के जरिए उपयोगकर्ता से पासवर्ड या निजी जानकारी उगलवा लेता है",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "Phishing is social engineering: a fake email, message or login page pushes the user to type a password or card details that go to the attacker.\n\nफिशिंग सोशल इंजीनियरिंग है: नकली ईमेल, संदेश या लॉगिन पेज उपयोगकर्ता से पासवर्ड या कार्ड की जानकारी टाइप करवाता है जो हमलावर के पास चली जाती है।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "In HTTPS, the data exchanged between the browser and the server is protected by:\n\nHTTPS में ब्राउज़र और सर्वर के बीच आदान-प्रदान होने वाला डेटा किसके द्वारा सुरक्षित रहता है?",
-"options": [
-"TLS/SSL encryption / टीएलएस/एसएसएल एन्क्रिप्शन",
-"a cookie set by the server / सर्वर द्वारा सेट की गई कुकी",
-"a firewall on the client / क्लाइंट पर लगा फ़ायरवॉल",
-"compression only / केवल कम्प्रेशन",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 0,
-"marks": 1,
-"neg": 0.33,
-"explanation": "HTTPS runs HTTP inside TLS (formerly SSL), which encrypts the traffic and lets the browser verify the server's certificate.\n\nHTTPS, HTTP को TLS (पहले SSL) के भीतर चलाता है, जो ट्रैफिक को एन्क्रिप्ट करता है और ब्राउज़र को सर्वर का प्रमाणपत्र जाँचने देता है।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "Which of the following is a denial-of-service (DoS) attack?\n\nनिम्नलिखित में से कौन डिनायल-ऑफ-सर्विस (DoS) हमला है?",
-"options": [
-"reading a file without permission / बिना अनुमति फाइल पढ़ना",
-"sending so many requests to a server that genuine users cannot use it / सर्वर पर इतने अनुरोध भेजना कि वास्तविक उपयोगकर्ता उसका उपयोग न कर सकें",
-"installing a program that shows advertisements / विज्ञापन दिखाने वाला प्रोग्राम इंस्टॉल करना",
-"guessing a weak password / कमजोर पासवर्ड का अनुमान लगाना",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 1,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A DoS attack exhausts a server's resources with a flood of requests so that real users cannot get service. It does not need stolen passwords.\n\nDoS हमला अनुरोधों की बाढ़ से सर्वर के संसाधन समाप्त कर देता है, जिससे वास्तविक उपयोगकर्ताओं को सेवा नहीं मिलती। इसमें चोरी हुए पासवर्ड की जरूरत नहीं होती।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "The main law in India that deals with cyber crimes and electronic records is:\n\nभारत में साइबर अपराधों और इलेक्ट्रॉनिक अभिलेखों से संबंधित मुख्य कानून है:",
-"options": [
-"The Right to Information Act, 2005 / सूचना का अधिकार अधिनियम, 2005",
-"The Companies Act, 2013 / कंपनी अधिनियम, 2013",
-"The Information Technology Act, 2000 / सूचना प्रौद्योगिकी अधिनियम, 2000",
-"The Consumer Protection Act, 2019 / उपभोक्ता संरक्षण अधिनियम, 2019",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 2,
-"marks": 1,
-"neg": 0.33,
-"explanation": "The Information Technology Act, 2000 is India's main cyber law; it covers electronic records, digital signatures and offences such as unauthorised access.\n\nसूचना प्रौद्योगिकी अधिनियम, 2000 भारत का मुख्य साइबर कानून है; इसमें इलेक्ट्रॉनिक अभिलेख, डिजिटल हस्ताक्षर और अनधिकृत पहुँच जैसे अपराध आते हैं।"
-},
-{
-"section": "Network Security",
-"type": "MCQ",
-"text": "Which practice best protects an online account?\n\nकौन-सा तरीका किसी ऑनलाइन खाते की सबसे अच्छी सुरक्षा करता है?",
-"options": [
-"Sharing the password with friends / मित्रों के साथ पासवर्ड साझा करना",
-"Using the same password on every site / हर साइट पर एक ही पासवर्ड रखना",
-"A long unique password together with two-factor authentication / लंबा अनोखा पासवर्ड और साथ में दो-चरणीय प्रमाणीकरण",
-"Using only your date of birth as the password / पासवर्ड के रूप में केवल जन्मतिथि रखना",
-"Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
-],
-"answer": 3,
-"marks": 1,
-"neg": 0.33,
-"explanation": "A long unique password resists guessing and reuse, and two-factor authentication means a stolen password alone is not enough to sign in.\n\nलंबा अनोखा पासवर्ड अनुमान और दोबारा उपयोग से बचाता है, और दो-चरणीय प्रमाणीकरण का अर्थ है कि केवल चोरी हुआ पासवर्ड साइन इन के लिए पर्याप्त नहीं होता।"
-}
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "Which network type is used to connect computers within a single room, building or office?\n\nएक ही कमरे, भवन या कार्यालय के कंप्यूटरों को जोड़ने के लिए किस प्रकार का नेटवर्क प्रयोग होता है?",
+  "options": [
+   "VPN / वीपीएन",
+   "LAN / लैन",
+   "WAN / वैन",
+   "MAN / मैन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A LAN connects computers within one room, building or office, where the distance is small and the same organisation owns all the devices.\n\nLAN एक ही कमरे, भवन या कार्यालय के कंप्यूटरों को जोड़ता है, जहाँ दूरी कम होती है और सभी उपकरण एक ही संस्था के होते हैं।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "The full form of WAN is:\n\nWAN का पूर्ण रूप है:",
+  "options": [
+   "Wide Area Network / वाइड एरिया नेटवर्क",
+   "Wireless Access Network / वायरलेस एक्सेस नेटवर्क",
+   "Wide Access Node / वाइड एक्सेस नोड",
+   "Web Area Network / वेब एरिया नेटवर्क",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "WAN stands for Wide Area Network, a network spread over a large geographical area such as a country or the whole world.\n\nWAN का पूर्ण रूप वाइड एरिया नेटवर्क है, यानी ऐसा नेटवर्क जो देश या पूरी दुनिया जैसे बड़े भौगोलिक क्षेत्र में फैला हो।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "Which of the following is NOT a type of network classified by its geographical area?\n\nनिम्नलिखित में से कौन भौगोलिक क्षेत्र के आधार पर वर्गीकृत नेटवर्क का प्रकार नहीं है?",
+  "options": [
+   "MAN / मैन",
+   "WAN / वैन",
+   "HTML / एचटीएमएल",
+   "LAN / लैन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "HTML is a markup language for web pages, not a network type. LAN, MAN and WAN are the three network types classified by geographical area.\n\nHTML वेब पेजों की मार्कअप भाषा है, नेटवर्क का प्रकार नहीं। LAN, MAN और WAN ही भौगोलिक क्षेत्र के आधार पर नेटवर्क के तीन प्रकार हैं।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "Which agency funded ARPANET, the network that later developed into the Internet?\n\nARPANET, जो बाद में इंटरनेट के रूप में विकसित हुआ, को किस एजेंसी ने वित्तपोषित किया?",
+  "options": [
+   "U.S. Department of Defense (ARPA) / अमेरिकी रक्षा विभाग (ARPA)",
+   "IBM / आईबीएम",
+   "NASA / नासा",
+   "CERN / सर्न",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "ARPANET was funded by the Advanced Research Projects Agency of the US Department of Defense in 1969 and grew into today's Internet. NASA, IBM and CERN did not fund it.\n\nARPANET को 1969 में अमेरिकी रक्षा विभाग की एडवांस्ड रिसर्च प्रोजेक्ट्स एजेंसी (ARPA) ने वित्तपोषित किया और वही आगे चलकर इंटरनेट बना। नासा, आईबीएम या सर्न ने इसे वित्तपोषित नहीं किया।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "Which statement is true of a peer-to-peer network?\n\nपीयर-टू-पीयर नेटवर्क के बारे में कौन-सा कथन सही है?",
+  "options": [
+   "One central server controls all the computers / एक केंद्रीय सर्वर सभी कंप्यूटरों को नियंत्रित करता है",
+   "No computer can share its files / कोई भी कंप्यूटर अपनी फाइलें साझा नहीं कर सकता",
+   "Each computer can act as both client and server / प्रत्येक कंप्यूटर क्लाइंट और सर्वर दोनों की भूमिका निभा सकता है",
+   "All computers must run the same operating system / सभी कंप्यूटरों में एक ही ऑपरेटिंग सिस्टम होना चाहिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In a peer-to-peer network there is no dedicated server: every computer can share its files and also use files shared by others, so it acts as client and server both.\n\nपीयर-टू-पीयर नेटवर्क में कोई समर्पित सर्वर नहीं होता: हर कंप्यूटर अपनी फाइलें साझा भी कर सकता है और दूसरों की फाइलें इस्तेमाल भी, यानी वह क्लाइंट और सर्वर दोनों की भूमिका निभाता है।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "Which is the largest network in the world?\n\nविश्व का सबसे बड़ा नेटवर्क कौन-सा है?",
+  "options": [
+   "Extranet / एक्स्ट्रानेट",
+   "Intranet / इंट्रानेट",
+   "Ethernet / ईथरनेट",
+   "Internet / इंटरनेट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The Internet is a network of networks spread across the whole world, so it is the largest. An intranet or extranet is limited to one organisation.\n\nइंटरनेट पूरी दुनिया में फैले नेटवर्कों का नेटवर्क है, इसलिए यह सबसे बड़ा है। इंट्रानेट या एक्स्ट्रानेट किसी एक संस्था तक सीमित रहते हैं।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "In a client-server network, the computer that requests a service from another computer is called the:\n\nक्लाइंट-सर्वर नेटवर्क में जो कंप्यूटर दूसरे कंप्यूटर से सेवा का अनुरोध करता है, उसे कहते हैं:",
+  "options": [
+   "Server / सर्वर",
+   "Node / नोड",
+   "Host / होस्ट",
+   "Client / क्लाइंट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The computer that asks for a service is the client; the computer that provides it is the server. A host or node is any device on the network, whichever role it plays.\n\nजो कंप्यूटर सेवा माँगता है वह क्लाइंट है और जो सेवा देता है वह सर्वर। होस्ट या नोड नेटवर्क पर कोई भी उपकरण होता है, चाहे उसकी भूमिका कोई भी हो।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "A phone and a pair of wireless earphones connected by Bluetooth form a network that usually covers about 10 metres. Such a network is called a:\n\nब्लूटूथ से जुड़ा एक फोन और वायरलेस ईयरफोन ऐसा नेटवर्क बनाते हैं जो सामान्यतः लगभग 10 मीटर तक होता है। ऐसे नेटवर्क को कहते हैं:",
+  "options": [
+   "MAN / मैन",
+   "PAN / पैन",
+   "LAN / लैन",
+   "WAN / वैन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A Personal Area Network covers a very small area, usually up to about 10 metres, and Bluetooth is its common example. LAN covers a building, MAN a city and WAN a country.\n\nपर्सनल एरिया नेटवर्क (PAN) बहुत छोटे क्षेत्र, सामान्यतः लगभग 10 मीटर तक, को कवर करता है और ब्लूटूथ इसका आम उदाहरण है। LAN भवन, MAN शहर और WAN देश तक फैलता है।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "A network that covers a city or a large campus, larger than a LAN but smaller than a WAN, is called a:\n\nजो नेटवर्क किसी शहर या बड़े परिसर को कवर करता है, LAN से बड़ा पर WAN से छोटा है, उसे कहते हैं:",
+  "options": [
+   "LAN / लैन",
+   "MAN / मैन",
+   "WAN / वैन",
+   "PAN / पैन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A Metropolitan Area Network covers a city or a large campus. It is bigger than a LAN and smaller than a WAN, which covers countries or continents.\n\nमेट्रोपॉलिटन एरिया नेटवर्क (MAN) किसी शहर या बड़े परिसर को कवर करता है। यह LAN से बड़ा और WAN से छोटा होता है, जो देशों या महाद्वीपों तक फैलता है।"
+ },
+ {
+  "section": "Networking Basics and Network Types",
+  "type": "MCQ",
+  "text": "A private network built with Internet technologies that is accessible only to the employees of an organisation is called an:\n\nइंटरनेट तकनीकों से बना ऐसा निजी नेटवर्क, जो केवल किसी संस्था के कर्मचारियों के लिए उपलब्ध हो, कहलाता है:",
+  "options": [
+   "Intranet / इंट्रानेट",
+   "Ethernet / ईथरनेट",
+   "Extranet / एक्स्ट्रानेट",
+   "Internet / इंटरनेट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "An intranet is a private network inside an organisation, built with Internet technologies but open only to its own users. An extranet extends limited access to outsiders and the Internet is public.\n\nइंट्रानेट संस्था के भीतर का निजी नेटवर्क है, जो इंटरनेट तकनीकों से बना होता है पर केवल अपने लोगों के लिए खुला रहता है। एक्स्ट्रानेट बाहरी लोगों को सीमित पहुँच देता है और इंटरनेट सार्वजनिक है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "In which switching technique is a dedicated physical path set up between the sender and the receiver before any data is sent?\n\nकिस स्विचिंग तकनीक में डेटा भेजने से पहले प्रेषक और प्राप्तकर्ता के बीच एक समर्पित भौतिक मार्ग स्थापित किया जाता है?",
+  "options": [
+   "Frequency switching / फ्रीक्वेंसी स्विचिंग",
+   "Packet switching / पैकेट स्विचिंग",
+   "Message switching / मैसेज स्विचिंग",
+   "Circuit switching / सर्किट स्विचिंग",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In circuit switching a dedicated path is reserved for the whole call before data flows, as in a traditional telephone call.\n\nसर्किट स्विचिंग में डेटा जाने से पहले पूरी बातचीत के लिए एक समर्पित मार्ग आरक्षित कर दिया जाता है, जैसे पारंपरिक टेलीफोन कॉल में होता है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "Which transmission medium carries data as pulses of light and is not affected by electromagnetic interference?\n\nकौन-सा संचरण माध्यम डेटा को प्रकाश की स्पंदों के रूप में ले जाता है और विद्युत चुम्बकीय व्यवधान से प्रभावित नहीं होता?",
+  "options": [
+   "Coaxial cable / कोएक्सियल केबल",
+   "Twisted pair cable / ट्विस्टेड पेयर केबल",
+   "Optical fibre / ऑप्टिकल फाइबर",
+   "Infrared / इन्फ्रारेड",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Optical fibre sends data as light, so it is not affected by electromagnetic interference and carries the highest bandwidth over long distances.\n\nऑप्टिकल फाइबर डेटा को प्रकाश के रूप में भेजता है, इसलिए विद्युत चुम्बकीय व्यवधान का असर नहीं होता और लंबी दूरी पर सबसे अधिक बैंडविड्थ मिलती है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "The connector used at the end of a twisted pair Ethernet cable is:\n\nट्विस्टेड पेयर ईथरनेट केबल के सिरे पर लगने वाला कनेक्टर है:",
+  "options": [
+   "RJ-11 / आरजे-11",
+   "USB-C / यूएसबी-सी",
+   "BNC / बीएनसी",
+   "RJ-45 / आरजे-45",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A twisted pair Ethernet cable ends in an RJ-45 connector with eight pins. RJ-11 is the smaller telephone connector and BNC is used with coaxial cable.\n\nट्विस्टेड पेयर ईथरनेट केबल के सिरे पर आठ पिन वाला RJ-45 कनेक्टर लगता है। RJ-11 टेलीफोन का छोटा कनेक्टर है और BNC कोएक्सियल केबल के साथ प्रयोग होता है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "1 Mbps is equal to:\n\n1 Mbps बराबर है:",
+  "options": [
+   "1000 bits per second / 1000 बिट प्रति सेकंड",
+   "1024 bits per second / 1024 बिट प्रति सेकंड",
+   "10^6 bits per second / 10^6 बिट प्रति सेकंड",
+   "10^9 bits per second / 10^9 बिट प्रति सेकंड",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The prefix mega means one million, so 1 Mbps is 10^6 bits per second. 10^9 bits per second is 1 Gbps.\n\nमेगा का अर्थ दस लाख होता है, इसलिए 1 Mbps = 10^6 बिट प्रति सेकंड। 10^9 बिट प्रति सेकंड 1 Gbps होता है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "Baud rate is a measure of:\n\nबॉड रेट किसका माप है?",
+  "options": [
+   "the number of packets lost per second / प्रति सेकंड खोए पैकेटों की संख्या",
+   "the number of bits stored per second / प्रति सेकंड संग्रहित बिटों की संख्या",
+   "the number of users connected at a time / एक समय में जुड़े उपयोगकर्ताओं की संख्या",
+   "the number of signal changes per second / प्रति सेकंड सिग्नल परिवर्तनों की संख्या",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Baud rate counts how many times the signal changes per second, not how many bits are carried; one signal change may carry several bits.\n\nबॉड रेट बताता है कि सिग्नल एक सेकंड में कितनी बार बदलता है, यह नहीं कि कितने बिट जा रहे हैं; एक सिग्नल परिवर्तन में कई बिट जा सकते हैं।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "Which unguided transmission medium requires the sending and receiving dishes to be aligned in line of sight?\n\nकिस असंचालित (वायरलेस) माध्यम में भेजने और प्राप्त करने वाले दोनों डिश को सीधी दृष्टि में संरेखित करना पड़ता है?",
+  "options": [
+   "Coaxial cable / कोएक्सियल केबल",
+   "Microwave / माइक्रोवेव",
+   "Twisted pair cable / ट्विस्टेड पेयर केबल",
+   "Optical fibre / ऑप्टिकल फाइबर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Microwave is a line-of-sight wireless medium: the transmitting and receiving dishes must face each other with no obstacle between them.\n\nमाइक्रोवेव एक लाइन-ऑफ-साइट वायरलेस माध्यम है: भेजने और प्राप्त करने वाले दोनों डिश आमने-सामने होने चाहिए और बीच में कोई रुकावट नहीं होनी चाहिए।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "Which cable has a single central conductor surrounded by a braided metal shield, and is commonly used by cable television networks?\n\nकिस केबल में एक केंद्रीय चालक होता है जो धातु की जालीदार परत से घिरा रहता है, और जिसका उपयोग सामान्यतः केबल टेलीविजन नेटवर्क करते हैं?",
+  "options": [
+   "Coaxial cable / कोएक्सियल केबल",
+   "Twisted pair cable / ट्विस्टेड पेयर केबल",
+   "Ribbon cable / रिबन केबल",
+   "Optical fibre / ऑप्टिकल फाइबर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Coaxial cable has one central copper conductor wrapped in insulation, a braided metal shield and an outer cover, which is why cable television networks use it.\n\nकोएक्सियल केबल में एक केंद्रीय ताँबे का चालक होता है जो इंसुलेशन, धातु की जालीदार परत और बाहरी आवरण से घिरा रहता है, इसलिए केबल टेलीविजन नेटवर्क इसे प्रयोग करते हैं।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "A geostationary communication satellite orbits the earth at a height of about:\n\nभू-स्थैतिक संचार उपग्रह पृथ्वी की परिक्रमा लगभग कितनी ऊँचाई पर करता है?",
+  "options": [
+   "360 km / 360 किमी",
+   "3,600 km / 3,600 किमी",
+   "36,000 km / 36,000 किमी",
+   "3,60,000 km / 3,60,000 किमी",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A geostationary satellite sits about 36,000 km above the earth and takes 24 hours to orbit, so it appears fixed above one point.\n\nभू-स्थैतिक उपग्रह पृथ्वी से लगभग 36,000 किमी ऊपर होता है और 24 घंटे में एक परिक्रमा पूरी करता है, इसलिए वह एक ही बिंदु के ऊपर स्थिर दिखता है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "In message switching, each intermediate node:\n\nमैसेज स्विचिंग में प्रत्येक मध्यवर्ती नोड:",
+  "options": [
+   "sets up a dedicated path for the whole session / पूरे सत्र के लिए समर्पित मार्ग बनाता है",
+   "stores the whole message and then forwards it / पूरा संदेश संग्रहित करके फिर आगे भेजता है",
+   "forwards each bit immediately without waiting / बिना रुके प्रत्येक बिट तुरंत आगे भेज देता है",
+   "converts the message into light pulses / संदेश को प्रकाश स्पंदों में बदल देता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Message switching works on a store-and-forward basis: each node receives the complete message, stores it and then sends it on to the next node.\n\nमैसेज स्विचिंग स्टोर-एंड-फॉरवर्ड तरीके से चलती है: हर नोड पूरा संदेश प्राप्त करता है, उसे संग्रहित करता है और फिर अगले नोड को भेज देता है।"
+ },
+ {
+  "section": "Transmission Media and Switching",
+  "type": "MCQ",
+  "text": "Which switching technique divides a message into small units that are forwarded independently and may travel by different routes?\n\nकौन-सी स्विचिंग तकनीक संदेश को छोटी इकाइयों में बाँटती है जो स्वतंत्र रूप से आगे भेजी जाती हैं और अलग-अलग मार्गों से जा सकती हैं?",
+  "options": [
+   "Packet switching / पैकेट स्विचिंग",
+   "Circuit switching / सर्किट स्विचिंग",
+   "Space switching / स्पेस स्विचिंग",
+   "Message switching / मैसेज स्विचिंग",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In packet switching the message is broken into packets that are forwarded one by one and may take different routes, then reassembled at the destination. This is how the Internet works.\n\nपैकेट स्विचिंग में संदेश टुकड़ों (पैकेटों) में बाँट दिया जाता है, हर पैकेट अलग-अलग मार्ग से जा सकता है और गंतव्य पर फिर जोड़ दिया जाता है। इंटरनेट इसी तरह काम करता है।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "In a full mesh topology with n nodes, the number of links required is:\n\nn नोड वाली पूर्ण मेश टोपोलॉजी में आवश्यक लिंकों की संख्या होती है:",
+  "options": [
+   "n(n - 1)/2 / n(n - 1)/2",
+   "n^2 / n^2",
+   "n - 1 / n - 1",
+   "2n / 2n",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Every node in a mesh connects directly to every other node, so with n nodes each node has n-1 links and the total is n(n-1)/2.\n\nमेश में हर नोड सीधे हर दूसरे नोड से जुड़ता है, इसलिए n नोड में हर नोड के n-1 लिंक होते हैं और कुल लिंक n(n-1)/2 होते हैं।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which device regenerates a weakened signal so that a cable can cover a longer distance?\n\nकौन-सा उपकरण कमजोर पड़ चुके सिग्नल को फिर से बनाता है ताकि केबल अधिक दूरी तक काम कर सके?",
+  "options": [
+   "Router / राउटर",
+   "Bridge / ब्रिज",
+   "Gateway / गेटवे",
+   "Repeater / रिपीटर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A repeater regenerates the weakened digital signal before passing it on, which lets a cable run further. It does not read addresses.\n\nरिपीटर कमजोर पड़ चुके डिजिटल सिग्नल को फिर से बनाकर आगे भेजता है, जिससे केबल अधिक दूरी तक जा सकती है। यह पते नहीं पढ़ता।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which device creates a separate collision domain on each port and forwards a frame only to the port where the destination MAC address is connected?\n\nकौन-सा उपकरण प्रत्येक पोर्ट पर अलग कोलिज़न डोमेन बनाता है और फ्रेम केवल उसी पोर्ट पर भेजता है जहाँ गंतव्य MAC पता जुड़ा है?",
+  "options": [
+   "Modem / मॉडेम",
+   "Repeater / रिपीटर",
+   "Switch / स्विच",
+   "Hub / हब",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A switch learns which MAC address is on which port and forwards a frame only to that port, and each port is its own collision domain.\n\nस्विच सीख लेता है कि कौन-सा MAC पता किस पोर्ट पर है और फ्रेम केवल उसी पोर्ट पर भेजता है; इसके प्रत्येक पोर्ट का अपना कोलिज़न डोमेन होता है।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which topology uses a single backbone cable with a terminator at each end, and all computers tap into that cable?\n\nकिस टोपोलॉजी में एक ही बैकबोन केबल होती है जिसके दोनों सिरों पर टर्मिनेटर लगते हैं और सभी कंप्यूटर उसी केबल से जुड़ते हैं?",
+  "options": [
+   "Mesh / मेश",
+   "Ring / रिंग",
+   "Star / स्टार",
+   "Bus / बस",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In a bus topology all computers tap into one backbone cable, which needs a terminator at each end to absorb the signal and stop reflections.\n\nबस टोपोलॉजी में सभी कंप्यूटर एक ही बैकबोन केबल से जुड़ते हैं, जिसके दोनों सिरों पर टर्मिनेटर लगाना पड़ता है ताकि सिग्नल अवशोषित हो और परावर्तन न हो।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which topology needs the greatest amount of cabling?\n\nकिस टोपोलॉजी में सबसे अधिक केबलिंग की आवश्यकता होती है?",
+  "options": [
+   "Ring / रिंग",
+   "Mesh / मेश",
+   "Star / स्टार",
+   "Bus / बस",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Mesh gives every node a direct link to every other node, which is the most reliable but needs the most cable and ports.\n\nमेश में हर नोड का हर दूसरे नोड से सीधा लिंक होता है, जो सबसे भरोसेमंद है पर सबसे अधिक केबल और पोर्ट माँगता है।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "A hub forwards every incoming frame to all of its ports. As a result:\n\nहब प्रत्येक आने वाले फ्रेम को अपने सभी पोर्ट पर भेज देता है। इसका परिणाम यह होता है:",
+  "options": [
+   "frames are sent only to the destination port / फ्रेम केवल गंतव्य पोर्ट पर भेजे जाते हैं",
+   "all ports share one collision domain / सभी पोर्ट एक ही कोलिज़न डोमेन साझा करते हैं",
+   "each port gets its own collision domain / प्रत्येक पोर्ट का अपना कोलिज़न डोमेन होता है",
+   "the hub works at the network layer / हब नेटवर्क लेयर पर काम करता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A hub only repeats signals out of every port, so all ports sit in one collision domain and every device sees every frame.\n\nहब केवल हर पोर्ट पर सिग्नल दोहराता है, इसलिए सभी पोर्ट एक ही कोलिज़न डोमेन में रहते हैं और हर उपकरण हर फ्रेम देखता है।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "A modem performs:\n\nमॉडेम क्या करता है?",
+  "options": [
+   "storage of web pages for a website / वेबसाइट के वेब पेजों का संग्रहण",
+   "modulation and demodulation between digital and analog signals / डिजिटल और एनालॉग सिग्नल के बीच मॉड्यूलेशन और डिमॉड्यूलेशन",
+   "routing of packets between networks / नेटवर्क के बीच पैकेटों का राउटिंग",
+   "filtering of frames by MAC address / MAC पते के आधार पर फ्रेमों की छँटाई",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A modem modulates digital data into an analog signal for the line and demodulates the incoming analog signal back into digital data.\n\nमॉडेम डिजिटल डेटा को लाइन के लिए एनालॉग सिग्नल में बदलता है (मॉड्यूलेशन) और आते हुए एनालॉग सिग्नल को फिर डिजिटल डेटा में बदलता है (डिमॉड्यूलेशन)।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "In a star topology, if the central switch or hub fails:\n\nस्टार टोपोलॉजी में यदि केंद्रीय स्विच या हब खराब हो जाए तो:",
+  "options": [
+   "the network keeps working but slowly / नेटवर्क धीमा होकर चलता रहता है",
+   "only that one connection is lost / केवल वही एक कनेक्शन टूटता है",
+   "the whole network stops working / पूरा नेटवर्क काम करना बंद कर देता है",
+   "each computer switches to bus mode / प्रत्येक कंप्यूटर बस मोड में चला जाता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In a star topology every computer connects to one central device, so if that central switch or hub fails, no computer can reach any other.\n\nस्टार टोपोलॉजी में हर कंप्यूटर एक केंद्रीय उपकरण से जुड़ता है, इसलिए यदि वह केंद्रीय स्विच या हब खराब हो जाए तो कोई भी कंप्यूटर दूसरे तक नहीं पहुँच सकता।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which device connects two different networks and chooses the best path for each packet?\n\nकौन-सा उपकरण दो अलग-अलग नेटवर्क को जोड़ता है और प्रत्येक पैकेट के लिए सर्वोत्तम मार्ग चुनता है?",
+  "options": [
+   "Router / राउटर",
+   "Hub / हब",
+   "Repeater / रिपीटर",
+   "Switch / स्विच",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A router works at the network layer, keeps a routing table and forwards each packet along the best path towards its destination network.\n\nराउटर नेटवर्क लेयर पर काम करता है, राउटिंग टेबल रखता है और हर पैकेट को उसके गंतव्य नेटवर्क की ओर सर्वोत्तम मार्ग से आगे भेजता है।"
+ },
+ {
+  "section": "Network Devices and Topologies",
+  "type": "MCQ",
+  "text": "Which device is used to connect two networks that follow completely different protocols?\n\nऐसे दो नेटवर्क को जोड़ने के लिए कौन-सा उपकरण प्रयोग होता है जो पूरी तरह अलग-अलग प्रोटोकॉल का पालन करते हैं?",
+  "options": [
+   "Gateway / गेटवे",
+   "Hub / हब",
+   "Switch / स्विच",
+   "Repeater / रिपीटर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A gateway connects networks that use different protocols and converts between them, for example between two completely different network architectures.\n\nगेटवे ऐसे नेटवर्क जोड़ता है जो अलग-अलग प्रोटोकॉल प्रयोग करते हैं और उनके बीच अनुवाद करता है, जैसे दो पूरी तरह अलग नेटवर्क संरचनाओं के बीच।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "The network access (link) layer of the TCP/IP model corresponds to which two OSI layers?\n\nTCP/IP मॉडल की नेटवर्क एक्सेस (लिंक) लेयर OSI की किन दो लेयरों के बराबर है?",
+  "options": [
+   "Session and presentation / सेशन और प्रेजेंटेशन",
+   "Network and transport / नेटवर्क और ट्रांसपोर्ट",
+   "Transport and application / ट्रांसपोर्ट और एप्लिकेशन",
+   "Physical and data link / फिजिकल और डेटा लिंक",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The TCP/IP network access layer combines the OSI physical and data link layers into one, covering the medium and local delivery.\n\nTCP/IP की नेटवर्क एक्सेस लेयर OSI की फिजिकल और डेटा लिंक लेयर को एक में जोड़ती है, जिसमें माध्यम और स्थानीय डिलीवरी दोनों आते हैं।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "Electronic mail, file transfer and remote login are services provided at which OSI layer?\n\nइलेक्ट्रॉनिक मेल, फाइल ट्रांसफर और रिमोट लॉगिन किस OSI लेयर पर उपलब्ध सेवाएँ हैं?",
+  "options": [
+   "Application layer / एप्लिकेशन लेयर",
+   "Data link layer / डेटा लिंक लेयर",
+   "Transport layer / ट्रांसपोर्ट लेयर",
+   "Network layer / नेटवर्क लेयर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Services that users see, such as email, file transfer and remote login, are provided by application-layer protocols like SMTP, FTP and Telnet.\n\nउपयोगकर्ता को दिखने वाली सेवाएँ, जैसे ईमेल, फाइल ट्रांसफर और रिमोट लॉगिन, एप्लिकेशन लेयर के प्रोटोकॉल देते हैं, जैसे SMTP, FTP और टेलनेट।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "Which OSI layer provides end-to-end reliable delivery with error recovery and flow control?\n\nकौन-सी OSI लेयर त्रुटि सुधार और प्रवाह नियंत्रण के साथ सिरे-से-सिरे विश्वसनीय डिलीवरी प्रदान करती है?",
+  "options": [
+   "Transport layer / ट्रांसपोर्ट लेयर",
+   "Data link layer / डेटा लिंक लेयर",
+   "Application layer / एप्लिकेशन लेयर",
+   "Network layer / नेटवर्क लेयर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The transport layer provides end-to-end delivery between processes, with segmentation, acknowledgements, retransmission and flow control.\n\nट्रांसपोर्ट लेयर प्रक्रियाओं के बीच सिरे-से-सिरे डिलीवरी देती है, जिसमें विभाजन, स्वीकृति, पुनःप्रेषण और प्रवाह नियंत्रण शामिल हैं।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "The OSI reference model for networks was developed by:\n\nनेटवर्क के लिए OSI संदर्भ मॉडल किसने विकसित किया?",
+  "options": [
+   "IEEE / आईईईई",
+   "IETF / आईईटीएफ",
+   "ISO / आईएसओ",
+   "ANSI / एएनएसआई",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The OSI reference model was published by the International Organization for Standardization (ISO) in 1984 as a seven-layer framework.\n\nOSI संदर्भ मॉडल को अंतरराष्ट्रीय मानक संगठन (ISO) ने 1984 में सात-लेयर ढाँचे के रूप में प्रकाशित किया।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "Which OSI layer establishes, manages and terminates sessions between two applications?\n\nकौन-सी OSI लेयर दो अनुप्रयोगों के बीच सत्र (सेशन) स्थापित करती है, उनका प्रबंधन करती है और उन्हें समाप्त करती है?",
+  "options": [
+   "Network layer / नेटवर्क लेयर",
+   "Transport layer / ट्रांसपोर्ट लेयर",
+   "Presentation layer / प्रेजेंटेशन लेयर",
+   "Session layer / सेशन लेयर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The session layer sets up, coordinates and ends the dialogue between two applications, including checkpoints for long transfers.\n\nसेशन लेयर दो अनुप्रयोगों के बीच संवाद स्थापित करती है, उसका समन्वय करती है और उसे समाप्त करती है, जिसमें लंबे स्थानांतरण के लिए चेकपॉइंट भी शामिल हैं।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "In TCP/IP, the PDU of the transport layer is called a:\n\nTCP/IP में ट्रांसपोर्ट लेयर की PDU कहलाती है:",
+  "options": [
+   "Packet / पैकेट",
+   "Frame / फ्रेम",
+   "Bit / बिट",
+   "Segment / सेगमेंट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "At the transport layer TCP calls its unit a segment (UDP calls it a datagram). A packet belongs to the network layer and a frame to the data link layer.\n\nट्रांसपोर्ट लेयर पर TCP अपनी इकाई को सेगमेंट कहता है (UDP उसे डेटाग्राम कहता है)। पैकेट नेटवर्क लेयर का और फ्रेम डेटा लिंक लेयर का होता है।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "Which OSI layer transmits raw bit streams over the physical medium?\n\nकौन-सी OSI लेयर भौतिक माध्यम पर कच्चे बिट स्ट्रीम को प्रसारित करती है?",
+  "options": [
+   "Network layer / नेटवर्क लेयर",
+   "Transport layer / ट्रांसपोर्ट लेयर",
+   "Physical layer / फिजिकल लेयर",
+   "Data link layer / डेटा लिंक लेयर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The physical layer deals with the actual medium and sends raw bits as electrical, light or radio signals.\n\nफिजिकल लेयर वास्तविक माध्यम से जुड़ी होती है और कच्चे बिटों को विद्युत, प्रकाश या रेडियो सिग्नल के रूप में भेजती है।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "Translation of data formats, encryption and compression are functions of which OSI layer?\n\nडेटा प्रारूपों का अनुवाद, एन्क्रिप्शन और कम्प्रेशन किस OSI लेयर के कार्य हैं?",
+  "options": [
+   "Session layer / सेशन लेयर",
+   "Presentation layer / प्रेजेंटेशन लेयर",
+   "Data link layer / डेटा लिंक लेयर",
+   "Transport layer / ट्रांसपोर्ट लेयर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The presentation layer handles how data is represented: character translation, encryption and decryption, and compression.\n\nप्रेजेंटेशन लेयर डेटा के प्रारूप को संभालती है: कैरेक्टर अनुवाद, एन्क्रिप्शन और डिक्रिप्शन, तथा कम्प्रेशन।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "The protocol data unit (PDU) of the data link layer is called a:\n\nडेटा लिंक लेयर की प्रोटोकॉल डेटा यूनिट (PDU) कहलाती है:",
+  "options": [
+   "Datagram / डेटाग्राम",
+   "Segment / सेगमेंट",
+   "Frame / फ्रेम",
+   "Packet / पैकेट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Each layer names its data unit. At the data link layer the unit is a frame, carrying source and destination MAC addresses.\n\nहर लेयर के डेटा यूनिट का अपना नाम है। डेटा लिंक लेयर पर यह फ्रेम होती है, जिसमें स्रोत और गंतव्य MAC पते होते हैं।"
+ },
+ {
+  "section": "OSI and TCP/IP Models",
+  "type": "MCQ",
+  "text": "How many layers are there in the TCP/IP reference model?\n\nTCP/IP संदर्भ मॉडल में कितनी लेयर होती हैं?",
+  "options": [
+   "3 / 3",
+   "4 / 4",
+   "5 / 5",
+   "7 / 7",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The TCP/IP model has four layers: network access (link), Internet, transport and application.\n\nTCP/IP मॉडल में चार लेयर होती हैं: नेटवर्क एक्सेस (लिंक), इंटरनेट, ट्रांसपोर्ट और एप्लिकेशन।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "In classful IPv4 addressing, the first octet of a Class A address ranges from:\n\nक्लासफुल IPv4 एड्रेसिंग में क्लास A पते का पहला ऑक्टेट किस सीमा में होता है?",
+  "options": [
+   "1 to 126 / 1 से 126",
+   "128 to 191 / 128 से 191",
+   "192 to 223 / 192 से 223",
+   "224 to 239 / 224 से 239",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In classful addressing, Class A covers first octets 1 to 126; 0 and 127 are reserved. 128 to 191 is Class B and 192 to 223 is Class C.\n\nक्लासफुल एड्रेसिंग में क्लास A का पहला ऑक्टेट 1 से 126 तक होता है; 0 और 127 आरक्षित हैं। 128 से 191 क्लास B और 192 से 223 क्लास C है।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "Which of the following is a private IPv4 address?\n\nनिम्नलिखित में से कौन निजी (प्राइवेट) IPv4 पता है?",
+  "options": [
+   "8.8.8.8 / 8.8.8.8",
+   "172.32.0.5 / 172.32.0.5",
+   "11.0.0.1 / 11.0.0.1",
+   "192.168.1.10 / 192.168.1.10",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, so 192.168.1.10 is private. 8.8.8.8, 11.0.0.1 and 172.32.0.5 are public addresses.\n\nनिजी IPv4 श्रेणियाँ 10.0.0.0/8, 172.16.0.0/12 और 192.168.0.0/16 हैं, इसलिए 192.168.1.10 निजी है। 8.8.8.8, 11.0.0.1 और 172.32.0.5 सार्वजनिक पते हैं।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "The default subnet mask of a Class B IPv4 address is:\n\nक्लास B IPv4 पते का डिफ़ॉल्ट सबनेट मास्क है:",
+  "options": [
+   "255.255.255.0 / 255.255.255.0",
+   "255.255.0.0 / 255.255.0.0",
+   "255.255.255.255 / 255.255.255.255",
+   "255.0.0.0 / 255.0.0.0",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Class B uses the first 16 bits for the network, so its default mask is 255.255.0.0, giving 65,534 hosts per network.\n\nक्लास B पहले 16 बिट नेटवर्क के लिए रखती है, इसलिए उसका डिफ़ॉल्ट मास्क 255.255.0.0 है, जिससे प्रति नेटवर्क 65,534 होस्ट मिलते हैं।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "The IPv4 address 192.168.10.5 belongs to which class?\n\nIPv4 पता 192.168.10.5 किस वर्ग (क्लास) का है?",
+  "options": [
+   "Class C / क्लास C",
+   "Class D / क्लास D",
+   "Class A / क्लास A",
+   "Class B / क्लास B",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In classful IPv4 addressing the first octet 192 to 223 is Class C, so 192.168.10.5 is Class C. Class A starts at 1, Class B at 128 and Class D at 224.\n\nक्लासफुल IPv4 एड्रेसिंग में पहला ऑक्टेट 192 से 223 हो तो वह क्लास C है, इसलिए 192.168.10.5 क्लास C है। क्लास A 1 से, क्लास B 128 से और क्लास D 224 से शुरू होती है।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "The default gateway configured on a host is used to:\n\nकिसी होस्ट पर कॉन्फ़िगर किया गया डिफ़ॉल्ट गेटवे किस काम आता है?",
+  "options": [
+   "send packets that are meant for another network / दूसरे नेटवर्क के लिए भेजे जाने वाले पैकेट भेजने के लिए",
+   "translate domain names into IP addresses / डोमेन नामों को IP पतों में बदलने के लिए",
+   "assign an IP address to the host / होस्ट को IP पता देने के लिए",
+   "store the MAC address of the host / होस्ट का MAC पता संग्रहित करने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A host sends a packet to its default gateway when the destination IP lies outside its own subnet, because only a router can reach other networks.\n\nजब गंतव्य IP अपने ही सबनेट से बाहर होता है तब होस्ट पैकेट अपने डिफ़ॉल्ट गेटवे को भेजता है, क्योंकि दूसरे नेटवर्क तक केवल राउटर पहुँच सकता है।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "The loopback address in IPv4 is:\n\nIPv4 में लूपबैक पता है:",
+  "options": [
+   "127.0.0.1 / 127.0.0.1",
+   "169.254.0.1 / 169.254.0.1",
+   "255.255.255.255 / 255.255.255.255",
+   "0.0.0.0 / 0.0.0.0",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The loopback address 127.0.0.1 always points to the machine itself and is used to test the local TCP/IP stack without touching the network.\n\nलूपबैक पता 127.0.0.1 सदैव उसी मशीन की ओर इंगित करता है और नेटवर्क पर जाए बिना स्थानीय TCP/IP स्टैक जाँचने के लिए प्रयोग होता है।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "Which DNS record type maps a domain name to an IPv4 address?\n\nकौन-सा DNS रिकॉर्ड प्रकार किसी डोमेन नाम को IPv4 पते से जोड़ता है?",
+  "options": [
+   "MX record / एमएक्स रिकॉर्ड",
+   "TXT record / टीएक्सटी रिकॉर्ड",
+   "CNAME record / सीनेम रिकॉर्ड",
+   "A record / ए रिकॉर्ड",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "An A (address) record holds the IPv4 address of a domain name. MX is for mail servers and CNAME is an alias for another name.\n\nA (एड्रेस) रिकॉर्ड में किसी डोमेन नाम का IPv4 पता रहता है। MX मेल सर्वर के लिए और CNAME किसी दूसरे नाम का उपनाम होता है।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "A routing table on a router stores:\n\nराउटर की राउटिंग टेबल में क्या संग्रहित रहता है?",
+  "options": [
+   "the passwords of the connected users / जुड़े हुए उपयोगकर्ताओं के पासवर्ड",
+   "the MAC address of every host in the network / नेटवर्क के प्रत्येक होस्ट का MAC पता",
+   "destination networks and the next hop for each / गंतव्य नेटवर्क और प्रत्येक के लिए अगला हॉप",
+   "the list of web pages cached by the router / राउटर द्वारा कैश की गई वेब पेजों की सूची",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A routing table maps each destination network to the next hop and outgoing interface, which is what the router needs to forward a packet.\n\nराउटिंग टेबल हर गंतव्य नेटवर्क के सामने अगला हॉप और बाहर जाने वाला इंटरफ़ेस लिखती है, यही जानकारी राउटर को पैकेट आगे भेजने के लिए चाहिए।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "The length of an IPv6 address is:\n\nIPv6 पते की लंबाई होती है:",
+  "options": [
+   "32 bits / 32 बिट",
+   "64 bits / 64 बिट",
+   "128 bits / 128 बिट",
+   "256 bits / 256 बिट",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "An IPv4 address is 32 bits long. IPv6 was created with 128 bits so that addresses would not run out.\n\nIPv4 पता 32 बिट का होता है। IPv6 को 128 बिट का बनाया गया ताकि पते समाप्त न हों।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "Which protocol is used to find the MAC address that belongs to a known IP address on a local network?\n\nस्थानीय नेटवर्क पर किसी ज्ञात IP पते का MAC पता जानने के लिए कौन-सा प्रोटोकॉल प्रयोग होता है?",
+  "options": [
+   "DNS / डीएनएस",
+   "DHCP / डीएचसीपी",
+   "ARP / एआरपी",
+   "ICMP / आईसीएमपी",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "ARP broadcasts a request asking which device owns a given IP address, and the owner replies with its MAC address so the frame can be addressed locally.\n\nARP यह पूछते हुए प्रसारित करता है कि दिया गया IP पता किस उपकरण का है, और वह उपकरण अपना MAC पता बताकर जवाब देता है ताकि फ्रेम स्थानीय रूप से भेजी जा सके।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "A subnet mask of 255.255.255.192 provides how many usable host addresses per subnet?\n\nसबनेट मास्क 255.255.255.192 प्रत्येक सबनेट में कितने उपयोगी होस्ट पते देता है?",
+  "options": [
+   "30 / 30",
+   "62 / 62",
+   "64 / 64",
+   "126 / 126",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The mask 255.255.255.192 is /26: 2 host bits remain, so each subnet has 2^6 = 64 addresses, of which 2 are reserved for network and broadcast, leaving 62 for hosts.\n\nमास्क 255.255.255.192 यानी /26 में होस्ट के लिए 6 बिट बचते हैं, इसलिए हर सबनेट में 2^6 = 64 पते होते हैं, जिनमें से 2 नेटवर्क और ब्रॉडकास्ट के लिए रहते हैं, यानी 62 होस्ट के लिए।"
+ },
+ {
+  "section": "IP Addressing and Routing",
+  "type": "MCQ",
+  "text": "Which routing metric simply counts the number of routers a packet must pass through to reach its destination?\n\nकौन-सा राउटिंग मीट्रिक केवल उन राउटरों की संख्या गिनता है जिनसे होकर पैकेट को गंतव्य तक पहुँचना है?",
+  "options": [
+   "Load / लोड",
+   "Hop count / हॉप काउंट",
+   "Bandwidth / बैंडविड्थ",
+   "Delay / विलंब",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Hop count is the number of routers between source and destination, and it is the metric RIP uses to choose the shortest path.\n\nहॉप काउंट स्रोत और गंतव्य के बीच आने वाले राउटरों की संख्या है, और RIP सबसे छोटा मार्ग चुनने के लिए इसी मीट्रिक का उपयोग करता है।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "Which access method does wired Ethernet use to handle collisions?\n\nवायर्ड ईथरनेट टकरावों को संभालने के लिए कौन-सी एक्सेस विधि प्रयोग करता है?",
+  "options": [
+   "Token passing / टोकन पासिंग",
+   "Polling / पोलिंग",
+   "CSMA/CA / सीएसएमए/सीए",
+   "CSMA/CD / सीएसएमए/सीडी",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Wired Ethernet uses Carrier Sense Multiple Access with Collision Detection: stations listen before sending and stop as soon as a collision is detected.\n\nवायर्ड ईथरनेट कैरियर सेंस मल्टीपल एक्सेस विद कोलिज़न डिटेक्शन (CSMA/CD) प्रयोग करता है: स्टेशन भेजने से पहले सुनते हैं और टकराव पकड़ते ही रुक जाते हैं।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "A single parity bit added to a block of data can:\n\nडेटा के एक ब्लॉक में जोड़ा गया एकल पैरिटी बिट क्या कर सकता है?",
+  "options": [
+   "detect and correct any number of errors / कितनी भी संख्या में त्रुटियाँ पहचान और सुधार सकता है",
+   "detect a single-bit error but not correct it / एकल-बिट त्रुटि पहचान सकता है, पर उसे सुधार नहीं सकता",
+   "compress the data before sending / भेजने से पहले डेटा को संपीड़ित कर सकता है",
+   "correct a single-bit error / एकल-बिट त्रुटि सुधार सकता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "One parity bit makes the number of 1s even or odd. It can flag a single-bit error but cannot say which bit is wrong, so it cannot correct it.\n\nएक पैरिटी बिट 1 की संख्या को सम या विषम बनाता है। यह एकल-बिट त्रुटि बता सकता है पर यह नहीं बता सकता कि कौन-सा बिट गलत है, इसलिए सुधार नहीं कर सकता।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "In the stop-and-wait ARQ protocol, the sender:\n\nस्टॉप-एंड-वेट ARQ प्रोटोकॉल में प्रेषक:",
+  "options": [
+   "retransmits every frame three times / प्रत्येक फ्रेम तीन बार दोबारा भेजता है",
+   "never waits for an acknowledgement / कभी स्वीकृति की प्रतीक्षा नहीं करता",
+   "sends one frame and waits for its acknowledgement before sending the next / एक फ्रेम भेजकर उसकी स्वीकृति की प्रतीक्षा करता है, फिर अगला भेजता है",
+   "sends all frames at once and waits at the end / सभी फ्रेम एक साथ भेजकर अंत में प्रतीक्षा करता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In stop-and-wait ARQ the sender transmits one frame, starts a timer and waits for its acknowledgement before sending the next, which is simple but slow.\n\nस्टॉप-एंड-वेट ARQ में प्रेषक एक फ्रेम भेजकर टाइमर चालू करता है और उसकी स्वीकृति आने तक रुकता है, फिर अगला भेजता है; यह सरल है पर धीमा।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "Which framing technique inserts an extra byte when the flag pattern happens to appear inside the data?\n\nकौन-सी फ्रेमिंग तकनीक तब एक अतिरिक्त बाइट डालती है जब फ्लैग पैटर्न संयोग से डेटा के भीतर आ जाए?",
+  "options": [
+   "Bit stuffing / बिट स्टफिंग",
+   "Character counting / कैरेक्टर काउंटिंग",
+   "Byte stuffing / बाइट स्टफिंग",
+   "Fragmentation / फ्रैगमेंटेशन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Byte stuffing adds an escape byte before any byte in the data that happens to equal the flag byte, so the receiver never mistakes data for a frame boundary.\n\nबाइट स्टफिंग डेटा में जो बाइट फ्लैग बाइट के बराबर हो उससे पहले एक एस्केप बाइट डाल देती है, जिससे प्राप्तकर्ता डेटा को फ्रेम की सीमा नहीं समझता।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "The maximum length of a single twisted pair segment in a 10BaseT Ethernet network is about:\n\n10BaseT ईथरनेट नेटवर्क में एक ट्विस्टेड पेयर सेगमेंट की अधिकतम लंबाई लगभग कितनी होती है?",
+  "options": [
+   "10 metres / 10 मीटर",
+   "1 kilometre / 1 किलोमीटर",
+   "500 metres / 500 मीटर",
+   "100 metres / 100 मीटर",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "10BaseT runs at 10 Mbps over twisted pair cable and allows a segment of about 100 metres, which is why structured cabling limits runs to 100 m.\n\n10BaseT ट्विस्टेड पेयर केबल पर 10 Mbps देता है और एक सेगमेंट लगभग 100 मीटर तक चलता है, इसलिए संरचित केबलिंग में लंबाई 100 मीटर तक सीमित रखी जाती है।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "Which error-detecting technique treats the data as a polynomial and divides it by a generator polynomial?\n\nकौन-सी त्रुटि-पहचान तकनीक डेटा को बहुपद (पॉलिनोमियल) मानकर उसे जनरेटर बहुपद से विभाजित करती है?",
+  "options": [
+   "Echo check / इको चेक",
+   "Parity check / पैरिटी चेक",
+   "Checksum / चेकसम",
+   "Cyclic redundancy check (CRC) / साइक्लिक रिडंडेंसी चेक (CRC)",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "CRC appends the remainder of a polynomial division of the data by a fixed generator polynomial, and the receiver repeats the division to spot errors.\n\nCRC डेटा को एक निश्चित जनरेटर बहुपद से विभाजित करके शेषफल जोड़ता है, और प्राप्तकर्ता वही विभाजन दोहराकर त्रुटि पकड़ लेता है।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "The Hamming code is used to:\n\nहैमिंग कोड का उपयोग किया जाता है:",
+  "options": [
+   "encrypt data during transmission / संचरण के दौरान डेटा एन्क्रिप्ट करने के लिए",
+   "detect and correct single-bit errors / एकल-बिट त्रुटियों को पहचानने और सुधारने के लिए",
+   "compress data before transmission / संचरण से पहले डेटा संपीड़ित करने के लिए",
+   "assign IP addresses to hosts / होस्टों को IP पते देने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Hamming code adds several parity bits at defined positions so the receiver can locate and flip a single wrong bit, not just detect it.\n\nहैमिंग कोड निर्धारित स्थानों पर कई पैरिटी बिट जोड़ता है, जिससे प्राप्तकर्ता एक गलत बिट को पहचानकर बदल भी सकता है, केवल पहचान ही नहीं।"
+ },
+ {
+  "section": "Data Link Layer and Error Control",
+  "type": "MCQ",
+  "text": "A sliding window protocol:\n\nस्लाइडिंग विंडो प्रोटोकॉल:",
+  "options": [
+   "allows several frames to be in transit before an acknowledgement arrives / स्वीकृति आने से पहले कई फ्रेमों को मार्ग में रहने देता है",
+   "allows only one frame at a time / एक समय में केवल एक फ्रेम की अनुमति देता है",
+   "removes the need for sequence numbers / अनुक्रम संख्याओं की आवश्यकता समाप्त कर देता है",
+   "works only on wireless links / केवल वायरलेस लिंक पर काम करता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A sliding window lets the sender have several unacknowledged frames in transit, which keeps the link busy and raises throughput.\n\nस्लाइडिंग विंडो प्रेषक को कई ऐसे फ्रेम मार्ग में रखने देती है जिनकी स्वीकृति अभी नहीं आई, जिससे लिंक व्यस्त रहता है और थ्रूपुट बढ़ता है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "HTTPS, the secure version of HTTP, uses which default port?\n\nHTTP का सुरक्षित रूप HTTPS कौन-सा डिफ़ॉल्ट पोर्ट प्रयोग करता है?",
+  "options": [
+   "22 / 22",
+   "80 / 80",
+   "443 / 443",
+   "8080 / 8080",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "HTTPS runs HTTP over TLS, and port 443 is its default. Port 80 is plain HTTP and 22 is SSH.\n\nHTTPS, HTTP को TLS के ऊपर चलाता है और उसका डिफ़ॉल्ट पोर्ट 443 है। पोर्ट 80 सादा HTTP और 22 SSH है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "A cookie is:\n\nकुकी क्या है?",
+  "options": [
+   "the unique address of a network card / नेटवर्क कार्ड का अद्वितीय पता",
+   "a type of network cable / एक प्रकार की नेटवर्क केबल",
+   "a program that spreads between computers / वह प्रोग्राम जो कंप्यूटरों के बीच फैलता है",
+   "a small piece of data stored on the client by the browser to remember state between requests / अनुरोधों के बीच स्थिति याद रखने के लिए ब्राउज़र द्वारा क्लाइंट पर संग्रहित डेटा का छोटा टुकड़ा",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A cookie is a small text value the server asks the browser to store, and the browser sends it back with later requests so the site can recognise the session.\n\nकुकी एक छोटा टेक्स्ट मान है जिसे सर्वर ब्राउज़र से संग्रहित करवाता है, और ब्राउज़र उसे आगे के अनुरोधों में वापस भेजता है ताकि साइट सत्र पहचान सके।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "A web browser is:\n\nवेब ब्राउज़र क्या है?",
+  "options": [
+   "a protocol used to send email / ईमेल भेजने के लिए प्रयोग होने वाला प्रोटोकॉल",
+   "software that stores web pages for a website / वह सॉफ्टवेयर जो वेबसाइट के वेब पेज संग्रहित करता है",
+   "client software that requests web pages from a web server and displays them / वह क्लाइंट सॉफ्टवेयर जो वेब सर्वर से वेब पेज माँगता है और उन्हें दिखाता है",
+   "a device that connects two networks / वह उपकरण जो दो नेटवर्क जोड़ता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A browser is client software: it sends a request for a page to a web server and renders the HTML it gets back. The server stores and serves the pages.\n\nब्राउज़र क्लाइंट सॉफ्टवेयर है: यह वेब सर्वर को पेज का अनुरोध भेजता है और मिले HTML को दिखाता है। पेजों को संग्रहित और परोसने का काम सर्वर का है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "Which protocol automatically assigns IP addresses to devices on a network?\n\nकौन-सा प्रोटोकॉल नेटवर्क के उपकरणों को स्वतः IP पते प्रदान करता है?",
+  "options": [
+   "ARP / एआरपी",
+   "DHCP / डीएचसीपी",
+   "FTP / एफटीपी",
+   "DNS / डीएनएस",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "DHCP hands out IP addresses, subnet masks, gateways and DNS servers automatically when a device joins the network.\n\nDHCP किसी उपकरण के नेटवर्क से जुड़ते ही उसे IP पता, सबनेट मास्क, गेटवे और DNS सर्वर स्वतः दे देता है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "The default port number used by HTTP is:\n\nHTTP द्वारा प्रयोग किया जाने वाला डिफ़ॉल्ट पोर्ट नंबर है:",
+  "options": [
+   "21 / 21",
+   "25 / 25",
+   "80 / 80",
+   "110 / 110",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "HTTP uses port 80 by default. Port 21 is FTP, 25 is SMTP and 110 is POP3.\n\nHTTP डिफ़ॉल्ट रूप से पोर्ट 80 प्रयोग करता है। पोर्ट 21 FTP, 25 SMTP और 110 POP3 है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "HTML is used to:\n\nHTML का उपयोग किया जाता है:",
+  "options": [
+   "assign addresses to network devices / नेटवर्क उपकरणों को पते देने के लिए",
+   "create and structure web pages / वेब पेज बनाने और उनकी संरचना करने के लिए",
+   "encrypt data sent over the Internet / इंटरनेट पर भेजे जाने वाले डेटा को एन्क्रिप्ट करने के लिए",
+   "compress images for the web / वेब के लिए चित्रों को संपीड़ित करने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "HTML uses fixed tags to mark up headings, paragraphs, links and images, which the browser renders as a web page.\n\nHTML निश्चित टैगों से शीर्षक, अनुच्छेद, लिंक और चित्रों को चिह्नित करता है, जिन्हें ब्राउज़र वेब पेज के रूप में दिखाता है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "Which protocol is used to send an email from a mail client to the mail server?\n\nमेल क्लाइंट से मेल सर्वर तक ईमेल भेजने के लिए कौन-सा प्रोटोकॉल प्रयोग होता है?",
+  "options": [
+   "SMTP / एसएमटीपी",
+   "SNMP / एसएनएमपी",
+   "IMAP / आईमैप",
+   "POP3 / पीओपी3",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "SMTP (Simple Mail Transfer Protocol) carries outgoing mail from the client to its mail server and between servers.\n\nSMTP (सिंपल मेल ट्रांसफर प्रोटोकॉल) क्लाइंट से मेल सर्वर तक और सर्वरों के बीच जाने वाला मेल ले जाता है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "Which pair of protocols is used by a mail client to download mail from the server?\n\nमेल क्लाइंट सर्वर से मेल डाउनलोड करने के लिए किन दो प्रोटोकॉल का प्रयोग करता है?",
+  "options": [
+   "FTP and Telnet / एफटीपी और टेलनेट",
+   "POP3 and IMAP / पीओपी3 और आईमैप",
+   "SMTP and HTTP / एसएमटीपी और एचटीटीपी",
+   "DNS and DHCP / डीएनएस और डीएचसीपी",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "POP3 downloads mail to the device and IMAP keeps it on the server and syncs it. SMTP is only for sending.\n\nPOP3 मेल को डिवाइस पर डाउनलोड करता है और IMAP उसे सर्वर पर रखकर सिंक करता है। SMTP केवल भेजने के लिए है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "Which protocol provides secure remote login to another computer over an encrypted connection?\n\nकौन-सा प्रोटोकॉल एन्क्रिप्टेड कनेक्शन के माध्यम से किसी दूसरे कंप्यूटर पर सुरक्षित रिमोट लॉगिन देता है?",
+  "options": [
+   "SSH / एसएसएच",
+   "FTP / एफटीपी",
+   "Telnet / टेलनेट",
+   "SNMP / एसएनएमपी",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "SSH encrypts the whole session, including the password, while Telnet sends everything in plain text. That is why SSH replaced Telnet for remote login.\n\nSSH पूरे सत्र को, पासवर्ड सहित, एन्क्रिप्ट करता है, जबकि टेलनेट सब कुछ सादे टेक्स्ट में भेजता है। इसीलिए रिमोट लॉगिन में SSH ने टेलनेट की जगह ली।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "The File Transfer Protocol (FTP) is used to:\n\nफाइल ट्रांसफर प्रोटोकॉल (FTP) किस लिए प्रयोग होता है?",
+  "options": [
+   "convert domain names to IP addresses / डोमेन नामों को IP पतों में बदलने के लिए",
+   "assign IP addresses / IP पते देने के लिए",
+   "send and receive email / ईमेल भेजने और प्राप्त करने के लिए",
+   "transfer files between computers over a network / नेटवर्क पर कंप्यूटरों के बीच फाइलें स्थानांतरित करने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "FTP is a file transfer protocol: it opens a control connection and a data connection between a client and a server to send or receive files.\n\nFTP एक फाइल ट्रांसफर प्रोटोकॉल है: यह क्लाइंट और सर्वर के बीच फाइलें भेजने या लेने के लिए एक कंट्रोल कनेक्शन और एक डेटा कनेक्शन खोलता है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "In the URL https://hariprep.onrender.com/mock/abc, the domain name part is:\n\nURL https://hariprep.onrender.com/mock/abc में डोमेन नाम वाला भाग है:",
+  "options": [
+   "hariprep.onrender.com / hariprep.onrender.com",
+   "onrender / onrender",
+   "https / https",
+   "/mock/abc / /mock/abc",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "In https://hariprep.onrender.com/mock/abc the scheme is https, the domain name is hariprep.onrender.com and /mock/abc is the path.\n\nhttps://hariprep.onrender.com/mock/abc में स्कीम https है, डोमेन नाम hariprep.onrender.com है और /mock/abc पथ है।"
+ },
+ {
+  "section": "Internet, Web and Application Protocols",
+  "type": "MCQ",
+  "text": "XML is mainly designed to:\n\nXML मुख्य रूप से किसके लिए बनाया गया है?",
+  "options": [
+   "display web pages in a browser / ब्राउज़र में वेब पेज दिखाने के लिए",
+   "detect errors in network cables / नेटवर्क केबलों में त्रुटियाँ पहचानने के लिए",
+   "speed up the transfer of files / फाइलों के स्थानांतरण को तेज करने के लिए",
+   "store and transport data using user-defined tags / उपयोगकर्ता द्वारा परिभाषित टैगों के साथ डेटा संग्रहित और स्थानांतरित करने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "XML has no fixed tag set: the author defines the tags, so it is used to store and exchange structured data between systems.\n\nXML में टैग तय नहीं होते: टैग लेखक स्वयं परिभाषित करता है, इसलिए इसका उपयोग प्रणालियों के बीच संरचित डेटा संग्रहित और साझा करने के लिए होता है।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "A Trojan horse is malware that:\n\nट्रोजन हॉर्स ऐसा मैलवेयर है जो:",
+  "options": [
+   "copies itself into every file on a disk / स्वयं को डिस्क की हर फाइल में नकल कर लेता है",
+   "repairs damaged system files / क्षतिग्रस्त सिस्टम फाइलों की मरम्मत करता है",
+   "hides inside software that appears to be legitimate / ऐसे सॉफ्टवेयर के भीतर छिपा रहता है जो वैध दिखता है",
+   "only displays unwanted advertisements / केवल अनचाहे विज्ञापन दिखाता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A Trojan horse looks like useful software, so the user installs it, and then it runs the attacker's hidden code.\n\nट्रोजन हॉर्स काम की सॉफ्टवेयर जैसा दिखता है, इसलिए उपयोगकर्ता उसे इंस्टॉल कर लेता है, और फिर वह हमलावर का छिपा हुआ कोड चलाता है।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "A firewall is used to:\n\nफ़ायरवॉल का उपयोग किया जाता है:",
+  "options": [
+   "control incoming and outgoing network traffic according to rules / नियमों के अनुसार आने-जाने वाले नेटवर्क ट्रैफिक को नियंत्रित करने के लिए",
+   "assign IP addresses to computers / कंप्यूटरों को IP पते देने के लिए",
+   "store backup copies of web pages / वेब पेजों की बैकअप प्रतियाँ संग्रहित करने के लिए",
+   "increase the speed of a network connection / नेटवर्क कनेक्शन की गति बढ़ाने के लिए",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A firewall sits between the network and the outside world and allows or blocks traffic by rules on address, port and protocol.\n\nफ़ायरवॉल नेटवर्क और बाहरी दुनिया के बीच रहता है और पता, पोर्ट तथा प्रोटोकॉल के नियमों से ट्रैफिक को अनुमति या मनाही देता है।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "In HTTPS, the data exchanged between the browser and the server is protected by:\n\nHTTPS में ब्राउज़र और सर्वर के बीच आदान-प्रदान होने वाला डेटा किसके द्वारा सुरक्षित रहता है?",
+  "options": [
+   "TLS/SSL encryption / टीएलएस/एसएसएल एन्क्रिप्शन",
+   "a cookie set by the server / सर्वर द्वारा सेट की गई कुकी",
+   "a firewall on the client / क्लाइंट पर लगा फ़ायरवॉल",
+   "compression only / केवल कम्प्रेशन",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 0,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "HTTPS runs HTTP inside TLS (formerly SSL), which encrypts the traffic and lets the browser verify the server's certificate.\n\nHTTPS, HTTP को TLS (पहले SSL) के भीतर चलाता है, जो ट्रैफिक को एन्क्रिप्ट करता है और ब्राउज़र को सर्वर का प्रमाणपत्र जाँचने देता है।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "Phishing is an attack in which the attacker:\n\nफिशिंग एक ऐसा हमला है जिसमें हमलावर:",
+  "options": [
+   "physically steals a computer from an office / कार्यालय से कंप्यूटर चुरा लेता है",
+   "guesses a password by trying every combination / हर संभावित संयोजन आज़माकर पासवर्ड का अनुमान लगाता है",
+   "floods a server with traffic until it stops responding / सर्वर पर इतना ट्रैफिक डालता है कि वह जवाब देना बंद कर दे",
+   "tricks a user into revealing passwords or personal details through fake messages or websites / नकली संदेशों या वेबसाइटों के जरिए उपयोगकर्ता से पासवर्ड या निजी जानकारी उगलवा लेता है",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "Phishing is social engineering: a fake email, message or login page pushes the user to type a password or card details that go to the attacker.\n\nफिशिंग सोशल इंजीनियरिंग है: नकली ईमेल, संदेश या लॉगिन पेज उपयोगकर्ता से पासवर्ड या कार्ड की जानकारी टाइप करवाता है जो हमलावर के पास चली जाती है।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "The main law in India that deals with cyber crimes and electronic records is:\n\nभारत में साइबर अपराधों और इलेक्ट्रॉनिक अभिलेखों से संबंधित मुख्य कानून है:",
+  "options": [
+   "The Right to Information Act, 2005 / सूचना का अधिकार अधिनियम, 2005",
+   "The Companies Act, 2013 / कंपनी अधिनियम, 2013",
+   "The Information Technology Act, 2000 / सूचना प्रौद्योगिकी अधिनियम, 2000",
+   "The Consumer Protection Act, 2019 / उपभोक्ता संरक्षण अधिनियम, 2019",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 2,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "The Information Technology Act, 2000 is India's main cyber law; it covers electronic records, digital signatures and offences such as unauthorised access.\n\nसूचना प्रौद्योगिकी अधिनियम, 2000 भारत का मुख्य साइबर कानून है; इसमें इलेक्ट्रॉनिक अभिलेख, डिजिटल हस्ताक्षर और अनधिकृत पहुँच जैसे अपराध आते हैं।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "Which practice best protects an online account?\n\nकौन-सा तरीका किसी ऑनलाइन खाते की सबसे अच्छी सुरक्षा करता है?",
+  "options": [
+   "Sharing the password with friends / मित्रों के साथ पासवर्ड साझा करना",
+   "Using the same password on every site / हर साइट पर एक ही पासवर्ड रखना",
+   "A long unique password together with two-factor authentication / लंबा अनोखा पासवर्ड और साथ में दो-चरणीय प्रमाणीकरण",
+   "Using only your date of birth as the password / पासवर्ड के रूप में केवल जन्मतिथि रखना",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 3,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A long unique password resists guessing and reuse, and two-factor authentication means a stolen password alone is not enough to sign in.\n\nलंबा अनोखा पासवर्ड अनुमान और दोबारा उपयोग से बचाता है, और दो-चरणीय प्रमाणीकरण का अर्थ है कि केवल चोरी हुआ पासवर्ड साइन इन के लिए पर्याप्त नहीं होता।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "Which of the following is a denial-of-service (DoS) attack?\n\nनिम्नलिखित में से कौन डिनायल-ऑफ-सर्विस (DoS) हमला है?",
+  "options": [
+   "reading a file without permission / बिना अनुमति फाइल पढ़ना",
+   "sending so many requests to a server that genuine users cannot use it / सर्वर पर इतने अनुरोध भेजना कि वास्तविक उपयोगकर्ता उसका उपयोग न कर सकें",
+   "installing a program that shows advertisements / विज्ञापन दिखाने वाला प्रोग्राम इंस्टॉल करना",
+   "guessing a weak password / कमजोर पासवर्ड का अनुमान लगाना",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A DoS attack exhausts a server's resources with a flood of requests so that real users cannot get service. It does not need stolen passwords.\n\nDoS हमला अनुरोधों की बाढ़ से सर्वर के संसाधन समाप्त कर देता है, जिससे वास्तविक उपयोगकर्ताओं को सेवा नहीं मिलती। इसमें चोरी हुए पासवर्ड की जरूरत नहीं होती।"
+ },
+ {
+  "section": "Network Security",
+  "type": "MCQ",
+  "text": "Which malware spreads from computer to computer on its own, without attaching itself to a host file?\n\nकौन-सा मैलवेयर बिना किसी होस्ट फाइल से चिपके, स्वयं एक कंप्यूटर से दूसरे कंप्यूटर तक फैलता है?",
+  "options": [
+   "Virus / वायरस",
+   "Worm / वर्म",
+   "Logic bomb / लॉजिक बम",
+   "Trojan horse / ट्रोजन हॉर्स",
+   "Not attempting (no negative marking) / उत्तर नहीं देना (नकारात्मक अंकन नहीं)"
+  ],
+  "answer": 1,
+  "marks": 1,
+  "neg": 0.33,
+  "explanation": "A worm is self-contained: it spreads across the network on its own, while a virus needs a host file and a user action to spread.\n\nवर्म अपने आप में पूरा होता है: वह स्वयं नेटवर्क पर फैलता है, जबकि वायरस को फैलने के लिए होस्ट फाइल और उपयोगकर्ता की क्रिया चाहिए।"
+ }
 ]

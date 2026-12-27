@@ -2,7 +2,7 @@
 // Five options per question like the BPSC paper, where E means "not attempting";
 // tests.skip_opt tells the grader to score the last option as unattempted.
 const sync=require('./sync');
-const VER='c1';
+const VER='c2';
 const SLUG='bpsc-tre-4-computer-science-computer-networks-mock-1';
 const TITLE='BPSC TRE 4.0 Computer Science: Computer Networks Mock 1 (80 Qs)';
 module.exports=async db=>{

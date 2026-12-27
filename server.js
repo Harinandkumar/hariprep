@@ -283,11 +283,11 @@ app.get('/mock/:slug/start',need,A(async(q,r)=>{const t=await db.get('SELECT * F
 const own=(q,id)=>db.get('SELECT * FROM attempts WHERE id=? AND user_id=?',[id,q.session.user.id]);
 app.get('/attempt/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(a.submitted)return r.redirect('/result/'+a.id);
  const t=await db.get('SELECT t.*,e.name en,e.ui_type FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.id=?',[a.test_id]);
- const qs=(await db.all('SELECT id,section,type,text,options,marks,neg FROM questions WHERE test_id=? ORDER BY id',[t.id])).map(x=>({...x,options:JSON.parse(x.options||'[]')}));
+ const qs=(await db.all('SELECT id,section,type,text,options,marks,neg FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[t.id])).map(x=>({...x,options:JSON.parse(x.options||'[]')}));
  const left=Math.max(0,t.duration*60-Math.floor((Date.now()-N(a.started))/1000));
  r.render('player',{t,qs,a,left,saved:JSON.parse(a.answers||'{}'),TH:THEMES[t.ui_type]||THEMES.gate,secTimes:t.sec_times?JSON.parse(t.sec_times):null})}));
 app.post('/attempt/:id/save',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||a.submitted)return r.sendStatus(400);await db.run('UPDATE attempts SET answers=?,times=? WHERE id=?',[JSON.stringify(q.body.answers||{}),q.body.times?JSON.stringify(q.body.times):(a.times||null),a.id]);r.json({ok:1})}));
-async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[testId]);const tr=await db.get('SELECT skip_opt FROM tests WHERE id=?',[testId]);const sk=tr&&N(tr.skip_opt)?1:0;let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
+async function score(testId,answers){const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[testId]);const tr=await db.get('SELECT skip_opt FROM tests WHERE id=?',[testId]);const sk=tr&&N(tr.skip_opt)?1:0;let s=0;const det=qs.map(x=>{const g=answers[x.id];const ans=JSON.parse(x.answer);let st='skipped',m=0;
  const nopt=(()=>{try{return JSON.parse(x.options||'[]').length}catch(e){return 0}})();
  const noTry=sk&&nopt>1&&g!==undefined&&g!==null&&g!==''&&+g===nopt-1;
  if(!noTry&&g!==undefined&&g!==null&&g!==''&&!(Array.isArray(g)&&!g.length)){let ok=false;
@@ -300,7 +300,8 @@ async function finish(a,posted,times){const t=await db.get('SELECT * FROM tests 
  await db.run('UPDATE attempts SET answers=?,score=?,submitted=?,detail=?,times=?,share=? WHERE id=?',[JSON.stringify(use),res.score,Date.now(),JSON.stringify(res.det),tm,share,a.id])}
 app.post('/attempt/:id/submit',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(!a.submitted)await finish(a,q.body.answers,q.body.times);r.json({ok:1,url:'/result/'+a.id})}));
 app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||!a.submitted)return r.redirect('/dashboard');const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);
- const det=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
+ const detAll=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
+ const detById={};detAll.forEach(d=>{detById[d.id]=d});const det=qs.map(x=>detById[x.id]).filter(Boolean);
  const sec={};det.forEach(d=>{sec[d.section]=sec[d.section]||{correct:0,wrong:0,skipped:0,score:0};sec[d.section][d.st]++;sec[d.section].score+=d.m});
  const rank=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND score>?',[t.id,a.score]);const tot=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
  const ag=await db.get('SELECT count(*) c, avg(score) av FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
@@ -467,7 +468,7 @@ app.post('/admin/import',need,adm,A(async(q,r)=>{const rows=parseCSV(q.body.csv|
   const x=qrow({type,options:c.slice(3,7).join('\n'),answer:c[7]});if(type!=='NAT'&&(x.opts.length<2||[].concat(x.ans).some(a=>a<0||a>=x.opts.length)))throw 0;
   await db.run('INSERT INTO questions(test_id,section,type,text,options,answer,marks,neg) VALUES(?,?,?,?,?,?,?,?)',[tid,c[0].trim(),type,c[2].trim(),JSON.stringify(x.opts),JSON.stringify(x.ans),N(c[8])||1,N(c[9])||0]);ok++}catch(e){bad.push(i+1)}}
  r.redirect('/admin?m='+encodeURIComponent(`Imported ${ok} questions`+(bad.length?`, skipped rows: ${bad.join(',')}`:'')))}));
-app.get('/admin/test/:id',need,adm,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE id=?',[q.params.id]);if(!t)return r.sendStatus(404);r.render('admin_test',{t,qs:await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY id',[t.id]),title:'Admin test'})}));
+app.get('/admin/test/:id',need,adm,A(async(q,r)=>{const t=await db.get('SELECT * FROM tests WHERE id=?',[q.params.id]);if(!t)return r.sendStatus(404);r.render('admin_test',{t,qs:await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[t.id]),title:'Admin test'})}));
 app.post('/admin/question/:id/delete',need,adm,A(async(q,r)=>{const x=await db.get('SELECT test_id FROM questions WHERE id=?',[q.params.id]);await db.run('DELETE FROM questions WHERE id=?',[q.params.id]);r.redirect('/admin/test/'+(x?x.test_id:''))}));
 app.post('/admin/post',need,adm,A(async(q,r)=>{const b=q.body;await db.run('INSERT INTO posts(slug,title,excerpt,body,created) VALUES(?,?,?,?,?)',[b.slug.trim(),b.title,b.excerpt,b.body,Date.now()]);r.redirect('/admin?m=Post added')}));
 // ---- blog admin ----
@@ -571,7 +572,7 @@ app.get('/previous-year-papers',A(async(q,r)=>{const list=await pyqList();const 
  r.render('pyq-index',{groups,count:list.length,title:'Previous Year Question Papers with Answer Keys, Exam-wise | '+SITE,desc:'Exam-wise list of previous year papers you can attempt free, each with its conducting body and official answer key. Only papers published by the authority are listed.',canon:BASE+'/previous-year-papers',ld:null})}));
 app.get('/previous-year-papers/:slug',A(async(q,r)=>{const o=EM.OFFICIAL[q.params.slug];if(!o)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
  const t=await db.get('SELECT t.*,e.name en,e.slug es FROM tests t JOIN exams e ON e.id=t.exam_id WHERE t.slug=?',[q.params.slug]);if(!t)return r.status(404).render('msg',{h:tr(q,'pg_404_h')});
- const qs=await db.all('SELECT id,section,type,marks,neg,answer FROM questions WHERE test_id=? ORDER BY id',[t.id]);
+ const qs=await db.all('SELECT id,section,type,marks,neg,answer FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[t.id]);
  const L2='ABCDEF';const key=qs.map((x,i)=>{let a;try{a=JSON.parse(x.answer)}catch(e){a=null}let txt='';
   if(x.type==='MCQ')txt=L2[+a]||'';else if(x.type==='MSQ')txt=[].concat(a||[]).map(n=>L2[+n]).join(', ');else if(Array.isArray(a))txt=a[0]===a[1]?String(a[0]):a[0]+' to '+a[1];else txt=String(a==null?'':a);
   return{n:i+1,sec:x.section,type:x.type,ans:txt}});
