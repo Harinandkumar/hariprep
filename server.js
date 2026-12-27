@@ -301,7 +301,8 @@ async function finish(a,posted,times){const t=await db.get('SELECT * FROM tests 
 app.post('/attempt/:id/submit',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a)return r.sendStatus(404);if(!a.submitted)await finish(a,q.body.answers,q.body.times);r.json({ok:1,url:'/result/'+a.id})}));
 app.get('/result/:id',need,A(async(q,r)=>{const a=await own(q,q.params.id);if(!a||!a.submitted)return r.redirect('/dashboard');const t=await db.get('SELECT * FROM tests WHERE id=?',[a.test_id]);
  const detAll=JSON.parse(a.detail);const qs=await db.all('SELECT * FROM questions WHERE test_id=? ORDER BY COALESCE(ord,id),id',[t.id]);const total=qs.reduce((s,x)=>s+N(x.marks),0);
- const detById={};detAll.forEach(d=>{detById[d.id]=d});const det=qs.map(x=>detById[x.id]).filter(Boolean);
+ const detById={};detAll.forEach(d=>{detById[d.id]=d});
+ const det=(detAll.length===qs.length&&qs.every(x=>detById[x.id]))?qs.map(x=>detById[x.id]):qs.map((x,i)=>detAll[i]||{id:x.id,section:x.section,st:'unknown',m:0});
  const sec={};det.forEach(d=>{sec[d.section]=sec[d.section]||{correct:0,wrong:0,skipped:0,score:0};sec[d.section][d.st]++;sec[d.section].score+=d.m});
  const rank=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL AND score>?',[t.id,a.score]);const tot=await db.get('SELECT count(*) c FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
  const ag=await db.get('SELECT count(*) c, avg(score) av FROM attempts WHERE test_id=? AND submitted IS NOT NULL',[t.id]);
