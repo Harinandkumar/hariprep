@@ -8,10 +8,14 @@ const CONTACT=process.env.CONTACT_EMAIL||'harinandsingh57@gmail.com';
 const app=express();app.set('view engine','ejs');app.set('trust proxy',1);app.disable('x-powered-by');
 app.use((q,r,n)=>{r.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});if(PROD)r.set('Strict-Transport-Security','max-age=31536000');n()});
 app.use(express.urlencoded({extended:true,limit:'1mb'}));app.use(express.json({limit:'1mb'}));
+// Sessions live in the database, so a database outage must not fail the request: reads fall
+// back to "no session" and writes fail quietly. Every route that needs a session needs the
+// database anyway, and those routes answer with the maintenance page while it is down.
 class Store extends session.Store{constructor(){super()}
- get(sid,cb){db.get('SELECT data,exp FROM sessions WHERE sid=?',[sid]).then(r=>cb(null,r&&Number(r.exp)>Date.now()?JSON.parse(r.data):null)).catch(cb)}
- set(sid,s,cb){const exp=Date.now()+7*864e5;db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>db.run('INSERT INTO sessions(sid,data,exp) VALUES(?,?,?)',[sid,JSON.stringify(s),exp])).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}
- destroy(sid,cb){db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>cb&&cb()).catch(e=>cb&&cb(e))}}
+ get(sid,cb){let done=false;const fin=(v)=>{if(!done){done=true;cb(null,v)}};try{
+  db.get('SELECT data,exp FROM sessions WHERE sid=?',[sid]).then(r=>{let s=null;try{s=r&&Number(r.exp)>Date.now()?JSON.parse(r.data):null}catch(e){s=null}fin(s)}).catch(()=>fin(null))}catch(e){fin(null)}}
+ set(sid,s,cb){const exp=Date.now()+7*864e5;try{db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>db.run('INSERT INTO sessions(sid,data,exp) VALUES(?,?,?)',[sid,JSON.stringify(s),exp])).then(()=>cb&&cb()).catch(()=>cb&&cb())}catch(e){cb&&cb()}}
+ destroy(sid,cb){try{db.run('DELETE FROM sessions WHERE sid=?',[sid]).then(()=>cb&&cb()).catch(()=>cb&&cb())}catch(e){cb&&cb()}}}
 const SECRET=process.env.SESSION_SECRET||(PROD?crypto.randomBytes(32).toString('hex'):'dev-secret');
 app.use(session({store:new Store(),secret:SECRET,resave:false,saveUninitialized:false,cookie:{maxAge:7*864e5,httpOnly:true,sameSite:'lax',secure:PROD}}));
 const zlib=require('zlib');
@@ -32,6 +36,26 @@ app.use((q,r,n)=>{if(!/\bgzip\b/.test(q.get('accept-encoding')||''))return n();
  n()});
 app.locals.ver=(process.env.RENDER_GIT_COMMIT||String(Date.now())).slice(0,10);app.use(express.static('public',{maxAge:PROD?'1d':0,setHeaders:(r,p)=>{if(/\.(css|js|html)$/.test(p)&&!p.includes('/gate/'))r.setHeader('Cache-Control','no-cache')}}));
 const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
+// Run a database read, or fall back to an empty value when the database is unreachable.
+// Used by the pages that must stay readable with no database (home, blog, articles).
+const soft=async(fn,fb)=>{try{const v=await fn();return v==null?fb:v}catch(e){return fb}};
+// ---- the database is optional at boot ----
+// Neon's free compute quota can run out, and the server used to exit when the first query
+// failed, which took the whole site down. Now the server listens first, the database connects
+// in the background and keeps retrying, and only the pages that truly need rows answer with a
+// maintenance page. Everything else (home, planner, blog, articles, tutorial, legal pages)
+// stays up.
+let dbReady=false,dbErr='',dbTrying=null,dbLastTry=0;
+const DB_FREE=['/','/todo','/planner','/blog','/articles','/tutorial','/privacy','/terms','/contact','/about','/lang','/healthz','/robots.txt','/response-sheet','/answer-key','/tcs-coding','/current-affairs','/favicon.ico'];
+const dbFreePath=p=>p==='/'||DB_FREE.some(x=>x!=='/'&&(p===x||p.startsWith(x+'/')));
+app.use((q,r,n)=>{
+ if(dbReady)return n();
+ if(dbFreePath(q.path))return n();
+ if(Date.now()-dbLastTry>15000)try{bootDb()}catch(e){}
+ try{setLocals(q,r)}catch(e){}
+ try{return r.status(503).render('maint',{title:'Back in a minute | '+SITE,desc:'HariPrep is briefly unavailable while its database reconnects. The study planner and the other pages still work.',canon:BASE+q.path,ld:null,path:q.originalUrl})}catch(e){}
+ try{return r.status(503).type('text').send('HariPrep is briefly unavailable. Please try again in a minute.')}catch(e){}
+});
 // CSRF
 function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 // Turn bare URLs and site paths inside a message body into real links. Text is escaped first, then only the
@@ -40,8 +64,12 @@ function linkify(s){return escHtml(s).replace(/(^|[\s(])((?:https?:\/\/|\/(?!\/)
  var trail='';while(u.length&&/[.,;:!?)\]}'"'"'"]/.test(u.slice(-1))){trail=u.slice(-1)+trail;u=u.slice(0,-1)}
  if(!u||u==='/')return m;
  return pre+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+trail})}
-const tr=(q,k)=>langPack(((q.session&&q.session.lang)==='hi')?'hi':'en')[k];
-function setLocals(q,r){const L=r.locals;L.hasArticles=false;L.user=(q.session&&q.session.user)||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=(q.session&&q.session.lang)==='hi'?'hi':'en';L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session&&q.session.csrf}
+const tr=(q,k)=>langPack(curLang(q))[k];
+// The language choice is kept in the session and also in a plain cookie, so the switch still
+// works when the database (and with it the session store) is unavailable.
+function cookieLang(q){try{const m=String((q.headers&&q.headers.cookie)||'').match(/(?:^|;\s*)lang=(en|hi)(?:;|$)/);return m?m[1]:null}catch(e){return null}}
+function curLang(q){const s=(q.session&&q.session.lang)||cookieLang(q)||'en';return s==='hi'?'hi':'en'}
+function setLocals(q,r){const L=r.locals;L.hasArticles=false;L.user=(q.session&&q.session.user)||null;L.base=BASE;L.site=SITE;L.title=SITE+' - Free Online Mock Tests';L.desc='Free online mock tests with real exam-style interface.';L.ld=null;L.canon=BASE+q.path;L.msg=null;L.num=Number;const lg=curLang(q);L.lang=lg;const pack=langPack(lg);pack.linkify=linkify;L.L=pack;L.csrf=q.session&&q.session.csrf}
 app.use((q,r,n)=>{if(!q.session.csrf)q.session.csrf=crypto.randomBytes(16).toString('hex');r.locals.csrf=q.session.csrf;setLocals(q,r);
  if(['POST','PUT','DELETE'].includes(q.method)){const t=(q.body&&q.body._csrf)||q.get('x-csrf-token')||q.query.csrf||q.query._csrf;if(t!==q.session.csrf)return r.status(403).render('msg',{h:tr(q,'err_sess_h'),p:tr(q,'err_sess_p'),title:'Error',desc:'',ld:null,canon:BASE,user:null,msg:null,base:BASE,site:SITE})}n()});
 // rate limit (in memory; use a shared store if you run several instances)
@@ -51,7 +79,9 @@ app.use((q,r,n)=>{setLocals(q,r);n()});
 // Does the Articles section have anything published? Drives the nav link and keeps an empty section out of the index.
 const artCache={n:0,t:0};
 app.use(A(async(q,r,n)=>{if(q.method!=='GET')return n();try{if(Date.now()-artCache.t>20000){const c=await db.get("SELECT count(*) c FROM articles WHERE status='published'");artCache.n=Number(c&&c.c)||0;artCache.t=Date.now()}r.locals.hasArticles=artCache.n>0}catch(e){r.locals.hasArticles=false}n()}));
-app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
+app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;
+ try{r.cookie('lang',c,{maxAge:365*864e5,httpOnly:false,sameSite:'lax',path:'/'})}catch(e){}
+ let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
 const need=(q,r,n)=>q.session.user?n():r.redirect('/login?next='+encodeURIComponent(q.originalUrl));
 const adm=(q,r,n)=>q.session.user&&q.session.user.role==='admin'?n():r.status(403).render('msg',{h:tr(q,'err_admin_h')});
 const THEMES={
@@ -64,14 +94,14 @@ const THEMES={
 const N=Number,fix=x=>Math.round(x*100)/100;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const examsQ='SELECT e.*,(SELECT count(*) FROM tests t WHERE t.exam_id=e.id) n FROM exams e ORDER BY e.id';
-app.get('/',A(async(q,r)=>{const exams=await db.all(examsQ);const posts=await db.all("SELECT slug,title,excerpt FROM posts WHERE (status IS NULL OR status='published') ORDER BY COALESCE(published,created) DESC LIMIT 3");
+app.get('/',A(async(q,r)=>{const exams=await soft(()=>db.all(examsQ),[]);const posts=await soft(()=>db.all("SELECT slug,title,excerpt FROM posts WHERE (status IS NULL OR status='published') ORDER BY COALESCE(published,created) DESC LIMIT 3"),[]);
  // one question a day: the day number picks the row, so it changes at midnight UTC with no deploy
  let dq=null;try{const tot=N((await db.get("SELECT count(*) c FROM questions WHERE type='MCQ' AND options IS NOT NULL")).c);
   if(tot>0){const day=Math.floor(Date.now()/864e5);const idx=(day*7919)%tot;
    dq=await db.get("SELECT q.id,q.text,q.options,q.answer,q.explanation,t.slug ts,t.title tt FROM questions q JOIN tests t ON t.id=q.test_id WHERE q.type='MCQ' AND q.options IS NOT NULL ORDER BY q.id LIMIT 1 OFFSET ?",[idx])}}catch(e){}
  let ticker=[];try{const d=ca.latest();if(d)ticker.push({t:'Current affairs for '+caPretty(d.date,'en')+': '+d.items.length+' items and a quiz',u:'/current-affairs/'+d.date});
   const nt=await db.all("SELECT slug,title FROM tests ORDER BY id DESC LIMIT 3");nt.forEach(x=>ticker.push({t:'New mock: '+x.title,u:'/mock/'+x.slug}))}catch(e){}
- r.render('home',{ticker,dq,dqDay:Math.floor(Date.now()/864e5),exams,posts,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
+ r.render('home',{ticker,dq,dqDay:Math.floor(Date.now()/864e5),exams,posts,dbDown:!dbReady,title:`Free Online Mock Tests for GATE, SSC, IBPS, JEE, NEET | ${SITE}`,desc:'Practice free mock tests with exam-style interfaces, instant scoring with negative marking, and section-wise analysis.',ld:{"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE}})}));
 app.get('/exams',A(async(q,r)=>r.render('exams',{exams:await db.all(examsQ),title:`All Exams - Free Mock Tests | ${SITE}`,desc:'Browse all exams and free mock tests.'})));
 app.get('/exams/:slug',A(async(q,r)=>{const e=await db.get('SELECT * FROM exams WHERE slug=?',[q.params.slug]);if(!e)return r.status(404).render('msg',{h:'Exam not found'});
  const tests=await db.all('SELECT t.*,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT COALESCE(SUM(marks),0) FROM questions WHERE test_id=t.id) tm FROM tests t WHERE exam_id=? ORDER BY id',[e.id]);
@@ -143,7 +173,7 @@ app.get('/blog/img/:id',A(async(q,r)=>{const im=await db.get('SELECT mime,bytes 
  const b=Buffer.isBuffer(im.bytes)?im.bytes:Buffer.from(im.bytes);
  r.set('Content-Type',im.mime||'image/jpeg');r.set('Cache-Control','public, max-age=31536000, immutable');r.send(b)}));
 app.get('/blog',A(async(q,r)=>{const lang=(r.locals.L&&r.locals.L._lang)||'en';
- const rows=await db.all("SELECT * FROM posts WHERE "+PUB+" ORDER BY COALESCE(published,created) DESC",[]);
+ const rows=await soft(()=>db.all("SELECT * FROM posts WHERE "+PUB+" ORDER BY COALESCE(published,created) DESC",[]),[]);
  const posts=rows.map(p=>Object.assign({},p,{iso:new Date(Number(p.published||p.created)).toISOString(),pretty:artFmt(p.published||p.created,lang)}));
  r.render('blog',{posts,title:'Blog: exam preparation guides and notes | '+SITE,
   desc:'Guides, notes and practical advice for competitive exam preparation, written for students preparing at home.',canon:BASE+'/blog'})}));
@@ -182,8 +212,8 @@ function artRender(r,a,draft){const lang=(r.locals.L&&r.locals.L._lang)||'en';co
   updatedPretty:(a.updated&&Number(a.updated)-Number(pub)>86400000)?artFmt(a.updated,lang):null,
   updatedIso:new Date(Number(a.updated||pub)).toISOString()})}
 app.get('/articles',A(async(q,r)=>{
- const rows=await db.all("SELECT * FROM articles WHERE status='published' ORDER BY COALESCE(published,created) DESC",[]);
- if(!rows.length)return r.status(404).render('msg',{h:'No articles yet',p:'The articles section is being prepared.',title:'Articles | '+SITE,desc:'',ld:null,canon:BASE+'/articles'});
+ const rows=await soft(()=>db.all("SELECT * FROM articles WHERE status='published' ORDER BY COALESCE(published,created) DESC",[]),[]);
+ if(!rows.length)return r.render('articles',{list:[],topics:[],cur:'',count:0,empty:true,title:'Articles: guides and explanations | '+SITE,desc:'Long-form articles on coding, exam strategy and preparation, each with a published date.',canon:BASE+'/articles'});
  const lang=(r.locals.L&&r.locals.L._lang)||'en';
  const cur=q.query.topic?String(q.query.topic):'';
  const all=rows.map(a=>Object.assign({},a,{iso:new Date(Number(a.published||a.created)).toISOString(),pretty:artFmt(a.published||a.created,lang)}));
@@ -198,7 +228,11 @@ app.get('/articles/:slug',A(async(q,r)=>{
  artRender(r,a,false)}));
 // ---- django tutorial ----
 const tut=require('./lib/tutorial');
-app.get('/tutorial',(q,r)=>{const d=tut.data();r.redirect('/tutorial/'+d.flat[0].slug)});
+app.get('/tutorial',(q,r)=>{const d=tut.data();const f=(d.flat&&d.flat[0])?tut.find(d.flat[0].slug):null;
+ if(!f)return r.status(404).render('msg',{h:'Topic not found',p:'That tutorial page does not exist yet.',title:'Django tutorial | '+SITE,desc:'',ld:null,canon:BASE+'/tutorial'});
+ const t=f.t;
+ r.render('tutorial',{d:f.data,cur:t,prev:f.prev,next:f.next,html:tut.blocks(t.blocks),
+  title:t.title+' - Django tutorial | '+SITE,desc:t.summary||'',canon:BASE+'/tutorial'})});
 app.get('/tutorial/:slug',(q,r)=>{const f=tut.find(q.params.slug);
  if(!f)return r.status(404).render('msg',{h:'Topic not found',p:'That tutorial page does not exist yet.',title:'Django tutorial | '+SITE,desc:'',ld:null,canon:BASE+'/tutorial'});
  const t=f.t;
@@ -561,7 +595,7 @@ app.post('/admin/articles/:id/delete',need,adm,A(async(q,r)=>{await db.run('DELE
 app.get('/admin/articles/:id/preview',need,adm,A(async(q,r)=>{const a=await db.get('SELECT * FROM articles WHERE id=?',[q.params.id]);if(!a)return r.redirect('/admin/articles');artRender(r,a,a.status!=='published')}));
 // seo + static pages
 app.get('/robots.txt',(q,r)=>r.type('text').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /request-mock\nDisallow: /attempt/\nDisallow: /result/\nSitemap: ${BASE}/sitemap.xml\n`));
-app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all("SELECT slug FROM posts WHERE (status IS NULL OR status='published')")).map(p=>'/blog/'+p.slug),'/tutorial',...require('./lib/tutorial').data().flat.map(t=>'/tutorial/'+t.slug)];
+app.get('/sitemap.xml',A(async(q,r)=>{const arts=await db.all("SELECT slug FROM articles WHERE status='published'");const u=['/','/exams','/blog','/todo',...(arts.length?['/articles']:[]),'/response-sheet','/tcs-coding','/current-affairs','/current-affairs/archive','/previous-year-papers',...Object.keys(require('./lib/exam-meta').OFFICIAL).map(x=>'/previous-year-papers/'+x),...ca.days().map(d=>'/current-affairs/'+d),...arts.map(a=>'/articles/'+a.slug),...(await db.all('SELECT slug FROM exams')).map(e=>'/exams/'+e.slug),...(await db.all('SELECT slug FROM tests')).map(t=>'/mock/'+t.slug),...(await db.all("SELECT slug FROM posts WHERE (status IS NULL OR status='published')")).map(p=>'/blog/'+p.slug),'/tutorial',...require('./lib/tutorial').data().flat.map(t=>'/tutorial/'+t.slug)];
  r.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+u.map(x=>`<url><loc>${BASE}${x}</loc></url>`).join('')+'</urlset>')}));
 // ---- previous year papers: only papers listed as official in lib/exam-meta.js ----
 const EM=require('./lib/exam-meta');
@@ -605,7 +639,11 @@ app.get('/about',(q,r)=>r.render('msg',{h:tr(q,'pg_about_h'),p:tr(q,'pg_about_p'
 app.get('/contact',(q,r)=>r.render('contact',{contact:CONTACT,title:tr(q,'pg_contact_h')+' | '+SITE,desc:tr(q,'ct_lead'),canon:BASE+'/contact',ld:null}));
 app.get('/privacy',(q,r)=>r.render('privacy',{contact:CONTACT,title:tr(q,'pg_privacy_h')+' | '+SITE,desc:tr(q,'prv_lead'),canon:BASE+'/privacy',ld:null}));
 app.get('/terms',(q,r)=>r.render('terms',{contact:CONTACT,title:tr(q,'pg_terms_h')+' | '+SITE,desc:tr(q,'trm_lead'),canon:BASE+'/terms',ld:null}));
-app.get('/healthz',(q,r)=>r.send('ok'));
+// ---- study planner: a per-browser todo list ----
+// No database and no login: the list is kept in the browser's localStorage, so the page works
+// for every visitor and stays up even while the database is down.
+app.get(['/todo','/planner'],(q,r)=>r.render('todo',{title:'Study Planner: daily study todo list | '+SITE,desc:'Plan your study day: add tasks, tick each one off as you finish and see what is left. Free, no account needed. Your list stays in your own browser.',canon:BASE+'/todo',ld:null}));
+app.get('/healthz',(q,r)=>r.send('ok '+(dbReady?'db=up':'db=down')));
 app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
 // Error page: set the shared locals first, so head.ejs cannot throw when the error
 // happened before the normal locals middleware ran (e.g. a body-parser error).
@@ -624,4 +662,30 @@ app.use((err,q,r,n)=>{try{console.error('request failed',q.method,q.originalUrl,
  try{return r.status(500).type('text').send('Something went wrong on this page. Please try again.')}catch(e){try{r.end()}catch(e2){}}});
 process.on('unhandledRejection',e=>{try{console.error('unhandledRejection',e&&e.message)}catch(x){}});
 process.on('uncaughtException',e=>{try{console.error('uncaughtException',e&&e.stack||e)}catch(x){}});
-(async()=>{await db.init();await seed();await require('./packs')(db);await ensureAdmin();try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')))})();
+// Boot order: listen first, then connect the database in the background. A database that is
+// down (for example Neon's free compute quota ran out) leaves the site up in read-mostly mode
+// instead of killing the process, and the connection is retried until it comes back.
+function bootDb(){
+ if(dbTrying)return dbTrying;
+ dbLastTry=Date.now();
+ dbTrying=(async()=>{
+  try{
+   await db.init();
+   dbReady=true;dbErr='';
+   try{await seed()}catch(e){console.error('seed failed',e&&e.message)}
+   try{await require('./packs')(db)}catch(e){console.error('packs failed',e&&e.message)}
+   try{await ensureAdmin()}catch(e){console.error('ensureAdmin failed',e&&e.message)}
+   try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}
+   console.log('db ready');
+   return true;
+  }catch(e){
+   dbReady=false;dbErr=(e&&e.message)||'database unavailable';
+   console.error('db not ready:',dbErr);
+   return false;
+  }finally{dbTrying=null;dbLastTry=Date.now()}
+ })();
+ return dbTrying;
+}
+app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')+' db='+(dbReady?'ready':'connecting')));
+bootDb();
+setInterval(()=>{if(!dbReady)bootDb()},60000).unref();

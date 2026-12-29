@@ -1,0 +1,12 @@
+<%- include('head') %>
+<div style="max-width:640px;margin:0 auto;padding:26px 0 40px">
+ <span class="eyebrow">503</span>
+ <h1 style="margin:8px 0 10px"><%= L.mt_h %></h1>
+ <p style="color:var(--mut);font-size:16.5px"><%= L.mt_p %></p>
+ <p style="margin:22px 0 8px">
+  <a class="btn" href="<%= (typeof path!=='undefined'&&path)?path:'/' %>" rel="nofollow"><%= L.mt_retry %></a>
+  <a class="btn ghost" href="/todo" style="margin-left:8px"><%= L.mt_todo %></a>
+  <a class="btn ghost" href="/" style="margin-left:8px"><%= L.mt_home %></a>
+ </p>
+</div>
+<%- include('foot') %>
