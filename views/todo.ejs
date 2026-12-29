@@ -31,7 +31,7 @@
 .pl-pill.hot{border-color:#f6c98d;background:#fff7ea;color:#8a5a06}
 .pl-pill.bad{border-color:#f3cfcb;background:var(--bad-50);color:#a02a1e}
 .pl-chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:2px}
-.pl-bar{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0;height:100%}
+.pl-bar{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0;height:100%;background:#f7efef;border-radius:6px 6px 0 0;overflow:hidden}
 .pl-bar i{display:block;width:100%;background:var(--brand-100);border-radius:5px 5px 0 0;min-height:6px}
 .pl-bar.on i{background:var(--accent)}
 .pl-bar span{font-size:10px;color:var(--mut2);white-space:nowrap}
@@ -90,6 +90,46 @@
 .pl-empty{color:var(--mut);font-size:15px;margin:6px 0 0;padding:26px 18px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);background:#fff}
 .pl-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 0;flex-wrap:wrap}
 .pl-note{color:var(--mut);font-size:13px;line-height:1.55;margin:12px 0 0;max-width:74ch}
+/* premium layout: list + sticky side panel on desktop, compact sticky bar on phones */
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.pl-main{min-width:0}
+.pl-side{display:grid;gap:12px}
+.pl-mini{display:flex;align-items:center;gap:10px;position:sticky;top:64px;z-index:25;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;margin:0 0 12px;box-shadow:var(--sh2)}
+.pl-mini .mring{width:36px;height:36px;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.pl-mini .mring b{position:absolute;font-family:var(--ff-h);font-size:11.5px;letter-spacing:-.02em}
+.pl-mini .mtxt{flex:1 1 auto;min-width:0;font-size:13.5px;color:var(--mut)}
+.pl-mini .pl-pill{padding:3px 10px;font-size:12px}
+.pl-task{transition:box-shadow .16s,border-color .16s,transform .16s;animation:plIn .16s ease both}
+.pl-task:hover{box-shadow:var(--sh2);border-color:var(--brand-100)}
+.pl-card{transition:box-shadow .18s}
+@keyframes plIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes plPop{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pl-task.just-done .pl-chk{animation:plPop .3s ease}
+.pl-task.just-done{box-shadow:0 0 0 2px rgba(240,174,6,.45)}
+.pl-empty .ic{width:48px;height:48px;border-radius:50%;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;font-size:21px;border:1px solid var(--brand-100)}
+.pl-empty .cta{margin:14px auto 0;display:inline-flex}
+.pl-side .pl-card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px;font-family:var(--ff);font-weight:700}
+.pl-side .pl-bulk{display:grid;gap:8px}
+.pl-side .pl-bulk .pl-btn{justify-content:flex-start;width:100%}
+.pl-side .pl-hint{margin:12px 0 0}
+body.pl-dark .pl-mini{background:rgba(30,23,26,.93);border-color:#3a2c30}
+@media(min-width:1024px){
+ .pl-grid{grid-template-columns:minmax(0,1fr) 316px;gap:20px}
+ .pl-side{position:sticky;top:84px}
+ .pl-mini{display:none}
+ .pl-form{grid-template-columns:minmax(0,1fr) 118px auto}
+ .pl-form .pl-input{grid-column:1/-1}
+}
+.pl-side .pl-dash{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}
+.pl-side .pl-stats{justify-content:center}
+.pl-side .pl-chart{width:100%}
+.pl-side .pl-hint{text-align:center}
+@media(max-width:1023px){
+ .pl-side{display:contents}
+ .pl-side .pl-card:nth-child(1){order:-2}
+ .pl-side .pl-card:nth-child(2){order:3}
+}
+@media(prefers-reduced-motion:reduce){.pl-task{animation:none}.pl-task.just-done .pl-chk{animation:none}.pl-bar i,.pl-ring-fg{transition:none}}
 .pl-hint{color:var(--mut2);font-size:12.5px;margin:8px 0 0}
 .pl-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:999px;box-shadow:var(--sh3);display:flex;align-items:center;gap:14px;font-size:14.5px;z-index:60;max-width:calc(100vw - 32px)}
 .pl-toast button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
@@ -105,6 +145,7 @@ body.pl-dark .pl-tag{background:#2c2024;border-color:#4a373c;color:#f0c9c1}
 body.pl-dark .pl-tab{color:#b9a9a2}
 body.pl-dark .pl-tab:hover{background:#2a2023;color:#fff}
 body.pl-dark .pl-tab.on{background:var(--accent);color:#241c1f}
+body.pl-dark .pl-bar{background:#2a2023}
 body.pl-dark .pl-bar i{background:#4a373c}
 body.pl-dark .pl-ring-bg{stroke:#3a2c30}
 body.pl-dark .pl-bar.on i{background:var(--accent)}
@@ -120,6 +161,8 @@ body.pl-dark .pl-sub{color:#d9c9c2}
  .pl-row3,.pl-row2{grid-template-columns:1fr 1fr}
  .pl-tab{padding:7px 10px;font-size:13px}
  .pl-tabs{gap:4px}
+ .pl-tab .n{display:none}
+ .pl-tab.on .n{display:inline}
  .pl-subs{padding-left:12px}
  .pl-wrap h1{font-size:28px}
 }
@@ -139,60 +182,81 @@ body.pl-dark .pl-sub{color:#d9c9c2}
  <div id="pl-warn" class="pl-warn" role="status" hidden></div>
  <noscript><div class="pl-warn"><%= L.pl_noscript %></div></noscript>
 
- <section class="pl-card">
-  <div class="pl-dash">
-   <div class="pl-ring">
-    <svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">
-     <circle class="pl-ring-bg" cx="60" cy="60" r="52"></circle>
-     <circle class="pl-ring-fg" id="pl-ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
-    </svg>
-    <div class="pl-ring-mid"><b id="pl-ring-num">0/0</b><span><%= L.pl_today %></span></div>
+ <div class="pl-mini" id="pl-mini">
+  <span class="mring">
+   <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+    <circle cx="20" cy="20" r="16" fill="none" stroke="#efe4e4" stroke-width="4"></circle>
+    <circle id="pl-mini-fg" cx="20" cy="20" r="16" fill="none" stroke="#f0ae06" stroke-width="4" stroke-linecap="round" transform="rotate(-90 20 20)" stroke-dasharray="100.5" stroke-dashoffset="100.5"></circle>
+   </svg>
+   <b id="pl-mini-num">0/0</b>
+  </span>
+  <span class="mtxt" id="pl-mini-txt">-</span>
+  <span class="pl-pill" id="pl-mini-streak">-</span>
+ </div>
+
+ <div class="pl-grid">
+  <div class="pl-main">
+   <section class="pl-card">
+    <form class="pl-form" id="pl-form" autocomplete="off">
+     <label class="pl-sr" for="pl-text"><%= L.pl_add_ph %></label>
+     <input id="pl-text" class="pl-input" type="text" maxlength="160" placeholder="<%= L.pl_add_ph %>" required>
+     <label class="pl-sr" for="pl-tag-q"><%= L.pl_tag %></label>
+     <select id="pl-tag-q"></select>
+     <label class="pl-sr" for="pl-prio-q"><%= L.pl_priority %></label>
+     <select id="pl-prio-q">
+      <option value="med"><%= L.pl_prio_med %></option>
+      <option value="high"><%= L.pl_prio_high %></option>
+      <option value="low"><%= L.pl_prio_low %></option>
+     </select>
+     <button class="pl-btn primary" type="submit"><%= L.pl_add %></button>
+    </form>
+   </section>
+
+   <div class="pl-tabs" id="pl-tabs" role="tablist"></div>
+   <div class="pl-filters">
+    <input id="pl-search" type="search" placeholder="<%= L.pl_search_ph %>" aria-label="<%= L.pl_search_ph %>">
+    <select id="pl-f-tag" aria-label="<%= L.pl_tag %>"><option value=""><%= L.pl_all_tags %></option></select>
+    <select id="pl-f-prio" aria-label="<%= L.pl_priority %>"><option value=""><%= L.pl_all_prio %></option><option value="high"><%= L.pl_prio_high %></option><option value="med"><%= L.pl_prio_med %></option><option value="low"><%= L.pl_prio_low %></option></select>
    </div>
-   <div>
-    <div class="pl-stats" id="pl-stats">
-     <span class="pl-pill" id="pl-streak">-</span>
-     <span class="pl-pill bad" id="pl-overdue" hidden>-</span>
-     <span id="pl-left-today">-</span>
+
+   <ul class="pl-list" id="pl-list"></ul>
+
+   <p class="pl-hint"><%= L.pl_hint %></p>
+   <p class="pl-note"><%= L.pl_local_note %></p>
+  </div>
+
+  <aside class="pl-side">
+   <section class="pl-card">
+    <div class="pl-dash">
+     <div class="pl-ring">
+      <svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">
+       <circle class="pl-ring-bg" cx="60" cy="60" r="52"></circle>
+       <circle class="pl-ring-fg" id="pl-ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+      </svg>
+      <div class="pl-ring-mid"><b id="pl-ring-num">0/0</b><span><%= L.pl_today %></span></div>
+     </div>
+     <div>
+      <div class="pl-stats" id="pl-stats">
+       <span class="pl-pill" id="pl-streak">-</span>
+       <span class="pl-pill bad" id="pl-overdue" hidden>-</span>
+       <span id="pl-left-today">-</span>
+      </div>
+      <div class="pl-chart" id="pl-chart" aria-hidden="true"></div>
+      <p class="pl-hint" style="margin:6px 0 0"><%= L.pl_last7 %></p>
+     </div>
     </div>
-    <div class="pl-chart" id="pl-chart" aria-hidden="true"></div>
-    <p class="pl-hint" style="margin:6px 0 0"><%= L.pl_last7 %></p>
-   </div>
-  </div>
-
-  <form class="pl-form" id="pl-form" autocomplete="off">
-   <label class="pl-sr" for="pl-text"><%= L.pl_add_ph %></label>
-   <input id="pl-text" class="pl-input" type="text" maxlength="160" placeholder="<%= L.pl_add_ph %>" required>
-   <label class="pl-sr" for="pl-tag-q"><%= L.pl_tag %></label>
-   <select id="pl-tag-q"></select>
-   <label class="pl-sr" for="pl-prio-q"><%= L.pl_priority %></label>
-   <select id="pl-prio-q">
-    <option value="med"><%= L.pl_prio_med %></option>
-    <option value="high"><%= L.pl_prio_high %></option>
-    <option value="low"><%= L.pl_prio_low %></option>
-   </select>
-   <button class="pl-btn primary" type="submit"><%= L.pl_add %></button>
-  </form>
- </section>
-
- <div class="pl-tabs" id="pl-tabs" role="tablist"></div>
- <div class="pl-filters">
-  <input id="pl-search" type="search" placeholder="<%= L.pl_search_ph %>" aria-label="<%= L.pl_search_ph %>">
-  <select id="pl-f-tag" aria-label="<%= L.pl_tag %>"><option value=""><%= L.pl_all_tags %></option></select>
-  <select id="pl-f-prio" aria-label="<%= L.pl_priority %>"><option value=""><%= L.pl_all_prio %></option><option value="high"><%= L.pl_prio_high %></option><option value="med"><%= L.pl_prio_med %></option><option value="low"><%= L.pl_prio_low %></option></select>
+   </section>
+   <section class="pl-card">
+    <h2><%= L.pl_bulk_title %></h2>
+    <div class="pl-bulk">
+     <button class="pl-btn sm" type="button" id="pl-bulk-done"><%= L.pl_bulk_complete %></button>
+     <button class="pl-btn sm" type="button" id="pl-bulk-archive"><%= L.pl_bulk_archive %></button>
+     <button class="pl-btn sm danger" type="button" id="pl-bulk-clear"><%= L.pl_bulk_clear %></button>
+    </div>
+    <p class="pl-hint"><%= L.pl_total_note %></p>
+   </section>
+  </aside>
  </div>
-
- <ul class="pl-list" id="pl-list"></ul>
-
- <div class="pl-foot">
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="pl-btn sm" type="button" id="pl-bulk-done"><%= L.pl_bulk_complete %></button>
-   <button class="pl-btn sm" type="button" id="pl-bulk-archive"><%= L.pl_bulk_archive %></button>
-   <button class="pl-btn sm danger" type="button" id="pl-bulk-clear"><%= L.pl_bulk_clear %></button>
-  </div>
-  <span class="pl-note" style="margin:0"><%= L.pl_total_note %></span>
- </div>
- <p class="pl-hint"><%= L.pl_hint %></p>
- <p class="pl-note"><%= L.pl_local_note %></p>
 </div>
 <script>
 window.PLANNER_I18N = <%- JSON.stringify({
@@ -216,7 +280,7 @@ window.PLANNER_I18N = <%- JSON.stringify({
  steps: L.pl_steps, stepsDone: L.pl_steps_done, markDone: L.pl_task_done, markUndone: L.pl_task_undone,
  repeats: L.pl_repeats, deleted: L.pl_deleted, undo: L.pl_undo, cleared: L.pl_cleared,
  task: L.pl_task, del: L.pl_del, marked: L.pl_marked, archivedMsg: L.pl_archived_n,
- noStore: L.pl_nostore, storeFull: L.pl_store_full, theme: {dark:L.pl_theme_dark, light:L.pl_theme_light, auto:L.pl_theme_auto},
+ noStore: L.pl_nostore, storeFull: L.pl_store_full, addFirst: L.pl_add_first, theme: {dark:L.pl_theme_dark, light:L.pl_theme_light, auto:L.pl_theme_auto},
  title: L.pl_title
 }).replace(/</g,'\\u003c') %>;
 </script>
@@ -357,9 +421,14 @@ function renderDash(){
  var fg=$('pl-ring-fg');
  if(fg)fg.setAttribute('stroke-dashoffset',String(Math.round(C*(1-pct)*10)/10));
  var numEl=$('pl-ring-num');if(numEl)numEl.textContent=dn+'/'+tot;
+ var mf=$('pl-mini-fg');if(mf)mf.setAttribute('stroke-dashoffset',String(Math.round(100.5*(1-pct)*10)/10));
+ var mn=$('pl-mini-num');if(mn)mn.textContent=dn+'/'+tot;
+ var mtxt=$('pl-mini-txt');if(mtxt)mtxt.textContent=fmt(I.leftToday||'{n} left today',rem)+' · '+dn+' '+(I.doneToday||'done today');
  var s=streak(),sp=$('pl-streak');
  if(sp){sp.textContent=(s>1?fmt(I.streak,s):(s===1?(I.streakOne||'1 day streak'):(I.streakZero||'No streak yet')));
   sp.className='pl-pill'+(s>0?' hot':'')}
+ var mst=$('pl-mini-streak');
+ if(mst){mst.textContent=(s>1?fmt(I.streak,s):(s===1?(I.streakOne||'1 day streak'):(I.streakZero||'No streak yet')));mst.className='pl-pill'+(s>0?' hot':'')}
  var ov=overdueCount(),op=$('pl-overdue');
  if(op){op.hidden=ov===0;op.textContent=ov+' '+(I.overdue||'overdue')}
  var lt=$('pl-left-today');
@@ -409,13 +478,19 @@ function render(){
  list.textContent='';
  var rows=visible();
  if(!rows.length){
-  list.appendChild(h('li',{class:'pl-empty'},(I.empty&&I.empty[ui.view])||''));
+  var box=h('li',{class:'pl-empty'});
+  box.appendChild(h('div',{class:'ic'},ui.view==='done'?'✓':(ui.view==='archived'?'▤':'✦')));
+  box.appendChild(h('div',null,(I.empty&&I.empty[ui.view])||''));
+  if(ui.view==='today'||ui.view==='all'||ui.view==='upcoming'){
+   box.appendChild(h('button',{class:'pl-btn primary cta',type:'button',onclick:function(){var i=$('pl-text');if(i)i.focus()}},I.addFirst||'Add a task'));
+  }
+  list.appendChild(box);
   return;
  }
  rows.forEach(function(t){list.appendChild(taskEl(t))});
 }
 function taskEl(t){
- var li=h('li',{class:'pl-task'+(t.done?' is-done':''),'data-id':t.id,draggable:'true'});
+ var li=h('li',{class:'pl-task'+(t.done?' is-done':'')+(ui.justDone===t.id?' just-done':''),'data-id':t.id,draggable:'true'});
  var main=h('div',{class:'pl-task-main'});
  main.appendChild(h('div',{class:'pl-grip',title:'',draggable:'false'},'⋮⋮'));
  main.appendChild(h('button',{class:'pl-chk',type:'button',role:'checkbox','aria-checked':t.done?'true':'false',
@@ -567,7 +642,9 @@ function uncompleteTask(t){
 }
 function toggle(id){
  var t=byId(id);if(!t)return;
+ var done=!t.done;
  if(t.done)uncompleteTask(t);else completeTask(t);
+ if(done){ui.justDone=id;setTimeout(function(){ui.justDone=null},420)}
  save();render();
 }
 function addTask(){
