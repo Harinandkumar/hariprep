@@ -188,7 +188,7 @@ hi: {
   pl_export: 'बैकअप सेव करें', pl_import: 'बैकअप खोलें', pl_theme: 'थीम',
   pl_task: 'टास्क', pl_no_tag: 'कोई टैग नहीं', pl_marked: '{n} टास्क पूरे किए।', pl_archived_n: '{n} पूरे टास्क संग्रह में डाले।',
   pl_streak: '{n} दिन की लय', pl_streak_one: '1 दिन की लय', pl_streak_zero: 'अभी लय नहीं',
-  pl_done_today: 'आज पूरे', pl_overdue: 'बाकी रह गए', pl_last7: 'पिछले 7 दिन',
+  pl_done_today: 'पूरे हुए', pl_overdue: 'बाकी रह गए', pl_last7: 'पिछले 7 दिन',
   pl_view_today: 'आज', pl_view_upcoming: 'आगे', pl_view_done: 'पूरे हुए', pl_view_all: 'सभी', pl_view_archived: 'संग्रह',
   pl_search_ph: 'टास्क खोजें', pl_all_tags: 'सभी टैग', pl_all_prio: 'कोई भी प्राथमिकता',
   pl_priority: 'प्राथमिकता', pl_tag: 'टैग', pl_due: 'तारीख', pl_time: 'समय', pl_repeat: 'दोहराव',
