@@ -39,6 +39,26 @@ const A=fn=>(q,r,n)=>Promise.resolve(fn(q,r,n)).catch(n);
 // Run a database read, or fall back to an empty value when the database is unreachable.
 // Used by the pages that must stay readable with no database (home, blog, articles).
 const soft=async(fn,fb)=>{try{const v=await fn();return v==null?fb:v}catch(e){return fb}};
+// ---- page cache: public pages are rendered once, then served from memory ----
+// Neon bills compute time, so the cheapest query is the one we never send. Anonymous GETs of the
+// public pages are cached per language for a few minutes; signed-in visitors and any write bypass it.
+const PAGE_TTL=Number(process.env.PAGE_CACHE_MS)||10*60*1000;
+const pageCache=new Map();
+const CACHE_ROOTS=['/exams','/blog','/articles','/tutorial','/current-affairs','/previous-year-papers'];
+const cacheable=p=>p==='/'||CACHE_ROOTS.some(x=>p===x||p.startsWith(x+'/'));
+app.use((q,r,n)=>{
+ if(q.method!=='GET'||!cacheable(q.path))return n();
+ if(q.session&&q.session.user)return n();
+ const key=q.path+'|'+(curLang(q));
+ const hit=pageCache.get(key);
+ if(hit&&Date.now()-hit.t<PAGE_TTL){r.set('X-Page-Cache','hit');try{return r.type('html').send(hit.body)}catch(e){}}
+ const send=r.send.bind(r);
+ r.send=function(body){
+  try{if(typeof body==='string'&&r.statusCode===200&&body.length<400000)pageCache.set(key,{t:Date.now(),body})}catch(e){}
+  return send(body)};
+ n();
+});
+app.use((q,r,n)=>{if(q.method!=='GET'&&pageCache.size)pageCache.clear();n()});
 // ---- the database is optional at boot ----
 // Neon's free compute quota can run out, and the server used to exit when the first query
 // failed, which took the whole site down. Now the server listens first, the database connects
@@ -46,6 +66,8 @@ const soft=async(fn,fb)=>{try{const v=await fn();return v==null?fb:v}catch(e){re
 // maintenance page. Everything else (home, planner, blog, articles, tutorial, legal pages)
 // stays up.
 let dbReady=false,dbErr='',dbTrying=null,dbLastTry=0;
+// Bump this when seed.js or the packs change, so the one-off sync runs again exactly once.
+const BOOT_VER='2026-12-30-1';
 const DB_FREE=['/','/todo','/planner','/blog','/articles','/tutorial','/privacy','/terms','/contact','/about','/lang','/healthz','/robots.txt','/response-sheet','/answer-key','/tcs-coding','/current-affairs','/favicon.ico'];
 const dbFreePath=p=>p==='/'||DB_FREE.some(x=>x!=='/'&&(p===x||p.startsWith(x+'/')));
 app.use((q,r,n)=>{
@@ -78,7 +100,7 @@ setInterval(()=>{const now=Date.now();for(const[k,a]of hits)if(!a.some(t=>now-t<
 app.use((q,r,n)=>{setLocals(q,r);n()});
 // Does the Articles section have anything published? Drives the nav link and keeps an empty section out of the index.
 const artCache={n:0,t:0};
-app.use(A(async(q,r,n)=>{if(q.method!=='GET')return n();try{if(Date.now()-artCache.t>20000){const c=await db.get("SELECT count(*) c FROM articles WHERE status='published'");artCache.n=Number(c&&c.c)||0;artCache.t=Date.now()}r.locals.hasArticles=artCache.n>0}catch(e){r.locals.hasArticles=false}n()}));
+app.use(A(async(q,r,n)=>{if(q.method!=='GET')return n();try{if(Date.now()-artCache.t>600000){const c=await db.get("SELECT count(*) c FROM articles WHERE status='published'");artCache.n=Number(c&&c.c)||0;artCache.t=Date.now()}r.locals.hasArticles=artCache.n>0}catch(e){r.locals.hasArticles=false}n()}));
 app.get('/lang/:code',(q,r)=>{const c=q.params.code==='hi'?'hi':'en';if(q.session)q.session.lang=c;
  try{r.cookie('lang',c,{maxAge:365*864e5,httpOnly:false,sameSite:'lax',path:'/'})}catch(e){}
  let back='/';try{const u=new URL(q.get('Referer')||'/',BASE);if(u.origin===new URL(BASE).origin)back=u.pathname+u.search}catch(e){}r.redirect(back)});
@@ -670,12 +692,22 @@ function bootDb(){
  dbLastTry=Date.now();
  dbTrying=(async()=>{
   try{
-   await db.init();
+   try{await db.init()}catch(e){
+    // The pooled endpoint is preferred, but it must never keep the site down.
+    if(db.useDirect&&db.useDirect()){console.log('pooled endpoint unavailable, retrying on the direct host');await db.init()}
+    else throw e}
    dbReady=true;dbErr='';
-   try{await seed()}catch(e){console.error('seed failed',e&&e.message)}
-   try{await require('./packs')(db)}catch(e){console.error('packs failed',e&&e.message)}
-   try{await ensureAdmin()}catch(e){console.error('ensureAdmin failed',e&&e.message)}
-   try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}
+   // Seeding, pack sync, the admin account and the answer-key repair only need to run when this
+   // code version changes: they are the expensive part of a cold boot and Neon charges for them.
+   let bootDone='';
+   try{const r=await db.get("SELECT v FROM meta WHERE k='boot'");bootDone=r?String(r.v):''}catch(e){}
+   if(bootDone!==BOOT_VER){
+    try{await seed()}catch(e){console.error('seed failed',e&&e.message)}
+    try{await require('./packs')(db)}catch(e){console.error('packs failed',e&&e.message)}
+    try{await ensureAdmin()}catch(e){console.error('ensureAdmin failed',e&&e.message)}
+    try{await papers.repairKeys(db)}catch(e){console.error('papers: key repair failed',e&&e.message)}
+    try{await db.run("INSERT INTO meta(k,v) VALUES('boot',?) ON CONFLICT(k) DO UPDATE SET v=?",[BOOT_VER,BOOT_VER])}catch(e){}
+   }else console.log('boot work skipped (already done for '+BOOT_VER+')');
    console.log('db ready');
    return true;
   }catch(e){
