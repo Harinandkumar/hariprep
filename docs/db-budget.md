@@ -46,17 +46,27 @@ Counted by wrapping `db.get/all/run/exec` around a real request (SQLite build, s
 
 ## Monthly estimate after the fix
 
-Assumptions: 0.25 CU compute, Neon suspend delay set to **1 minute**, one visit every ~20 minutes
-during a 10-hour study window (30 wake windows a day), each wake costing the suspend delay plus a
-couple of seconds of work.
+Assumptions after checking the Neon dashboard on 30 December 2026:
 
-| Scenario | Awake time per day | CU-hours per month |
+- **The free plan fixes the suspend delay at 5 minutes.** The compute settings show "Scales to zero
+  after 5 minutes of inactivity — upgrade your plan to configure this setting", so a 1-minute delay
+  is not available on the free tier. Every quiet gap therefore costs 5 minutes of compute.
+- **The compute size is now capped at 0.25 CU** (it was 0.25-2 CU autoscaling). A burst can no
+  longer multiply the bill: the ceiling is 0.25 CU per awake hour, i.e. 6 CU-hours a day if the
+  database were awake around the clock.
+- One visit every ~20 minutes during a 10-hour study window (30 wake windows a day), each wake
+  costing the 5-minute suspend delay plus a couple of seconds of work.
+
+| Scenario (5-minute suspend, 0.25 CU) | Awake time per day | CU-hours per month |
 | --- | --- | --- |
-| 30 wake windows/day, 1 min suspend | ~35 min | **~4.4** |
-| 60 wake windows/day (busier day) | ~70 min | ~8.8 |
-| 120 wake windows/day | ~2.3 h | ~17.5 |
+| 30 wake windows/day | ~2.6 h | **~19** |
+| 60 wake windows/day (busier day) | ~5.2 h | ~39 |
+| 120 wake windows/day | ~10.4 h | ~78 |
 | Continuous traffic, 10 h/day | 10 h | 75 |
 | Continuous traffic, 24 h/day | 24 h | 180 (over quota) |
+
+Before this change the same traffic cost several times more: no idle timeout meant the database
+never suspended at all, and autoscaling to 2 CU could multiply an active hour by eight.
 
 So the free tier holds as long as the database is awake **less than about 13 hours a day** in total.
 With 1-minute autosuspend and normal study-hours traffic (a few hundred visitors a day spread over
