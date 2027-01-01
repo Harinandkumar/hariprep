@@ -305,6 +305,7 @@ body.pl-dark .pl-sub{color:#d9c9c2}
     <div class="pl-set"><label><input type="checkbox" id="pl-set-resched"> <%= L.pl_auto_resched %></label></div>
     <div class="pl-set"><label><input type="checkbox" id="pl-set-notify"> <%= L.pl_reminders %></label><span class="pl-pill" id="pl-notify-state">-</span></div>
     <div class="pl-set"><label for="pl-set-remind"><%= L.pl_remind_before %></label><select id="pl-set-remind"><option value="10">10</option><option value="30">30</option><option value="60">60</option></select></div>
+    <div class="pl-set" style="grid-column:1/-1"><small id="pl-push-note" style="color:var(--mut);font-size:12.5px"></small></div>
     <div class="pl-set"><button class="pl-btn sm" id="pl-focus-btn" type="button"><%= L.pl_focus %></button></div>
    </section>
    <section class="pl-card">
@@ -469,6 +470,7 @@ function load(){
  return fresh();
 }
 function save(){
+ queuePush();
  if(!ls){mem=state;return true}
  try{ls.setItem(KEY,JSON.stringify(state));return true}
  catch(e){warn(I.storeFull||I.noStore||'Could not save.');return false}
@@ -1040,11 +1042,44 @@ function notifyState(){
  try{if(!('Notification' in window))return 'unsupported';return Notification.permission}catch(e){return 'unsupported'}
 }
 function renderNotify(){
- var el=$('pl-notify-state');if(!el)return;
- var st=notifyState();
- el.textContent=st==='granted'?(I.notifyOn||'On'):(st==='denied'?(I.notifyBlocked||'Blocked'):(I.notifyOff||'Off'));
- el.className='pl-pill'+(st==='granted'?' hot':'');
+ var el=$('pl-notify-state');
+ if(el){
+  var st=notifyState();
+  el.textContent=st==='granted'?(I.notifyOn||'On'):(st==='denied'?(I.notifyBlocked||'Blocked'):(I.notifyOff||'Off'));
+  el.className='pl-pill'+(st==='granted'?' hot':'');
+ }
+ renderPushNote();
 }
+// ---------- phone alerts: the server keeps the reminder and pushes it ----------
+var SIGNED=<%= signed?1:0 %>, CSRF='<%= csrf %>', pushTimer=null, pushSig='';
+function renderPushNote(){
+ var el=$('pl-push-note');if(!el)return;
+ var hi=!!(I&&I._lang==='hi')||/<html[^>]+lang="hi"/.test(document.documentElement.outerHTML.slice(0,400));
+ if(!SIGNED)el.textContent=hi?'फोन पर अलर्ट के लिए मुफ़्त अकाउंट से लॉग इन करें (लॉग इन के बाद ऐप बंद होने पर भी रिमाइंडर आएगा)।':'Phone alerts need a free account: log in and reminders reach you even with the app closed.';
+ else if(state.settings.notify)el.textContent=hi?'फोन पर अलर्ट चालू: ऐप बंद होने पर भी रिमाइंडर आएगा।':'Phone alerts are on: reminders arrive even when the app is closed.';
+ else el.textContent=hi?'रिमाइंडर चालू करने पर ऐप बंद होने पर भी फोन पर अलर्ट आएगा।':'Turn reminders on and they also reach your phone with the app closed.';
+}
+function upcomingReminders(){
+ var out=[],now=Date.now(),lim=now+7*864e5;
+ live().forEach(function(x){
+  if(x.done||!x.due||!x.time)return;
+  var p=x.time.split(':');
+  var ts=new Date(x.due+'T'+p[0]+':'+p[1]+':00').getTime();
+  if(isNaN(ts))return;
+  ts-=Number(state.settings.remind||30)*60000;
+  if(ts<now-60000||ts>lim)return;
+  out.push({key:x.id+':'+x.due,title:x.title,due:ts});
+ });
+ return out.slice(0,25);
+}
+function syncPush(force){
+ if(!SIGNED||!state.settings.notify)return;
+ var list=upcomingReminders(),sig=list.map(function(x){return x.key+'|'+x.due+'|'+x.title}).join(';');
+ if(!force&&sig===pushSig)return;
+ pushSig=sig;
+ try{fetch('/api/push/reminders',{method:'POST',credentials:'include',headers:{'content-type':'application/json','x-csrf-token':CSRF},body:JSON.stringify({items:list})}).catch(function(){})}catch(e){}
+}
+function queuePush(){if(pushTimer)return;pushTimer=setTimeout(function(){pushTimer=null;syncPush()},5000)}
 function ping(title,body){
  try{
   if(notifyState()==='granted'){new Notification(title,{body:body});return}
@@ -1089,7 +1124,7 @@ function wire2(){
  if(rs){rs.checked=!!state.settings.resched;rs.addEventListener('change',function(){state.settings.resched=rs.checked;save();if(rs.checked)runDayStart()})}
  var nt=$('pl-set-notify');
  if(nt){nt.checked=!!state.settings.notify;nt.addEventListener('change',function(){
-  state.settings.notify=nt.checked;save();
+  state.settings.notify=nt.checked;save();syncPush(true);renderPushNote();
   if(nt.checked&&notifyState()==='default'){try{Notification.requestPermission().then(function(){renderNotify()})}catch(e){}}
   renderNotify();
  })}
@@ -1134,6 +1169,10 @@ render();
 runDayStart();
 checkReminders();
 setInterval(checkReminders,60000);
+renderPushNote();
+syncPush(true);
+setInterval(syncPush,600000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)syncPush()});
 })();
 </script>
 <%- include('foot') %>

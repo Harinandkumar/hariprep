@@ -399,9 +399,20 @@ app.get('/admin/requests/:id',need,adm,A(async(q,r)=>{const m=await db.get('SELE
 app.get('/admin/requests/:id/pdf',need,adm,A(async(q,r)=>{const m=await db.get('SELECT filename,pdf FROM mock_requests WHERE id=?',[N(q.params.id)]);if(!m||!m.pdf)return r.status(404).render('msg',{h:'No PDF attached'});
  r.set({'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="'+String(m.filename||'request.pdf').replace(/"/g,'')+'"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});r.send(Buffer.from(m.pdf))}));
 const push=require('./push');
+const reminders=require('./lib/reminders');
 app.get('/api/push/csrf',need,(q,r)=>r.json({csrf:q.session.csrf}));
 app.post('/api/push/register',need,A(async(q,r)=>{const t=String(q.body.token||'').slice(0,400);if(t.length<20)return r.sendStatus(400);await db.run('DELETE FROM push_tokens WHERE token=?',[t]);await db.run('INSERT INTO push_tokens(token,user_id,created) VALUES(?,?,?)',[t,uid(q),Date.now()]);r.json({ok:1})}));
 app.post('/api/push/unregister',need,A(async(q,r)=>{await db.run('DELETE FROM push_tokens WHERE token=?',[String(q.body.token||'')]);r.json({ok:1})}));
+// Planner reminders, so a reminder can reach a signed-in student's phone while the page is
+// closed. The browser sends its upcoming reminders; the server keeps them and a scheduler
+// sends each one once. A no-op (push:false) when the server has no Firebase credentials.
+app.post('/api/push/reminders',need,A(async(q,r)=>{
+ const items=Array.isArray(q.body&&q.body.items)?q.body.items.slice(0,25):[];
+ try{const n=await reminders.replace(db,uid(q),items);r.json({ok:1,push:reminders.on(),n})}
+ catch(e){console.error('reminders: save failed',e&&e.message);r.json({ok:0,push:reminders.on(),n:0})}}));
+// The scheduler tick. Called by the server's own timer and by the keep-alive ping, so a
+// reminder still goes out when Render has been asleep. Safe to call as often as you like.
+app.all('/api/push/tick',A(async(q,r)=>{let n=0;try{n=await reminders.tick(db)}catch(e){}r.json({ok:1,sent:n,pending:reminders.pending(),push:reminders.on()})}));
 app.post('/admin/requests/:id/reply',need,adm,A(async(q,r)=>{const id=N(q.params.id),t=String(q.body.message||'').trim().slice(0,4000);if(!await db.get('SELECT id FROM mock_requests WHERE id=?',[id]))return r.status(404).render('msg',{h:'Not found'});
  if(t){await db.run('INSERT INTO mock_messages(request_id,sender,body,created) VALUES(?,?,?,?)',[id,'admin',t,Date.now()]);const o=await db.get('SELECT user_id FROM mock_requests WHERE id=?',[id]);if(o)push(db,o.user_id,'New reply on your mock request',t,'/request-mock/'+id).catch(()=>{})}r.redirect('/admin/requests/'+id+'?m=Reply sent')}));
 app.post('/admin/requests/:id/status',need,adm,A(async(q,r)=>{const id=N(q.params.id),st=q.body.status==='pending'?'pending':'done';const u=String(q.body.mock_url||'').trim().slice(0,300);
@@ -459,11 +470,18 @@ app.post('/admin/papers/:id/fix',need,adm,A(async(q,r)=>{
  r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
 app.get('/admin/papers',need,adm,A(async(q,r)=>r.render('admin_papers',{title:'Paper library | '+SITE,desc:'',canon:BASE+'/admin/papers',flash:q.query.m||null,papers:await db.all('SELECT id,key,subject,exam_date,shift,nq,status,reason,test_id,uploads,created,updated FROM papers ORDER BY id DESC'),tests:await db.all('SELECT t.id,t.slug,t.title FROM tests t JOIN exams e ON e.id=t.exam_id WHERE e.slug=? ORDER BY t.id',['bihar-stet'])})));
 app.post('/admin/papers/:id/publish',need,adm,A(async(q,r)=>{const p=await db.get('SELECT * FROM papers WHERE id=?',[N(q.params.id)]);if(!p)return r.redirect('/admin/papers?m=Paper not found');const out=await papers.publishOne(db,p);const msg=out.state==='held'?'Still cannot publish: '+((out.reasons||[]).join('; ')):'Published.';return r.redirect('/admin/papers?m='+encodeURIComponent(msg))}));
+app.post('/admin/push/test',need,adm,A(async(q,r)=>{
+ await db.run('INSERT INTO push_reminders(user_id,ckey,title,due,created) VALUES(?,?,?,?,?)',[uid(q),'test-'+Date.now(),'HariPrep test reminder',Date.now()+120000,Date.now()]);
+ await reminders.load(db);
+ r.redirect('/admin?m='+encodeURIComponent('Test reminder scheduled for 2 minutes from now'))}));
 app.get('/admin',need,adm,A(async(q,r)=>{
  const one=async(sql,args)=>{const x=await db.get(sql,args||[]);return x?N(Object.values(x)[0]):0};
  const st={users:await one('SELECT count(*) c FROM users'),active7:await one('SELECT count(DISTINCT user_id) c FROM attempts WHERE submitted IS NOT NULL AND submitted>?',[Date.now()-7*864e5]),
   attempts:await one('SELECT count(*) c FROM attempts WHERE submitted IS NOT NULL'),papers:await one('SELECT count(*) c FROM papers'),pending:await one("SELECT count(*) c FROM mock_requests WHERE status='pending'"),reqs:await one('SELECT count(*) c FROM mock_requests')};
- r.render('admin',{exams:await db.all('SELECT * FROM exams'),st,tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT count(*) FROM attempts WHERE test_id=t.id AND submitted IS NOT NULL) att FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})}));
+ const pst={on:reminders.on(),pending:reminders.pending(),
+  devices:await one('SELECT count(*) c FROM push_tokens').catch(()=>0),
+  upcoming:await one('SELECT count(*) c FROM push_reminders WHERE sent IS NULL AND due>?',[Date.now()]).catch(()=>0)};
+ r.render('admin',{exams:await db.all('SELECT * FROM exams'),st,push:pst,tests:await db.all('SELECT t.*,e.name en,(SELECT count(*) FROM questions WHERE test_id=t.id) nq,(SELECT count(*) FROM attempts WHERE test_id=t.id AND submitted IS NOT NULL) att FROM tests t JOIN exams e ON e.id=t.exam_id'),title:'Admin',themes:Object.keys(THEMES),flash:q.query.m||null})}));
 // ---- report a question ----
 app.post('/report-question',need,rl('qrep',12,36e5),A(async(q,r)=>{r.set('Cache-Control','no-store');
  const qid=N(q.body&&q.body.question_id);const reason=String((q.body&&q.body.reason)||'').trim().slice(0,60);
@@ -664,8 +682,8 @@ app.get('/terms',(q,r)=>r.render('terms',{contact:CONTACT,title:tr(q,'pg_terms_h
 // ---- study planner: a per-browser todo list ----
 // No database and no login: the list is kept in the browser's localStorage, so the page works
 // for every visitor and stays up even while the database is down.
-app.get(['/todo','/planner'],(q,r)=>r.render('todo',{title:'Study Planner: daily study todo list | '+SITE,desc:'Plan your study day: add tasks, tick each one off as you finish and see what is left. Free, no account needed. Your list stays in your own browser.',canon:BASE+'/todo',ld:null}));
-app.get('/healthz',(q,r)=>r.send('ok '+(dbReady?'db=up':'db=down')+' push='+(process.env.FCM_SERVICE_ACCOUNT?'on':'off')));
+app.get(['/todo','/planner'],(q,r)=>r.render('todo',{signed:!!(q.session&&q.session.user),title:'Study Planner: daily study todo list | '+SITE,desc:'Plan your study day: add tasks, tick each one off as you finish and see what is left. Free, no account needed. Your list stays in your own browser.',canon:BASE+'/todo',ld:null}));
+app.get('/healthz',(q,r)=>r.send('ok '+(dbReady?'db=up':'db=down')+' push='+(reminders.on()?'on':'off')+' rem='+reminders.pending()));
 app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
 // Error page: set the shared locals first, so head.ejs cannot throw when the error
 // happened before the normal locals middleware ran (e.g. a body-parser error).
@@ -709,6 +727,7 @@ function bootDb(){
     try{await db.run("INSERT INTO meta(k,v) VALUES('boot',?) ON CONFLICT(k) DO UPDATE SET v=?",[BOOT_VER,BOOT_VER])}catch(e){}
    }else console.log('boot work skipped (already done for '+BOOT_VER+')');
    console.log('db ready');
+   reminders.load(db).catch(()=>{});
    return true;
   }catch(e){
    dbReady=false;dbErr=(e&&e.message)||'database unavailable';
@@ -721,3 +740,5 @@ function bootDb(){
 app.listen(process.env.PORT||3000,()=>console.log('up '+(db.isPg?'postgres':'sqlite')+' db='+(dbReady?'ready':'connecting')));
 bootDb();
 setInterval(()=>{if(!dbReady)bootDb()},60000).unref();
+// Sends due reminders while the server is awake; the keep-alive ping covers the rest.
+setInterval(()=>{if(dbReady)reminders.tick(db).catch(()=>{})},30000).unref();

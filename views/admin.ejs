@@ -1,6 +1,9 @@
 <%- include('head') %><h1>Admin</h1><p><a class="btn" href="/admin/requests">Mock requests</a> <a class="btn" href="/admin/users">Users</a> <a class="btn" href="/admin/papers">Paper library</a></p><% if(flash){ %><p class="flash"><%= flash %></p><% } %>
 <div class="stats">
  <div class="stat"><span>Registered users</span><b><%= st.users %></b><i><%= st.active7 %> active in the last 7 days</i></div>
+<div class="card" style="margin:14px 0"><h3>Push notifications</h3>
+<p>Firebase: <b><%= push.on?'configured':'not configured' %></b> &middot; app devices: <b><%= push.devices %></b> &middot; reminders waiting: <b><%= push.upcoming %></b></p>
+<% if(push.on){ %><form method="post" action="/admin/push/test"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn">Send a test reminder in 2 minutes</button></form><% } %></div>
  <div class="stat"><span>Tests completed</span><b><%= st.attempts %></b><i>all accounts, all papers</i></div>
  <div class="stat"><span>Mock requests</span><b><%= st.reqs %></b><i><%= st.pending %> waiting on a reply</i></div>
  <div class="stat"><span>Uploaded papers</span><b><%= st.papers %></b><i>response sheets in the library</i></div>

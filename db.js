@@ -35,7 +35,7 @@ else{const D=require('better-sqlite3');const d=new D(process.env.DB||'hariprep.d
  impl={all:async(s,p=[])=>d.prepare(s).all(...p),get:async(s,p=[])=>d.prepare(s).get(...p),run:async(s,p=[])=>{const r=d.prepare(s).run(...p);return{id:Number(r.lastInsertRowid),changes:r.changes}},exec:async s=>{d.exec(s)}}}
 const PK=isPg?'SERIAL PRIMARY KEY':'INTEGER PRIMARY KEY',REAL=isPg?'DOUBLE PRECISION':'REAL';
 impl.isPg=isPg;
-const SCHEMA_VER='2026-12-30c';
+const SCHEMA_VER='2027-01-01a';
 impl.init=async()=>{
  // Skip the whole DDL round trip when this database already has the current schema: on Neon each
  // statement is a paid round trip, and a free Render service boots many times a day.
@@ -53,6 +53,7 @@ impl.init=async()=>{
 `CREATE TABLE IF NOT EXISTS mock_requests(id ${PK},user_id INT,exam TEXT,note TEXT,filename TEXT,size INT,pdf ${isPg?'BYTEA':'BLOB'},status TEXT DEFAULT 'pending',created BIGINT,done_at BIGINT,mock_url TEXT)`,
 `CREATE TABLE IF NOT EXISTS mock_messages(id ${PK},request_id INT,sender TEXT,body TEXT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS push_tokens(token TEXT PRIMARY KEY,user_id INT,created BIGINT)`,
+`CREATE TABLE IF NOT EXISTS push_reminders(id ${PK},user_id INT,ckey TEXT,title TEXT,due BIGINT,sent BIGINT,created BIGINT)`,
 `CREATE TABLE IF NOT EXISTS papers(id ${PK},key TEXT UNIQUE,subject TEXT,exam_date TEXT,shift TEXT,nq INT,questions TEXT,status TEXT DEFAULT 'pending',reason TEXT,test_id INT,uploads INT DEFAULT 1,created BIGINT,updated BIGINT)`,
 `CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY,data TEXT,exp BIGINT)`,
 `CREATE TABLE IF NOT EXISTS qreports(id ${PK},question_id INT,user_id INT,reason TEXT,note TEXT,status TEXT DEFAULT 'open',created BIGINT)`,
@@ -70,7 +71,9 @@ impl.init=async()=>{
   'CREATE INDEX IF NOT EXISTS idx_mock_messages_req ON mock_messages(request_id)',
   'CREATE INDEX IF NOT EXISTS idx_sessions_exp ON sessions(exp)',
   'CREATE INDEX IF NOT EXISTS idx_qreports_status ON qreports(status)',
-  'CREATE INDEX IF NOT EXISTS idx_push_tokens_user ON push_tokens(user_id)'])try{await impl.exec(ix)}catch(e){}
+  'CREATE INDEX IF NOT EXISTS idx_push_tokens_user ON push_tokens(user_id)',
+  'CREATE INDEX IF NOT EXISTS idx_push_reminders_due ON push_reminders(sent,due)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_push_reminders_uk ON push_reminders(user_id,ckey)'])try{await impl.exec(ix)}catch(e){}
  for(const c of ['ALTER TABLE attempts ADD COLUMN times TEXT','ALTER TABLE attempts ADD COLUMN share TEXT','ALTER TABLE mock_requests ADD COLUMN lang TEXT','ALTER TABLE posts ADD COLUMN category TEXT','ALTER TABLE posts ADD COLUMN img_id INT','ALTER TABLE posts ADD COLUMN cover_alt TEXT','ALTER TABLE posts ADD COLUMN status TEXT','ALTER TABLE posts ADD COLUMN published BIGINT','ALTER TABLE posts ADD COLUMN updated BIGINT','ALTER TABLE posts ADD COLUMN lang TEXT','ALTER TABLE posts ADD COLUMN meta_title TEXT','ALTER TABLE posts ADD COLUMN meta_desc TEXT','ALTER TABLE tests ADD COLUMN skip_opt INT','ALTER TABLE questions ADD COLUMN ord INT'])try{await impl.exec(c)}catch(e){} try{await impl.exec("UPDATE posts SET status='published' WHERE status IS NULL")}catch(e){} try{await impl.exec('UPDATE posts SET published=created WHERE published IS NULL AND status=\'published\'')}catch(e){} try{await impl.exec("UPDATE posts SET lang='en' WHERE lang IS NULL")}catch(e){}
  try{await impl.run("INSERT INTO meta(k,v) VALUES('schema',?) ON CONFLICT(k) DO UPDATE SET v=?",[SCHEMA_VER,SCHEMA_VER])}catch(e){}
 };
