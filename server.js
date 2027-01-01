@@ -665,7 +665,7 @@ app.get('/terms',(q,r)=>r.render('terms',{contact:CONTACT,title:tr(q,'pg_terms_h
 // No database and no login: the list is kept in the browser's localStorage, so the page works
 // for every visitor and stays up even while the database is down.
 app.get(['/todo','/planner'],(q,r)=>r.render('todo',{title:'Study Planner: daily study todo list | '+SITE,desc:'Plan your study day: add tasks, tick each one off as you finish and see what is left. Free, no account needed. Your list stays in your own browser.',canon:BASE+'/todo',ld:null}));
-app.get('/healthz',(q,r)=>r.send('ok '+(dbReady?'db=up':'db=down')));
+app.get('/healthz',(q,r)=>r.send('ok '+(dbReady?'db=up':'db=down')+' push='+(process.env.FCM_SERVICE_ACCOUNT?'on':'off')));
 app.use((q,r)=>r.status(404).render('msg',{h:tr(q,'pg_404_h')}));
 // Error page: set the shared locals first, so head.ejs cannot throw when the error
 // happened before the normal locals middleware ran (e.g. a body-parser error).
